@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resolução de problemas"
+  short_description: "Investigue causas, compare opções e defina o próximo passo"
+  default_prompt: "Use $problem-solving para analisar minha decisão e sugerir como testar a recomendação."
