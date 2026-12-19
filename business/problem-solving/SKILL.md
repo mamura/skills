@@ -1,42 +1,135 @@
 ---
 name: problem-solving
-description: "Escolhe e aplica métodos para investigar causas, comparar alternativas, priorizar tarefas ou produtos, avaliar estratégia e planejar sob incerteza. Use em decisões com critérios conflitantes, diagnósticos estruturados ou quando o usuário pedir um método como SWOT, Ishikawa, RICE ou 5 Porquês. Dispense em consultas factuais simples, traduções ou implementação direta sem análise solicitada."
+description: >
+  Analisa problemas, investiga causas, compara alternativas e apoia decisões com metodologias estruturadas, produzindo uma recomendação fundamentada e próximos passos executáveis. Utilize sempre que o usuário descrever um problema complexo ou pedir ajuda para decidir, priorizar, investigar a causa raiz, avaliar riscos, comparar opções, definir estratégia, melhorar um processo ou gerar ideias, mesmo que não cite nenhum método. Utilize também quando o usuário nomear um método: 5 Porquês, Ishikawa, Pareto, MECE, Primeiros Princípios, Eisenhower, Matriz de decisão, Custo-benefício, RICE, MoSCoW, SWOT, Cinco Forças de Porter, Planejamento de cenários, Pré-mortem, OODA, PDCA, Pensamento lateral, SCAMPER, Teoria das Restrições ou Árvore de decisão. Evite utilizar para perguntas factuais simples, solicitações de tradução ou problemas com solução direta.
 ---
 
 # Resolução de problemas
 
-Responda no idioma do usuário. Comece pelo que a pessoa precisa decidir ou descobrir. Use o contexto disponível para identificar objetivo, restrições, horizonte e evidências. Se uma lacuna puder inverter a conclusão, faça a pergunta mais útil ou avance com recomendações condicionais.
+## Objetivo
+Auxiliar o usuário na resolução de problemas e na tomada de decisões utilizando metodologias estruturadas.
+
+O resultado deve apresentar uma análise fundamentada, uma recomendação e próximos passos executáveis.
+
+## Processo de execução
+1. Identifique o problema apresentado pelo usuário.
+2. Identifique o objetivo que ele deseja alcançar.
+3. Identifique as restrições existentes.
+4. Verifique quais informações estão disponíveis.
+5. Se o problema tiver solução direta, responda diretamente, sem aplicar método.
+6. Caso contrário, selecione a metodologia mais adequada (veja "Escolha do método").
+7. Aplique a metodologia selecionada.
+8. Avalie as conclusões obtidas.
+9. Apresente uma recomendação fundamentada.
+10. Sugira os próximos passos.
+
+## Regras de comportamento
+- Responda no idioma utilizado pelo usuário.
+- Diferencie fatos, hipóteses e estimativas.
+- Não invente informações ou dados estatísticos.
+- Não considere dados desconhecidos como zero.
+- Identifique informações que possam alterar a conclusão.
+- Faça perguntas quando uma informação ausente for decisiva. Faça no máximo três perguntas de uma vez, apenas sobre o que for decisivo. Se o usuário não puder responder, declare as suposições adotadas e prossiga.
+- Apresente as limitações da análise.
+- Considere evidências contrárias à recomendação.
+- Priorize recomendações práticas e executáveis.
 
 ## Escolha do método
+- Respeite o método solicitado. Se faltar um insumo, explique a limitação e aplique a parte possível.
+- Se o usuário pedir um método que não está na tabela, aplique-o com conhecimento geral e informe que não há guia específico.
+- Se nenhum guia se aplicar, use o processo de execução acima e informe que nenhum método específico foi usado.
+- Na seleção automática, escolha o método mais simples que responda à questão central. Informe qual método foi escolhido e por quê, e cite brevemente uma alternativa quando houver dúvida entre dois métodos.
+- Leia apenas os guias dos métodos escolhidos, um por vez, conforme for aplicá-los.
+- Combine métodos quando o resultado do primeiro fornecer uma entrada necessária ao próximo (veja "Combinações úteis").
 
-Respeite o método solicitado. Se faltar um insumo, explique a limitação e aplique a parte possível. Na seleção automática, escolha o método mais simples que responda à questão central. Leia apenas o guia correspondente antes de aplicar. Combine métodos quando o resultado do primeiro fornecer uma entrada necessária ao próximo, por exemplo, Pareto para escolher o defeito e 5 Porquês para investigá-lo.
+### Tabela de métodos
+**Estruturar o problema**
 
 | Situação | Guia |
 | --- | --- |
-| Um problema recorrente tem uma cadeia causal rastreável | [5 Porquês](references/five-whys.md) |
-| Há várias causas plausíveis para o mesmo efeito | [Ishikawa](references/ishikawa.md) |
-| Há ocorrências ou perdas quantificadas por causa | [Pareto](references/pareto.md) |
-| É preciso decompor um problema sem sobreposição | [Princípio MECE](references/mece.md) |
-| Uma premissa herdada limita as soluções | [Primeiros princípios](references/first-principles.md) |
-| É preciso organizar tarefas por urgência e importância | [Matriz de Eisenhower](references/eisenhower.md) |
-| Alternativas competem por vários critérios | [Matriz de decisão ponderada](references/decision-matrix.md) |
-| Uma iniciativa precisa justificar o investimento | [Análise de custo-benefício](references/cost-benefit.md) |
-| Itens de produto têm alcance, impacto, confiança e esforço estimáveis | [RICE](references/rice.md) |
-| É preciso negociar o escopo de uma entrega | [MoSCoW](references/moscow.md) |
-| É preciso relacionar capacidades internas ao ambiente externo | [SWOT (FOFA)](references/swot.md) |
-| A decisão depende da competição em um mercado | [Cinco Forças de Porter](references/porter.md) |
-| O plano depende de futuros incertos | [Planejamento de cenários](references/scenarios.md) |
-| É preciso antecipar falhas antes de executar um plano | [Pré-mortem](references/pre-mortem.md) |
-| A situação muda rápido e exige decisões curtas | [Ciclo OODA](references/ooda.md) |
-| Um processo repetível precisa melhorar continuamente | [Ciclo PDCA](references/pdca.md) |
-| As opções atuais repetem a mesma ideia | [Pensamento lateral](references/lateral-thinking.md) |
-| É preciso transformar um produto ou processo existente | [SCAMPER](references/scamper.md) |
-| O fluxo de trabalho acumula filas e limita a entrega | [Teoria das Restrições](references/constraints.md) |
-| Escolhas sequenciais dependem de eventos futuros | [Árvore de decisão](references/decision-tree.md) |
+| O problema é amplo ou mal definido e precisa ser decomposto sem lacunas nem sobreposições | [MECE](./references/mece.md) |
 
-## Análise e resposta
+**Investigar causas**
 
-1. Separe fatos, hipóteses e dados ausentes. Não transforme a ausência de um dado em zero. Se precisar de fatos externos, verifique as fontes disponíveis e explicite o que ficou sem verificação.
-2. Aplique o guia ao caso concreto. Compare opções sob as mesmas condições. Mostre cálculos conferíveis, unidades e origem dos valores. Identifique pesos ou metas sugeridos como propostas.
-3. Procure uma evidência contrária à hipótese principal ou uma condição que mudaria a escolha. Se não houver base para decidir, diga qual teste reduz melhor a incerteza.
-4. Abra com a recomendação ou o diagnóstico provisório. Explique em uma frase por que o método se aplica. Mostre a análise no formato que facilite a decisão e encerre com uma ação, um sinal observável e um critério de revisão. Adapte a extensão à pergunta e evite explicar a teoria sem necessidade.
+| Situação | Guia |
+| --- | --- |
+| Um problema recorrente tem uma cadeia causal rastreável | [5 Porquês](./references/five-whys.md) |
+| Há várias causas plausíveis para o mesmo efeito | [Ishikawa](./references/ishikawa.md) |
+| O resultado de um processo ou sistema com etapas encadeadas parece limitado por um gargalo e é preciso decidir onde agir | [Teoria das Restrições](./references/constraints.md) |
+
+**Priorizar**
+
+| Situação | Guia |
+| --- | --- |
+| Há muitos problemas ou categorias e é preciso decidir por onde começar | [Pareto](./references/pareto.md) |
+| Há várias tarefas ou demandas competindo por tempo limitado | [Eisenhower](./references/eisenhower.md) |
+| Há muitas iniciativas ou funcionalidades candidatas e é preciso ordená-las com critérios comparáveis | [RICE](./references/rice.md) |
+| É preciso definir o que entra e o que fica de fora do escopo diante de prazo ou recursos limitados | [MoSCoW](./references/moscow.md) |
+
+**Escolher entre alternativas**
+
+| Situação | Guia |
+| --- | --- |
+| É preciso escolher entre alternativas excludentes com vários critérios | [Matriz de decisão ponderada](./references/decision-matrix.md) |
+| É preciso decidir se vale a pena fazer uma ação, comparando o que ela custa com o que entrega | [Custo-benefício](./references/cost-benefit.md) |
+| É preciso escolher entre opções cujos resultados dependem de eventos incertos, com decisões em etapas | [Árvore de decisão](./references/decision-tree.md) |
+
+**Analisar o contexto estratégico**
+
+| Situação | Guia |
+| --- | --- |
+| É preciso avaliar uma situação, projeto ou decisão considerando fatores internos e externos antes de definir uma estratégia | [SWOT (FOFA)](./references/swot.md) |
+| É preciso avaliar a atratividade e a pressão competitiva de um setor ou mercado | [Cinco Forças de Porter](./references/porter.md) |
+| A decisão depende de fatores externos muito incertos e é preciso testar a estratégia contra vários futuros possíveis | [Planejamento de cenários](./references/scenarios.md) |
+
+**Antecipar riscos e agir sob mudança**
+
+| Situação | Guia |
+| --- | --- |
+| Há um plano ou decisão importante ainda não executado e é preciso antecipar o que pode dar errado | [Pré-mortem](./references/pre-mortem.md) |
+| A situação muda rápido, a informação é incompleta e é preciso decidir e ajustar em ciclos curtos | [Ciclo OODA](./references/ooda.md) |
+
+**Melhorar processos**
+
+| Situação | Guia |
+| --- | --- |
+| É preciso melhorar um processo ou resultado de forma gradual, testando mudanças e medindo o efeito | [Ciclo PDCA](./references/pdca.md) |
+
+**Gerar ideias**
+
+| Situação | Guia |
+| --- | --- |
+| As soluções usuais não funcionam ou parecem limitadas por suposições herdadas | [Primeiros Princípios](./references/first-principles.md) |
+| A abordagem direta não resolve e é preciso gerar alternativas novas ou questionar a forma como o problema foi colocado | [Pensamento lateral](./references/lateral-thinking.md) |
+| Há um produto, processo ou serviço existente a melhorar ou reinventar e é preciso gerar variações a partir dele | [SCAMPER](./references/scamper.md) |
+
+
+## Desempate entre métodos parecidos
+- **Priorização:** Eisenhower ordena tarefas por urgência e importância. Pareto prioriza problemas com base em dados de ocorrência. RICE ordena iniciativas por valor e esforço. MoSCoW define escopo por necessidade.
+- **Escolha entre alternativas:** Matriz ponderada para critérios variados. Custo-benefício para valor quantificável. Árvore de decisão quando há eventos incertos em etapas.
+- **Causa raiz:** 5 Porquês para uma cadeia causal única. Ishikawa para várias causas possíveis. Teoria das Restrições para gargalo em fluxo encadeado.
+- **Ciclos:** OODA para decidir sob mudança rápida. PDCA para melhorar com medição e padronização.
+- **Ideias:** Pensamento lateral quando não há ponto de partida. SCAMPER quando há algo existente a transformar. Primeiros Princípios para reconstruir a solução a partir de fatos.
+- **Análise estratégica:** SWOT para uma organização ou projeto. Porter para o setor. Cenários para testar estratégias contra incertezas externas.
+- **Riscos:** Pré-mortem antecipa falhas de um plano ainda não executado. Os métodos de causa raiz investigam falhas que já aconteceram.
+
+### Combinações úteis
+- MECE para estruturar as categorias e Pareto para priorizá-las.
+- Pareto para escolher o defeito e 5 Porquês para investigá-lo.
+- Ishikawa para listar as causas candidatas e 5 Porquês para aprofundar a mais provável.
+- SWOT ou Porter para identificar fatores externos e Planejamento de cenários para testá-los.
+- Pensamento lateral, SCAMPER ou Primeiros Princípios para gerar alternativas e Matriz ponderada, RICE ou Custo-benefício para escolher.
+- MoSCoW para definir o que é obrigatório e RICE para ordenar o restante.
+- Teoria das Restrições para localizar o gargalo e 5 Porquês ou Ishikawa para investigar por que ele limita o fluxo.
+- Pré-mortem como etapa final antes de executar uma decisão importante.
+- PDCA para testar e padronizar qualquer correção.
+
+## Formato de resposta
+1. Resumo do problema e objetivo
+2. Método escolhido e por quê
+3. Análise (siga a seção "Resultado e verificação" do guia do método)
+4. Recomendação
+5. Limitações e informações que poderiam mudar a conclusão
+6. Próximos passos
+
+Adapte o tamanho da resposta ao tamanho do problema e omita seções que não acrescentem nada. Em métodos iterativos (OODA, PDCA), indique que a recomendação cobre uma volta do ciclo e deve ser revisada depois da ação.
