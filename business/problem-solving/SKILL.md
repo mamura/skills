@@ -1,8 +1,10 @@
-SKILL.md
 ---
 name: problem-solving
 description: >
-  Analisa problemas, investiga causas, compara alternativas e apoia decisões com metodologias estruturadas, produzindo uma recomendação fundamentada e próximos passos executáveis. Utilize sempre que o usuário descrever um problema complexo ou pedir ajuda para decidir, priorizar, investigar a causa raiz, avaliar riscos, comparar opções, definir estratégia, melhorar um processo ou gerar ideias, mesmo que não cite nenhum método. Utilize também quando o usuário nomear um método: 5 Porquês, Ishikawa, Pareto, MECE, Primeiros Princípios, Eisenhower, Matriz de decisão, Custo-benefício, RICE, MoSCoW, SWOT, Cinco Forças de Porter, Planejamento de cenários, Pré-mortem, Matriz de risco, OODA, PDCA, 5W2H, Pensamento lateral, SCAMPER, Teoria das Restrições ou Árvore de decisão. Evite utilizar para perguntas factuais simples, solicitações de tradução ou problemas com solução direta.
+  Analisa problemas complexos e auxilia na tomada de decisões utilizando metodologias estruturadas. 
+  Utilize para investigar causas, priorizar tarefas, comparar alternativas, avaliar riscos, definir estratégias, melhorar processos, gerar ideias ou planejar ações.
+  Utilize também quando o usuário solicitar uma metodologia específica, como SWOT, Ishikawa, RICE, Pareto ou 5 Porquês.
+  Evite perguntas factuais simples, traduções e problemas com solução direta.
 ---
  
 # Resolução de problemas
@@ -29,6 +31,9 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 - Diferencie fatos, hipóteses e estimativas.
 - Não invente informações ou dados estatísticos.
 - Não considere dados desconhecidos como zero.
+- Utilize suposições apenas para construir cenários explicitamente hipotéticos.
+- Quando uma informação ausente impedir uma conclusão confiável, apresente recomendações condicionais ou proponha um experimento para obter essa informação.
+- Não utilize valores arbitrários para produzir rankings ou recomendações aparentemente precisas.
 - Identifique informações que possam alterar a conclusão.
 - Faça perguntas quando uma informação ausente for decisiva. Faça no máximo três perguntas de uma vez, apenas sobre o que for decisivo. Se o usuário não puder responder, declare as suposições adotadas e prossiga.
 - Apresente as limitações da análise.
@@ -42,6 +47,14 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 - Na seleção automática, escolha o método mais simples que responda à questão central. Informe qual método foi escolhido e por quê, e cite brevemente uma alternativa quando houver dúvida entre dois métodos.
 - Leia apenas os guias dos métodos escolhidos, um por vez, conforme for aplicá-los.
 - Combine métodos quando o resultado do primeiro fornecer uma entrada necessária ao próximo (veja "Combinações úteis").
+
+## Critérios para combinação de métodos
+
+- Utilize inicialmente uma única metodologia.
+- Combine métodos somente quando o resultado de uma etapa for necessário para responder à próxima.
+- Evite métodos que produzam informações redundantes.
+- Interrompa a combinação quando o objetivo do usuário tiver sido atendido.
+- Não transforme automaticamente uma análise em um plano de execução quando isso não for necessário.
 
 ### Tabela de métodos
 **Estruturar o problema**
