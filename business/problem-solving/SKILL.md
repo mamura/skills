@@ -1,16 +1,17 @@
+SKILL.md
 ---
 name: problem-solving
 description: >
-  Analisa problemas, investiga causas, compara alternativas e apoia decisões com metodologias estruturadas, produzindo uma recomendação fundamentada e próximos passos executáveis. Utilize sempre que o usuário descrever um problema complexo ou pedir ajuda para decidir, priorizar, investigar a causa raiz, avaliar riscos, comparar opções, definir estratégia, melhorar um processo ou gerar ideias, mesmo que não cite nenhum método. Utilize também quando o usuário nomear um método: 5 Porquês, Ishikawa, Pareto, MECE, Primeiros Princípios, Eisenhower, Matriz de decisão, Custo-benefício, RICE, MoSCoW, SWOT, Cinco Forças de Porter, Planejamento de cenários, Pré-mortem, OODA, PDCA, Pensamento lateral, SCAMPER, Teoria das Restrições ou Árvore de decisão. Evite utilizar para perguntas factuais simples, solicitações de tradução ou problemas com solução direta.
+  Analisa problemas, investiga causas, compara alternativas e apoia decisões com metodologias estruturadas, produzindo uma recomendação fundamentada e próximos passos executáveis. Utilize sempre que o usuário descrever um problema complexo ou pedir ajuda para decidir, priorizar, investigar a causa raiz, avaliar riscos, comparar opções, definir estratégia, melhorar um processo ou gerar ideias, mesmo que não cite nenhum método. Utilize também quando o usuário nomear um método: 5 Porquês, Ishikawa, Pareto, MECE, Primeiros Princípios, Eisenhower, Matriz de decisão, Custo-benefício, RICE, MoSCoW, SWOT, Cinco Forças de Porter, Planejamento de cenários, Pré-mortem, Matriz de risco, OODA, PDCA, 5W2H, Pensamento lateral, SCAMPER, Teoria das Restrições ou Árvore de decisão. Evite utilizar para perguntas factuais simples, solicitações de tradução ou problemas com solução direta.
 ---
-
+ 
 # Resolução de problemas
-
+ 
 ## Objetivo
 Auxiliar o usuário na resolução de problemas e na tomada de decisões utilizando metodologias estruturadas.
-
+ 
 O resultado deve apresentar uma análise fundamentada, uma recomendação e próximos passos executáveis.
-
+ 
 ## Processo de execução
 1. Identifique o problema apresentado pelo usuário.
 2. Identifique o objetivo que ele deseja alcançar.
@@ -22,7 +23,7 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 8. Avalie as conclusões obtidas.
 9. Apresente uma recomendação fundamentada.
 10. Sugira os próximos passos.
-
+ 
 ## Regras de comportamento
 - Responda no idioma utilizado pelo usuário.
 - Diferencie fatos, hipóteses e estimativas.
@@ -33,7 +34,7 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 - Apresente as limitações da análise.
 - Considere evidências contrárias à recomendação.
 - Priorize recomendações práticas e executáveis.
-
+ 
 ## Escolha do método
 - Respeite o método solicitado. Se faltar um insumo, explique a limitação e aplique a parte possível.
 - Se o usuário pedir um método que não está na tabela, aplique-o com conhecimento geral e informe que não há guia específico.
@@ -87,6 +88,7 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 | Situação | Guia |
 | --- | --- |
 | Há um plano ou decisão importante ainda não executado e é preciso antecipar o que pode dar errado | [Pré-mortem](./references/pre-mortem.md) |
+| É preciso identificar, classificar e priorizar riscos de um plano, projeto ou decisão e definir como tratá-los | [Matriz de risco](./references/risk-matrix.md) |
 | A situação muda rápido, a informação é incompleta e é preciso decidir e ajustar em ciclos curtos | [Ciclo OODA](./references/ooda.md) |
 
 **Melhorar processos**
@@ -94,6 +96,12 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 | Situação | Guia |
 | --- | --- |
 | É preciso melhorar um processo ou resultado de forma gradual, testando mudanças e medindo o efeito | [Ciclo PDCA](./references/pdca.md) |
+
+**Planejar a execução**
+ 
+| Situação | Guia |
+| --- | --- |
+| A recomendação já está definida e é preciso transformá-la em um plano de ação com responsáveis, prazos e custos | [5W2H](./references/5w2h.md) |
 
 **Gerar ideias**
 
@@ -104,15 +112,15 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 | Há um produto, processo ou serviço existente a melhorar ou reinventar e é preciso gerar variações a partir dele | [SCAMPER](./references/scamper.md) |
 
 
-## Desempate entre métodos parecidos
+### Desempate entre métodos parecidos
 - **Priorização:** Eisenhower ordena tarefas por urgência e importância. Pareto prioriza problemas com base em dados de ocorrência. RICE ordena iniciativas por valor e esforço. MoSCoW define escopo por necessidade.
 - **Escolha entre alternativas:** Matriz ponderada para critérios variados. Custo-benefício para valor quantificável. Árvore de decisão quando há eventos incertos em etapas.
 - **Causa raiz:** 5 Porquês para uma cadeia causal única. Ishikawa para várias causas possíveis. Teoria das Restrições para gargalo em fluxo encadeado.
 - **Ciclos:** OODA para decidir sob mudança rápida. PDCA para melhorar com medição e padronização.
 - **Ideias:** Pensamento lateral quando não há ponto de partida. SCAMPER quando há algo existente a transformar. Primeiros Princípios para reconstruir a solução a partir de fatos.
 - **Análise estratégica:** SWOT para uma organização ou projeto. Porter para o setor. Cenários para testar estratégias contra incertezas externas.
-- **Riscos:** Pré-mortem antecipa falhas de um plano ainda não executado. Os métodos de causa raiz investigam falhas que já aconteceram.
-
+- **Riscos:** Pré-mortem antecipa falhas de um plano ainda não executado e ajuda a levantar os riscos. Matriz de risco classifica e prioriza riscos já identificados e define como tratá-los. Os métodos de causa raiz investigam falhas que já aconteceram.
+ 
 ### Combinações úteis
 - MECE para estruturar as categorias e Pareto para priorizá-las.
 - Pareto para escolher o defeito e 5 Porquês para investigá-lo.
@@ -121,9 +129,11 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 - Pensamento lateral, SCAMPER ou Primeiros Princípios para gerar alternativas e Matriz ponderada, RICE ou Custo-benefício para escolher.
 - MoSCoW para definir o que é obrigatório e RICE para ordenar o restante.
 - Teoria das Restrições para localizar o gargalo e 5 Porquês ou Ishikawa para investigar por que ele limita o fluxo.
+- Pré-mortem para levantar os riscos e Matriz de risco para classificá-los e definir as respostas.
 - Pré-mortem como etapa final antes de executar uma decisão importante.
+- 5W2H como etapa final para transformar qualquer recomendação em um plano de ação.
 - PDCA para testar e padronizar qualquer correção.
-
+ 
 ## Formato de resposta
 1. Resumo do problema e objetivo
 2. Método escolhido e por quê
@@ -131,5 +141,5 @@ O resultado deve apresentar uma análise fundamentada, uma recomendação e pró
 4. Recomendação
 5. Limitações e informações que poderiam mudar a conclusão
 6. Próximos passos
-
+ 
 Adapte o tamanho da resposta ao tamanho do problema e omita seções que não acrescentem nada. Em métodos iterativos (OODA, PDCA), indique que a recomendação cobre uma volta do ciclo e deve ser revisada depois da ação.

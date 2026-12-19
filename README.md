@@ -1,4 +1,4 @@
-# Skills para Codex
+# Skills
 
 ## [problem-solving](business/problem-solving/SKILL.md)
 
