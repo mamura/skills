@@ -1,6 +1,6 @@
 # 5 Porquês
 
-Um problema recorrente tem uma cadeia causal rastreável
+Um problema recorrente tem uma cadeia causal rastreável.
 
 ## Procedimento
 1. Descreva claramente o problema observado.

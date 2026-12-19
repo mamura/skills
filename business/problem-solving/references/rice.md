@@ -4,7 +4,7 @@ Quando há muitas iniciativas candidatas e recursos limitados, uma pontuação �
 ## Procedimento
 1. Liste as iniciativas a serem priorizadas e o período de referência (por exemplo, um trimestre).
 2. Estime o Alcance (Reach): quantas pessoas, clientes ou eventos a iniciativa afeta no período. Use sempre a mesma unidade e o mesmo período para todas.
-3. Estime o Impato (Impact): quando a iniciativa muda o resultado para cada pessoa alcançada. Use uma escala fixa e a mesma para todas (por exemplo: 3 = massivo, 2 = alto, 1 = médio, 0,5 = baixo, 0,25 = mínimo).
+3. Estime o Impacto (Impact): quanto a iniciativa muda o resultado para cada pessoa alcançada. Use uma escala fixa e a mesma para todas (por exemplo: 3 = massivo, 2 = alto, 1 = médio, 0,5 = baixo, 0,25 = mínimo).
 4. Estime a Confiança (Confidence): o quanto as estimativas de alcance e impacto se apoiam em evidências (por exemplo: 100% = dados sólidos, 80% = alguns dados, 50% = palpite informado). Abaixo disso, trate a iniciativa como hipótese a validar.
 5. Estime o Esforço (Effort): o trabalho total necessário, na mesma unidade para todas (por exemplo, pessoa-mês), incluindo todas as áreas envolvidas.
 6. Calcule a pontuação: (Alcance × Impacto × Confiança) ÷ Esforço.

@@ -9,7 +9,7 @@ Quando o futuro é incerto e depende de fatores que não se controlam, é mais s
 5. Combine os extremos plausíveis dessas incertezas para construir de dois a quatro cenários distintos, com nomes descritivos.
 6. Descreva cada cenário de forma coerente: como o ambiente seria, que sinais indicariam que ele está se concretizando e que consequências traria para a decisão.
 7. Teste cada opção ou estratégia em todos os cenários: ela funciona bem em apenas um ou resiste em vários?
-8. Identifique as ações que valem a pena em qualquer cenário, a que dependem de um cenário específico e as que preservam flexibilidade para esperar.
+8. Identifique as ações que valem a pena em qualquer cenário, as que dependem de um cenário específico e as que preservam flexibilidade para esperar.
 9. Defina os sinais de alerta a monitorar, os gatilhos que levariam a mudar de estratégia e a data para revisar os cenários.
 
 Não use os cenários como previsões. Eles são futuros plausíveis para testar decisões, e não uma lista de coisas que vão acontecer.

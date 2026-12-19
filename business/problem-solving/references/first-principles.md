@@ -4,7 +4,7 @@ Quando as soluções convencionais não servem, é possível reconstruir a respo
 ## Procedimento
 1. Descreva o problema e o objetivo que se quer alcançar.
 2. Liste as suposições, convenções e "restrições" que costumam ser aceitas sobre o problema.
-3. Questione cada suposição"ela é um fato verificável, uma convenção, uma estimativa ou uma crença?
+3. Questione cada suposição: ela é um fato verificável, uma convenção, uma estimativa ou uma crença?
 4. Separe o que é fundamental (leis físicas, números medidos, restrições reais, requisitos do objetivo) do que é herdado (hábito, custo histórico, "sempre foi assim").
 5. Descarte ou marque como hipótese tudo o que não puder ser sustentado por evidência.
 6. Reconstrua a solução usando apenas os elementos fundamentais, sem se limitar às soluções existentes.

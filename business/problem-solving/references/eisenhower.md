@@ -1,12 +1,12 @@
-# Matriz de Einsenhower
-Tarefas e demandas competem por tempo limitado, e classificá-las or urgência e importância evita que o urgente ocupe o lugar do importante.
+# Matriz de Eisenhower
+Tarefas e demandas competem por tempo limitado, e classificá-las por urgência e importância evita que o urgente ocupe o lugar do importante.
 
 ## Procedimento
-1. Liste as tarefas ou demandas a priorizar e o objetivo ou o período de referência (hoje, esa semana, este projeto).
-2. Defina o critério de importância: a tarefa contribui diretamente para o objetivo ou evita uma perda irrelevante?
-3. Defina o critério de urgênci: existe prazo próximo ou consequência imediata se a tarefa não for feita agora?
+1. Liste as tarefas ou demandas a priorizar e o objetivo ou o período de referência (hoje, esta semana, este projeto).
+2. Defina o critério de importância: a tarefa contribui diretamente para o objetivo ou evita uma perda relevante?
+3. Defina o critério de urgência: existe prazo próximo ou consequência imediata se a tarefa não for feita agora?
 4. Classifique cada tarefa em um quadrante:
-    - Impotante e urgente: fazer agora.
+    - Importante e urgente: fazer agora.
     - Importante e não urgente: planejar e agendar.
     - Não importante e urgente: delegar, simplificar ou limitar o tempo.
     - Não importante e não urgente: eliminar ou adiar sem culpa.
@@ -15,7 +15,7 @@ Tarefas e demandas competem por tempo limitado, e classificá-las or urgência e
 7. Para as tarefas importantes e não urgentes, defina quando serão feitas, pois são as mais fáceis de adiar indefinidamente.
 8. Defina como verificar se a priorização funcionou e quando reavaliá-la.
 
-Não confunda urgente com importante. Algo pode ser cobrado com insistêncua e ainda assim não contribuir para o objetivo.
+Não confunda urgente com importante. Algo pode ser cobrado com insistência e ainda assim não contribuir para o objetivo.
 
 Não classifique sem conhecer o objetivo. Se ele não for informado, pergunte antes de aplicar a matriz.
 
@@ -25,5 +25,5 @@ Não trate a classificação como fato. Ela depende de critérios e de informaç
 
 A matriz ordena tarefas, mas não considera esforço, dependências entre tarefas nem escolhe entre alternativas excludentes. Para comparar opções, use outro método.
 
-## Resultado e verificacão
-Mostre as tarefas distribuídas nos quatro quadrantes, com critério usado para cada classificação, e ua rodem de execução sugerida. Aponte as suposições feitas sobre prazos e consequências e quais informações poderiam mudar a classificação. Para a verificação, compare depois de um período a proporção do tempo gasto em cadaquadrante e se as tarefas impportantes e não urgentes foram feitas.
+## Resultado e verificação
+Mostre as tarefas distribuídas nos quatro quadrantes, com critério usado para cada classificação, e uma ordem de execução sugerida. Aponte as suposições feitas sobre prazos e consequências e quais informações poderiam mudar a classificação. Para a verificação, compare depois de um período a proporção do tempo gasto em cada quadrante e se as tarefas importantes e não urgentes foram feitas.

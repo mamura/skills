@@ -7,9 +7,9 @@ Em muitos problemas, poucas categorias concentram a maior parte do efeito observ
 3. Levante os dados de cada categoria. Se não houver dados, diga isso e não estime valores como se fossem medidos.
 4. Ordene as categorias da maior para a menor contribuição.
 5. Calcule o percentual de cada categoria e o percentual acumulado.
-6. Identifique as poucas categorias que concentram a maior parte do total (em geral, em torno de 80%)
+6. Identifique as poucas categorias que concentram a maior parte do total (em geral, em torno de 80%).
 7. Recomende atuar primeiro nas categorias que concentram o efeito, considerando também esforço e viabilidade.
-8. Defina como verificar se a ação reduziu o efeito, repetindo a medição com o mesmo critério equivalente.
+8. Defina como verificar se a ação reduziu o efeito, repetindo a medição com o mesmo critério.
 
 Não assuma que a proporção será exatamente 80/20. Use a distribuição real dos dados.
 

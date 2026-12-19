@@ -2,8 +2,8 @@
 Um problema com várias causas possíveis e independentes se entende melhor quando elas são organizadas por categoria.
 
 ## Procedimento
-1. Descreve o problema (o efeito) de forma específica e observável.
-2. Escolha categorias adequadas ao contexto. Exemplos: 6M (Método, Máquina, Material, Mão de obra , Medição, Meio ambiente) para processos produtivos; 4Ps (Pessoas Processos, Políticas, Plataformas) para serviços e software.
+1. Descreva o problema (o efeito) de forma específica e observável.
+2. Escolha categorias adequadas ao contexto. Exemplos: 6M (Método, Máquina, Material, Mão de obra, Medição, Meio ambiente) para processos produtivos; 4Ps (Pessoas, Processos, Políticas, Plataformas) para serviços e software.
 3. Levante as causas possíveis em cada categoria.
 4. Aprofunde as causas relevantes em subcausas, perguntando "por que isso acontece?".
 5. Classifique cada causa como confirmada, plausível ou sem evidência.
@@ -13,7 +13,7 @@ Um problema com várias causas possíveis e independentes se entende melhor quan
 
 Não force o preenchimento de todas as categorias. Deixe vazia a que não tiver causa plausível.
 
-Não adpresente hipóteses como causas confirmadas.
+Não apresente hipóteses como causas confirmadas.
 
 Não trate todas as causas como igualmente importantes: o diagrama lista possibilidades, não prova nenhuma delas.
 
