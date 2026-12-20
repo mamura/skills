@@ -1,84 +1,84 @@
-# Skills para Codex / Claude
+# Problem Solving
 
-## [problem-solving](business/problem-solving/SKILL.md)
+[Baixar problem-solving.zip](https://github.com/mamura/skills/raw/refs/heads/master/dist/problem-solving.zip) · [Ler o SKILL.md](./SKILL.md) · [Ver os testes](../../tests/problem-solving.md)
 
-Uma skill que recebe um problema descrito em linguagem natural, identifica a metodologia mais adequada entre 22 opções e a aplica para produzir uma análise fundamentada, uma recomendação e próximos passos executáveis.
+Você pode começar com uma pergunta como “Onde estamos perdendo tempo?” ou pedir um método específico, como SWOT. A skill orienta o assistente a identificar o objetivo, separar fatos de hipóteses e propor uma forma de verificar a conclusão. Se faltar um dado decisivo, ele pode fazer até três perguntas por vez.
 
-Funciona no Claude (claude.ai e Claude Code) e segue o padrão aberto Agent Skills, então o mesmo SKILL.md pode ser usado em outras ferramentas compatíveis. A pasta inclui também agents/openai.yml para uso no ChatGPT.
+## Instalação
 
-### O que a skill faz
+Use o ZIP acima. O botão **Code → Download ZIP** do GitHub baixa o repositório inteiro, com uma estrutura diferente da esperada para importar uma skill.
 
-1. Identifica o problema, o objetivo e as restrições.
-2. Escolhe o método mais simples que responda à questão central (ou o método que você pedir).
-3. Aplica o método seguindo o guia correspondente.
-4. Entrega a recomendação, as limitações da análise, as informações que poderiam mudar a conclusão e os próximos passos.
- 
-Ela diferencia fatos, hipóteses e estimativas, não inventa dados e faz perguntas apenas quando falta uma informação decisiva.
+### Claude na web
 
-### Metodologias incluídas
- 
-| Necessidade | Métodos |
-| --- | --- |
-| Estruturar o problema | MECE |
-| Investigar causas | 5 Porquês, Ishikawa, Teoria das Restrições |
-| Priorizar | Pareto, Eisenhower, RICE, MoSCoW |
-| Escolher entre alternativas | Matriz de decisão ponderada, Custo-benefício, Árvore de decisão |
-| Analisar o contexto estratégico | SWOT (FOFA), Cinco Forças de Porter, Planejamento de cenários |
-| Antecipar riscos e agir sob mudança | Pré-mortem, Matriz de risco, Ciclo OODA |
-| Melhorar processos | Ciclo PDCA |
-| Gerar ideias | Primeiros Princípios, Pensamento lateral, SCAMPER |
-| Planejar a execução | 5W2H |
- 
-Cada método tem um guia em `problem-solving/references/`, carregado apenas quando é escolhido.
+1. Abra [Plugins](https://claude.ai/plugins) e escolha **Add → Upload plugin**. Se a sua conta mostrar **Customize**, abra **Skills → + → Create skill → Upload a skill**.
+2. Envie `problem-solving.zip` sem descompactar e confira se a skill está ativa. Em contas de equipe, a disponibilidade depende das permissões da organização.
+3. Em uma nova conversa, escreva “Use a skill problem-solving” e cole o exemplo abaixo.
 
-### Instalação
+### Codex e Claude Code
 
-#### Claude.ai
+Descompacte o ZIP. Copie a pasta `problem-solving` inteira para o diretório da ferramenta. Escolha apenas um escopo por ferramenta para evitar cópias duplicadas.
 
-1. Baixe o ZIP da skill na página de [Releases](../../releases). O ZIP deve ter a pasta `problem-solving/` na raiz.
-2. Abra [claude.ai/plugins](https://claude.ai/plugins).
-3. Use **Add** e escolha **Upload plugin** (que também aceita ZIPs de skills).
-4. Confirme que a skill está ativada em "Your plugins".
- 
-Em planos Team e Enterprise, um administrador pode precisar liberar skills ou o upload.
+| Ferramenta | Todos os projetos | Na raiz de um projeto | Como chamar |
+| --- | --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` | `$problem-solving` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` | `/problem-solving` |
 
-#### ChatGPT
+Confira se o arquivo ficou em `skills/problem-solving/SKILL.md`, sem uma segunda pasta com o mesmo nome. Abra uma nova sessão e use o comando da tabela antes do pedido. A instalação local é independente da instalação na web.
 
-Para usar em todos os projetos, execute uma vez em uma pasta onde queira manter o clone. O link simbólico acompanha as atualizações do repositório.
+### Alternativa para quem usa Git no Linux ou WSL
+
+Se preferir acompanhar as mudanças pelo Git, use um link simbólico no lugar da cópia. Execute em uma pasta onde queira guardar o repositório. Se já tiver um clone, entre na raiz dele e pule os dois primeiros comandos.
 
 ```bash
 git clone https://github.com/mamura/skills.git mamura-skills
-mkdir -p "$HOME/.agents/skills"
-ln -s "$PWD/mamura-skills/business/problem-solving" "$HOME/.agents/skills/problem-solving"
+cd mamura-skills
+destino="$HOME/.agents/skills"  # Para Claude Code, use "$HOME/.claude/skills"
+mkdir -p "$destino"
+ln -sT "$PWD/business/problem-solving" "$destino/problem-solving"
 ```
 
-Se já tiver o clone, entre na raiz dele e use `$PWD/business/problem-solving` como origem do link. Para uso em um único projeto, coloque a pasta inteira em `.agents/skills/problem-solving/` na raiz do projeto.
+Se o destino já existir, confira a instalação anterior antes de continuar. Para atualizar o link com a nova versão da skill, execute `git pull --ff-only` na raiz do clone. Quem instalou pelo ZIP precisa baixar a nova cópia.
 
-### Como usar
+## Primeiro teste
 
-A skill é acionada quando você descreve um problema complexo ou pede ajuda para decidir, priorizar, investigar causas ou avaliar riscos. Você também pode pedir um método pelo nome.
- 
-Exemplos de pedidos:
- 
-- "Meu site está lento. Por onde eu começo a investigar?"
-- "Tenho 30 tarefas e uma semana. Como priorizar?"
-- "Devo aceitar a oferta A ou a B? Use uma matriz de decisão."
-- "Vou lançar um produto em dois meses. O que pode dar errado?"
-- "Use $problem-solving para analisar minha decisão e sugerir como testar a recomendação."
- 
-```text
-$problem-solving Tenho duas semanas para lançar o MVP.
-O mapa funciona, mas ainda faltam busca, filtros e favoritos.
-Como definir o que entra na primeira entrega?
-```
+Copie este pedido na conversa depois de chamar a skill.
 
 ```text
-$problem-solving Use Ishikawa para investigar por que o tempo
-de resposta da busca dobra nos horários de pico.
+Recebemos 1.000 pedidos por dia. Cada pedido passa pelas quatro etapas.
+Conseguimos separar 1.200, conferir 850, embalar 1.100 e expedir 1.300 por dia.
+A diretoria quer contratar mais gente para separar os pedidos.
+Isso resolveria os atrasos? Como verificar?
 ```
 
-Perguntas factuais simples, traduções e problemas com solução direta não precisam da skill, e ela os responde diretamente.
+### Como conferir a resposta
 
-No primeiro caso, espere uma proposta de escopo que considere o objetivo mínimo do lançamento. No segundo, espere hipóteses e verificações para distinguir as causas.
+A Teoria das Restrições ajuda a identificar a etapa que limita o fluxo. Se as capacidades informadas se mantiverem, a conferência limita a saída a 850 pedidos. O saldo diário é de 150 pedidos pendentes. Ampliar apenas a separação não aumenta a capacidade da conferência.
 
-Veja os [cenários de avaliação](tests/problem-solving.md) para experimentar a seleção automática e conferir os cálculos.
+Uma forma de testar a hipótese é contar entradas, saídas e filas por etapa durante um turno. Se a conferência ficar ociosa por falta de pedidos, investigue o que impede a chegada do trabalho antes de investir em capacidade.
+
+## Outros exemplos
+
+- **Restaurante**  
+  “A receita subiu de R$ 80 mil para R$ 120 mil, mas o lucro caiu de R$ 15 mil para R$ 8 mil. Começamos a vender por delivery. Que dados ajudariam a explicar a queda?” Confira se o assistente investiga os custos antes de culpar o delivery.
+- **Produto**  
+  “Tenho uma semana para lançar um mapa de lojas. Use MoSCoW para avaliar busca, vitrine, favoritos e tema escuro.” Observe se a resposta considera o objetivo mínimo do lançamento.
+- **Software**  
+  “A busca fica lenta entre 9h e 11h. Use Ishikawa para separar possíveis causas e sugerir medições.” Procure testes que ajudem a distinguir as hipóteses.
+
+## Métodos
+
+| Necessidade | Métodos |
+| --- | --- |
+| Estruturar o problema | [MECE](./references/mece.md) |
+| Investigar causas | [5 Porquês](./references/five-whys.md), [Ishikawa](./references/ishikawa.md), [Teoria das Restrições](./references/constraints.md) |
+| Priorizar | [Pareto](./references/pareto.md), [Eisenhower](./references/eisenhower.md), [RICE](./references/rice.md), [MoSCoW](./references/moscow.md) |
+| Escolher entre alternativas | [Matriz de decisão ponderada](./references/decision-matrix.md), [Custo-benefício](./references/cost-benefit.md), [Árvore de decisão](./references/decision-tree.md) |
+| Analisar o contexto estratégico | [SWOT (FOFA)](./references/swot.md), [Cinco Forças de Porter](./references/porter.md), [Planejamento de cenários](./references/scenarios.md) |
+| Antecipar riscos e agir sob mudança | [Pré-mortem](./references/pre-mortem.md), [Matriz de risco](./references/risk-matrix.md), [Ciclo OODA](./references/ooda.md) |
+| Melhorar processos | [Ciclo PDCA](./references/pdca.md) |
+| Gerar ideias | [Primeiros Princípios](./references/first-principles.md), [Pensamento lateral](./references/lateral-thinking.md), [SCAMPER](./references/scamper.md) |
+| Planejar a execução | [5W2H](./references/5w2h.md) |
+
+As [instruções](./SKILL.md) orientam o assistente a consultar apenas os guias selecionados. Ele pode combinar métodos quando uma etapa depende do resultado de outra. Por exemplo, Pareto identifica o defeito mais frequente e os 5 Porquês ajudam a investigar sua origem.
+
+Encontrou um resultado inesperado? [Relate o caso](https://github.com/mamura/skills/issues/new) com um exemplo anonimizado, a ferramenta e a resposta esperada.
