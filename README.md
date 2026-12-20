@@ -1,5 +1,7 @@
 # Skills para assistentes de IA
 
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-3054AB)](./LICENSE) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-padr%C3%A3o_aberto-132447)](https://agentskills.io/specification)
+
 Uma skill é uma pasta de instruções que ensina o assistente a realizar uma tarefa. Você instala uma vez e pode usá-la em conversas diferentes, sem repetir o procedimento inteiro a cada pedido.
 
 ## [Problem Solving](./business/problem-solving/)

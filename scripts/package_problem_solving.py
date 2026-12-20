@@ -16,6 +16,7 @@ def main():
 
     paths = ["SKILL.md", "agents/openai.yaml", *guides]
     files = {f"problem-solving/{name}": (SKILL / name).read_bytes() for name in paths}
+    files["problem-solving/LICENSE"] = (ROOT / "LICENSE").read_bytes()
     output = ROOT / "dist" / "problem-solving.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w") as archive:

@@ -1,4 +1,8 @@
+![Problem Solving • 22 métodos para tomar decisões com IA](./cover.webp)
+
 # Problem Solving
+
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-3054AB)](../../LICENSE) [![22 métodos](https://img.shields.io/badge/M%C3%A9todos-22-CBEF30)](#métodos) [![Instalação no Codex e no Claude](https://img.shields.io/badge/Instala%C3%A7%C3%A3o-Codex_%2B_Claude-132447)](#instalação)
 
 [Baixar problem-solving.zip](https://github.com/mamura/skills/raw/refs/heads/master/dist/problem-solving.zip) · [Ler o SKILL.md](./SKILL.md) · [Ver os testes](../../tests/problem-solving.md)
 
