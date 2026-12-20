@@ -1,0 +1,58 @@
+name: Publish Problem Solving v1.0.0
+on:
+  push:
+    branches: [release/problem-solving-v1.0.0]
+    paths: [.github/workflows/publish-v1.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'mamura/skills' && github.event.before == 'e81aaa386000a798d235ac6630a4d66644e43ece'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_REPO: mamura/skills
+      GH_TOKEN: ${{ github.token }}
+      TARGET: e81aaa386000a798d235ac6630a4d66644e43ece
+      DIGEST: e93fe40869aa5c237759d5af68bf5160da654606484ae9245414b0a3cc779c8f
+    steps:
+      - name: Verify approved commit and ZIP
+        run: |
+          test "$(gh api repos/mamura/skills/commits/master --jq .sha)" = "$TARGET"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/mamura/skills/contents/dist/problem-solving.zip?ref=$TARGET" > problem-solving.zip
+          echo "$DIGEST  problem-solving.zip" | sha256sum -c -
+          unzip -tq problem-solving.zip
+      - name: Publish v1.0.0 with the validated package
+        run: |
+          cat > notes.md <<'NOTES'
+          ## Problem Solving
+
+          Descreva um problema em linguagem natural e a skill orienta o assistente a escolher entre 22 métodos para investigar causas, comparar alternativas, priorizar tarefas e planejar ações. Você também pode pedir um método pelo nome.
+
+          ## Como começar
+
+          Baixe **problem-solving.zip** em Assets. Os arquivos Source code incluem o repositório inteiro. Consulte as [instruções de instalação para Codex, Claude Code e Claude na web](https://github.com/mamura/skills/tree/v1.0.0/business/problem-solving#instalação).
+
+          Experimente com uma pergunta de logística.
+
+          > Recebemos 1.000 pedidos por dia. Conseguimos separar 1.200, conferir 850, embalar 1.100 e expedir 1.300. Contratar mais pessoas para a separação resolveria os atrasos? Como verificar?
+
+          ## Nesta versão
+
+          - 22 guias em português, incluindo Ishikawa, Pareto, SWOT, RICE, MoSCoW e 5W2H.
+          - Critérios para escolher e combinar métodos, distinguir hipóteses de fatos e propor próximos passos.
+          - [Cenários de avaliação manual](https://github.com/mamura/skills/blob/v1.0.0/tests/problem-solving.md) e validação automatizada da estrutura e do pacote.
+          - [Licença MIT](https://github.com/mamura/skills/blob/v1.0.0/LICENSE).
+
+          SHA-256 de `problem-solving.zip`  
+          `e93fe40869aa5c237759d5af68bf5160da654606484ae9245414b0a3cc779c8f`
+          NOTES
+          gh release create v1.0.0 problem-solving.zip --target "$TARGET" --title "Problem Solving v1.0.0" --notes-file notes.md
+      - name: Verify public release and downloaded ZIP
+        run: |
+          test "$(gh api repos/mamura/skills/commits/v1.0.0 --jq .sha)" = "$TARGET"
+          gh release view v1.0.0 --json isDraft,isPrerelease --jq '[.isDraft,.isPrerelease] | any' | grep -qx false
+          gh release download v1.0.0 --pattern problem-solving.zip --dir verify
+          cmp problem-solving.zip verify/problem-solving.zip
