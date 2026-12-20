@@ -1,0 +1,28 @@
+name: Validate skills
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: ruff check scripts tests/validator
+      - run: ruff format --check scripts tests/validator
+      - run: python -m pytest -q tests/validator
+      - run: python scripts/validate.py --check-zip
+      - run: python scripts/package_problem_solving.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: problem-solving
+          path: dist/problem-solving.zip
+          if-no-files-found: error
