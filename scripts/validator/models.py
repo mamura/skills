@@ -8,6 +8,7 @@ class Severity(StrEnum):
     WARNING = "warning"
     INFO = "info"
 
+
 @dataclass(frozen=True, slots=True)
 class ValidationIssue:
     severity: Severity
@@ -16,6 +17,7 @@ class ValidationIssue:
     file: Path | None = None
     line: int | None = None
 
+
 @dataclass(slots=True)
 class ValidationResult:
     name: str
@@ -23,19 +25,11 @@ class ValidationResult:
 
     @property
     def errors(self) -> list[ValidationIssue]:
-        return [
-            issue
-            for issue in self.issues
-            if issue.severity == Severity.ERROR
-        ]
+        return [issue for issue in self.issues if issue.severity == Severity.ERROR]
 
     @property
     def warnings(self) -> list[ValidationIssue]:
-        return [
-            issue
-            for issue in self.issues
-            if issue.severity == Severity.WARNING
-        ]
+        return [issue for issue in self.issues if issue.severity == Severity.WARNING]
 
     @property
     def passed(self) -> bool:

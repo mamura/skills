@@ -33,3 +33,18 @@ Para gerar o ZIP de Problem Solving com Python 3, execute na raiz do repositóri
 ```bash
 python3 scripts/package_problem_solving.py
 ```
+
+## Validação local
+
+Na raiz do clone, com Python 3.12 e o ambiente virtual ativo, execute:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python scripts/validate.py business/problem-solving
+python scripts/validate.py --check-zip
+python -m pytest -q tests/validator
+```
+
+Sem argumentos, o validador procura pastas em `<categoria>/<skill>`. Ele verifica estrutura, nome, frontmatter, configuração opcional do agente, arquivos de destino dos links Markdown locais e referências. Guias sem link direto no SKILL.md geram avisos. Erros retornam código 1. Links externos e âncoras não são verificados.
+
+A opção `--check-zip` compara o conteúdo do ZIP de Problem Solving com os originais e a licença. Se as fontes mudarem, gere o ZIP novamente antes de enviar as alterações. A validação estrutural não mede a qualidade das respostas do agente.

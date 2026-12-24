@@ -1,6 +1,7 @@
 """Gera dist/problem-solving.zip com os arquivos necessários à execução."""
-from pathlib import Path
+
 import re
+from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,7 +11,9 @@ SKILL = ROOT / "business" / "problem-solving"
 def main():
     instructions = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     guides = sorted(re.findall(r"\]\((?:\./)?(references/[\w-]+\.md)\)", instructions))
-    available = sorted("references/" + p.name for p in (SKILL / "references").glob("*.md"))
+    available = sorted(
+        "references/" + p.name for p in (SKILL / "references").glob("*.md")
+    )
     if not guides or guides != available:
         raise ValueError("Confira guias ausentes, duplicados ou sem link no SKILL.md.")
 
