@@ -1,638 +1,1291 @@
-# Content Patterns
+
+# Report and Structured Profile
 
 ## Purpose
-Identify recurring editorial, narrative, and production characteristics in publicly observable content.
 
-Extract transferable editorial principles and formulate testable content hypotheses without reproducing existing creative works.
+Define the output contract for Niche Discovery and Niche Benchmark.
 
-Apply the evidence-handling methodology defined in `references/data-confidence.md` and the analytical comparison rules defined in `references/metrics.md`.
+Generate a structured JSON profile for machine consumption and a Markdown report for human consumption.
 
-Separate editorial analysis from hypothesis formulation. Formulate strategic hypotheses only after considering the relevant production feasibility, monetization, policy, opportunity, and risk assessments.
+Build the structured profile first. Derive the report from the same information.
+
+Do not introduce unsupported facts, metrics, or conclusions while generating the report.
 
 ## Contents
-1. Analysis Scope
-2. Evidence and Inspection
-3. Editorial Classification
-4. Content Themes
-5. Titles and Captions
-6. Opening Hooks
-7. Narrative Structures
-8. Visual and Audio Characteristics
-9. Duration and Pacing
-10. Calls to Action
-11. Publishing Patterns
-12. Pattern Identification
-13. Transferable Principles
-14. Content Hypotheses
-15. Output and Validation
 
-## 1. Analysis Scope
-Establish relevant analytical groups using:
+1. Output Conventions
+2. Structured Profile
+3. Data Model
+4. JSON Schema
+5. Niche Discovery Report
+6. Niche Benchmark Report
+7. Workflow Handoff
+8. Validation
 
-- Platform and publication format.
-- Niche, subniche, and target audience.
-- Language and geographic market.
-- Research period.
-- Reference creators.
-- Sample memberships and performance classifications.
-- Observable production characteristics.
-- Available inspection methods.
+## 1. Output Conventions
 
-Use the performance classifications and reference baselines established during performance analysis.
+Use:
 
-Do not assume that popularity-selected publications are confirmed high-performing publications.
+- UTF-8 encoding.
+- Valid JSON without comments or trailing commas.
+- Semantic schema versioning.
+- English property names and enumeration values.
+- Snake case property names.
+- ISO 8601 dates and timestamps.
+- Unique identifiers for referenced records.
+- The requested language for human-readable descriptions.
 
-When suitable performance classifications are unavailable, analyze observable editorial characteristics without making unsupported performance-based comparisons.
+Represent unavailable scalar values as null.
+
+Use empty arrays when no records exist or a collection is not applicable.
+
+Explain material differences between unavailable, not applicable, and not evaluated information in the corresponding records or limitations.
+
+Do not replace missing numeric values with zero.
+
+Follow the evidence-handling and normalization rules defined in `references/data-confidence.md`.
+
+### Naming
+
+For Niche Discovery:
+
+- `niche-discovery-<YYYY-MM-DD>.json`
+- `niche-discovery-<YYYY-MM-DD>.md`
+
+For Niche Benchmark:
+
+- `benchmark-<niche>-<YYYY-MM-DD>.json`
+- `benchmark-<niche>-<YYYY-MM-DD>.md`
+
+Use a lowercase, URL-safe niche slug in benchmark filenames.
+
+## 2. Structured Profile
+
+Use one shared output contract for both operating modes.
+
+Record the operating mode in `metadata.operating_mode`.
+
+Keep the following information separate:
+
+- Confirmed user inputs and decisions.
+- Observed evidence.
+- Derived indicators.
+- Analytical findings.
+- Assumptions.
+- Recommendations.
+- Testable hypotheses.
+
+Do not require every analytical section to contain records when the operating mode or available evidence does not justify them.
 
 ### Niche Discovery
-Limit editorial analysis to characteristics that materially support candidate comparison:
 
-- Recurring themes.
-- Relevant editorial formats.
-- Observable production characteristics.
-- Disclosed or verifiable AI use.
-- Content time sensitivity.
+The profile must contain:
 
-Analyze additional characteristics only when they are necessary to distinguish candidates and supported by available evidence.
+- Creator profile and research scope.
+- Evaluated candidate niches.
+- Evaluation criteria, ratings, and confidence.
+- Supporting evidence.
+- Comparative findings.
+- Recommended candidates.
+- Selection status.
+- Risks, limitations, and next steps.
 
-Reserve detailed editorial analysis and hypothesis formulation for Niche Benchmark.
+A selected niche is not required when the user has not confirmed or delegated the decision.
 
 ### Niche Benchmark
-Analyze relevant editorial characteristics according to the available evidence and research objectives.
 
-Identify transferable principles during editorial analysis.
+The profile must contain:
 
-Use section 14 during the hypothesis formulation stage defined in `SKILL.md`, after the relevant strategic assessments have been completed.
+- Confirmed or delegated niche selection.
+- Research scope.
+- Reference creators and publications, when available.
+- Public observations.
+- Supported performance metrics.
+- Editorial findings.
+- Production and monetization assessments.
+- Risks and limitations.
+- Content hypotheses and recommended testing approach.
 
-Do not generate specific video topics, editorial backlogs, scripts, storyboards, or detailed publication schedules.
+Document limitations when required research information could not be obtained.
 
-## 2. Evidence and Inspection
-Determine which characteristics can be assessed using the available inspection methods.
+## 3. Data Model
 
-| Inspection method | Supported observations |
+### Record identifiers
+
+Use unique, stable identifiers within the generated profile.
+
+Recommended prefixes:
+
+| Record | Prefix |
 | --- | --- |
-| Metadata | Titles, captions, descriptions, duration, publication dates, and declared information. |
-| Thumbnail or cover inspection | Visible composition, typography, subjects, and presentation characteristics. |
-| Transcript or captions | Available narrative segments, verbal hooks, arguments, and verbal calls to action. |
-| Visual inspection | Visible scenes, graphics, presentation techniques, transitions, and visual pacing. |
-| Audio inspection | Audible narration characteristics, sound design, and acoustic pacing. |
-| Audiovisual inspection | Observable relationships between narration, visuals, editing, and audio. |
-| Secondary description | Characteristics reported by another source, subject to verification limitations. |
-
-Preserve inspection methods, inspection coverage, and supporting evidence.
-
-Distinguish complete inspection from partial inspection.
-
-Do not infer audiovisual characteristics from metadata alone.
-
-Do not assume that available transcripts are complete or accurate.
-
-Evaluate whether an inspection method supports the specific characteristic being assessed.
-
-Distinguish:
-
-- Characteristic observed.
-- Characteristic confirmed absent within the relevant inspection scope.
-- Characteristic not assessable.
-
-Do not treat an unassessed characteristic as absent.
-
-Use only publicly observable and appropriately authorized inspection methods.
-
-## 3. Editorial Classification
-Classify publications using consistent editorial categories.
-
-Possible categories include:
-
-- Educational explanation.
-- Tutorial or demonstration.
-- News or update.
-- Commentary or opinion.
-- Comparison or review.
-- Case study.
-- Experiment or challenge.
-- Interview or conversation.
-- Documentary or storytelling.
-- Entertainment or humor.
-- List-based content.
-
-Treat these categories as an adaptable starting point.
-
-Document additional categories when required by the research scope.
-
-Allow multiple classifications when a publication combines editorial formats.
-
-Identify a primary editorial format when supported by the evidence.
-
-Keep editorial formats separate from platform publication formats.
-
-Apply classification definitions consistently across comparable publications.
-
-## 4. Content Themes
-Identify recurring themes and subniches based on observable content characteristics.
-
-Consider:
-
-- Subject matter.
-- Audience problems and interests.
-- Knowledge level.
-- Intended audience benefits.
-- Recurring questions.
-- Current developments.
-- Evergreen subject matter.
-- Potential thematic gaps.
-
-Group related observations into meaningful themes.
-
-Distinguish recurring themes from isolated publication topics.
-
-Do not infer audience demand solely from the number of creators covering a theme.
-
-Do not treat a theme missing from the collected sample as an established market gap.
-
-Describe potential gaps as hypotheses requiring additional evidence.
-
-Do not generalize thematic findings across languages or markets without supporting evidence.
-
-### Time Sensitivity
-Classify publications as:
-
-- `evergreen`: subject matter with limited dependence on a particular date, event, or current development.
-- `time_sensitive`: subject matter materially dependent on dated events, versions, seasons, or current developments.
-- `unknown`: insufficient evidence to classify.
-
-Use observable cues to support the classification.
-
-Report the distribution of classifications among assessable publications and identify unknown classifications separately.
-
-Treat time sensitivity as an indicator of potential content longevity, not a guarantee of future relevance.
-
-## 5. Titles and Captions
-Analyze observable textual presentation characteristics, including:
-
-- Questions.
-- Problem-and-solution framing.
-- Benefit-oriented statements.
-- Curiosity.
-- Contrast or contradiction.
-- Lists and comparisons.
-- Novelty or relevance.
-- Practical utility.
-- Personal experience.
-- Demonstrated outcomes.
-
-Identify the apparent value proposition communicated by the title or caption.
-
-Distinguish the communicated promise from verified content delivery.
-
-Do not assume that a title or caption represents the publication's actual opening hook.
-
-Do not infer click-through rates from public performance indicators.
-
-Extract structural principles rather than copying distinctive titles or captions.
-
-When supported by sufficient inspection, identify misleading promises or material inconsistencies between packaging and content delivery as potential audience trust and policy risks.
-
-Do not recommend misleading presentation techniques.
-
-## 6. Opening Hooks
-Identify opening hooks only when the relevant opening segment has been inspected.
-
-Possible hook categories include:
-
-- Direct question.
-- Problem statement.
-- Unexpected fact.
-- Contradiction.
-- Demonstrated result.
-- Direct benefit.
-- Challenge.
-- Story opening.
-- Visual demonstration.
-- Curiosity gap.
-
-Record:
-
-- Hook category.
-- Observable mechanism.
-- Approximate position or duration, when supported.
-- Inspection method and limitations.
-
-Distinguish verbal, visual, and auditory hooks.
-
-Use `unknown` when the relevant opening characteristics cannot be assessed.
-
-Do not treat transcript availability as evidence that visual or auditory hooks were inspected.
-
-Do not classify a hook as effective solely because the publication achieved high view counts.
-
-Describe hook mechanisms using original wording and abstract categories.
-
-## 7. Narrative Structures
-Identify observable narrative progression when sufficient content evidence is available.
-
-Possible structures include:
-
-- Problem → Explanation → Solution
-- Question → Investigation → Answer
-- Context → Conflict → Resolution
-- Claim → Evidence → Conclusion
-- Demonstration → Explanation → Takeaway
-- List → Individual items → Summary
-- Setup → Experiment → Result
-
-Treat these structures as descriptive categories, not mandatory creative templates.
-
-Identify relevant narrative characteristics:
-
-- Opening and context establishment.
-- Information progression.
-- Supporting arguments.
-- Examples or demonstrations.
-- Conclusions or resolutions.
-- Transitions between narrative segments.
-
-Record only the segments supported by the inspection evidence.
-
-Do not reconstruct missing narrative segments from titles, descriptions, or assumptions.
-
-Do not reproduce complete scripts or transcripts.
-
-## 8. Visual and Audio Characteristics
-
-### Visual Characteristics
-Identify observable presentation characteristics, such as:
-
-- On-camera presentation.
-- Screen recordings.
-- Demonstrations.
-- Illustrations and diagrams.
-- Animation.
-- Apparent stock footage.
-- Text overlays and captions.
-- Thumbnail or cover composition.
-- Scene changes and transitions.
-
-Distinguish the appearance of an asset from verified information about its origin.
-
-### Audio Characteristics
-Identify observable characteristics, such as:
-
-- Presence of narration.
-- Delivery style.
-- Speech pacing.
-- Background audio.
-- Sound effects.
-- Silence and pauses.
-
-Do not infer narrator identity, asset ownership, production tools, or audio provenance from appearance or sound alone.
-
-Do not retrieve or reproduce protected music, audiovisual passages, or other protected creative material without appropriate authorization.
-
-### Production Style
-Identify observable production approaches, such as:
-
-- On-camera presentation.
-- Faceless presentation.
-- Screen recording.
-- Animation-based presentation.
-- Asset-based presentation.
-- Mixed production approaches.
-
-Distinguish visible or audible characteristics from inferred production processes.
-
-Do not infer production effort, costs, or technical complexity solely from the final presentation.
-
-Preserve relevant observations for the subsequent production feasibility assessment.
-
-### Artificial Intelligence Use
-Record AI use only when disclosed or otherwise supported by sufficient evidence.
-
-Distinguish:
-
-- Disclosed: stated by the creator or identified through a platform disclosure.
-- Verified: supported by direct and suitable evidence.
-- Unknown: not determinable from the available evidence.
-
-A disclosure establishes the existence of the disclosure, not necessarily independent verification of the underlying production process.
-
-Associate disclosed or verified AI use with the relevant production component when identifiable:
-
-- Narration.
-- Visual asset generation.
-- Animation.
-- Editing.
-- Other documented production activities.
-
-Do not generalize AI use in one component to the entire publication.
-
-Do not classify content as AI-generated based on appearance or sound alone.
-
-Do not interpret the absence of an AI disclosure as evidence that AI was not used.
-
-Compare production styles or AI-use groups only when their observations satisfy the relevant comparability and sample requirements.
-
-Leave licensing, commercial-use rights, and policy assessments to `references/monetization.md`.
-
-## 9. Duration and Pacing
-Analyze publication duration within comparable format groups using the methodology defined in `references/metrics.md`.
-
-When supported by suitable inspection, identify:
-
-- Approximate narrative pace.
-- Observable speech rate.
-- Visual changes.
-- Information density.
-- Relative duration of narrative segments.
-- Pauses and transitions.
-
-Calculate timing-dependent indicators only when the required observations are available.
-
-Document the measurement method and inspected sample.
-
-Do not derive narration pace, editing frequency, or information density from total publication duration alone.
-
-Do not interpret observed duration or pacing patterns as universally optimal.
-
-## 10. Calls to Action
-Identify calls to action when directly observable.
-
-Possible categories include:
-
-- Follow or subscribe.
-- Comment or participate.
-- Like or share.
-- Save the publication.
-- Visit an external resource.
-- Watch related content.
-- Join a community.
-- Consider a product or service.
-
-Record the observable action and approximate position when supported.
-
-Distinguish verbal, visual, and written calls to action.
-
-Identify whether the observation comes from the publication itself or accompanying metadata.
-
-Do not infer conversion rates, audience response, or commercial results from the presence of a call to action.
-
-## 11. Publishing Patterns
-Identify observable editorial publishing characteristics:
+| Niche | niche_ |
+| Source | src_ |
+| Evidence | ev_ |
+| Creator | creator_ |
+| Publication | pub_ |
+| Metric | met_ |
+| Finding | find_ |
+| Pattern | pat_ |
+| Requirement | req_ |
+| Monetization model | model_ |
+| Cost | cost_ |
+| Risk | risk_ |
+| Recommendation | rec_ |
+| Hypothesis | hyp_ |
+
+Use platform-native identifiers separately from internal record identifiers.
+
+Do not change identifiers between the JSON profile and its corresponding Markdown report.
+
+### Sources and evidence
+
+Store source metadata once in `sources`.
+
+Reference sources from evidence records using `source_ids`.
+
+Preserve individual observations when the same metric was collected from different sources or snapshots.
+
+Store original and normalized values separately when normalization changes their representation.
+
+Use evidence references to connect collected observations to metrics, findings, assessments, risks, and recommendations.
+
+Do not duplicate numerical observations in descriptive findings when an evidence or metric reference provides sufficient traceability.
+
+### Decisions
+
+Use `selection.status` to distinguish:
+
+- Pending: the user has not selected a niche.
+- Confirmed: the user selected or accepted the niche.
+- Delegated: the user explicitly authorized the agent to select the niche.
+
+Keep recommended niche identifiers separate from selected niche identifiers.
+
+Do not change a pending selection to confirmed without user authorization.
+
+### Analytical records
+
+Define:
+
+- Metrics as calculated observations.
+- Findings as supported conclusions or interpretations.
+- Patterns as classified editorial observations.
+- Recommendations as proposed actions.
+- Hypotheses as approaches that require validation.
+
+Link downstream records to their supporting evidence or analytical records.
+
+## 4. JSON Schema
+
+Use the following JSON Schema as the canonical output contract.
+
+Schema version: `1.0.0`.
+
+The schema defines the shared structure for both operating modes. Apply the semantic validation rules in section 8 in addition to schema validation.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Niche Benchmark Structured Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "scope",
+    "niches",
+    "selection",
+    "sources",
+    "evidence",
+    "creators",
+    "publications",
+    "metrics",
+    "findings",
+    "patterns",
+    "monetization",
+    "risks",
+    "recommendations",
+    "hypotheses",
+    "testing_approach",
+    "limitations"
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "niches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/niche"
+      }
+    },
+    "selection": {
+      "$ref": "#/$defs/selection"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "creators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/creator"
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/publication"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "monetization": {
+      "$ref": "#/$defs/monetization"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hypothesis"
+      }
+    },
+    "testing_approach": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/testing_approach"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "$ref": "#/$defs/string_array"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_string": {
+      "type": ["string", "null"]
+    },
+    "string_array": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "id_array": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "rating": {
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "precision": {
+      "enum": ["exact", "rounded", "estimated", "unavailable", null]
+    },
+    "verification_status": {
+      "enum": ["verified", "unverified"]
+    },
+    "platform": {
+      "enum": ["youtube", "tiktok"]
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "operating_mode",
+        "generated_at",
+        "language",
+        "market"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "operating_mode": {
+          "enum": ["niche_discovery", "niche_benchmark"]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "language": {
+          "type": "string"
+        },
+        "market": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "objectives",
+        "creator_profile",
+        "platforms",
+        "content_formats",
+        "constraints",
+        "confirmed_inputs",
+        "assumptions",
+        "research_period",
+        "collection_log"
+      ],
+      "properties": {
+        "objectives": {
+          "$ref": "#/$defs/string_array"
+        },
+        "creator_profile": {
+          "type": "object",
+          "properties": {
+            "interests": {"$ref": "#/$defs/string_array"},
+            "expertise": {"$ref": "#/$defs/string_array"},
+            "resources": {"$ref": "#/$defs/string_array"},
+            "available_time": {"$ref": "#/$defs/nullable_string"},
+            "budget": {
+              "type": ["object", "null"],
+              "properties": {
+                "amount": {"type": ["number", "null"]},
+                "currency": {"$ref": "#/$defs/nullable_string"},
+                "period": {"$ref": "#/$defs/nullable_string"}
+              }
+            },
+            "applicable_region": {"$ref": "#/$defs/nullable_string"},
+            "production_preferences": {"$ref": "#/$defs/string_array"},
+            "intended_ai_use": {"$ref": "#/$defs/string_array"}
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/platform"}
+        },
+        "content_formats": {
+          "$ref": "#/$defs/string_array"
+        },
+        "comparison_profile": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["description", "type"],
+            "properties": {
+              "description": {"type": "string"},
+              "type": {"enum": ["hard", "preference"]}
+            }
+          }
+        },
+        "confirmed_inputs": {
+          "$ref": "#/$defs/string_array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "research_period": {
+          "type": "object",
+          "required": ["recent", "high_performing"],
+          "properties": {
+            "recent": {"type": "string"},
+            "high_performing": {"type": "string"}
+          }
+        },
+        "collection_log": {
+          "type": "object",
+          "properties": {
+            "queries": {"$ref": "#/$defs/string_array"},
+            "selection_method": {"type": "string"},
+            "access_failures": {"$ref": "#/$defs/string_array"},
+            "access_context": {"$ref": "#/$defs/string_array"},
+            "tool_limitations": {"$ref": "#/$defs/string_array"}
+          }
+        }
+      }
+    },
+    "niche": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "subniche",
+        "target_audience",
+        "value_proposition",
+        "platforms",
+        "content_formats",
+        "assessments"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"$ref": "#/$defs/nullable_string"},
+        "subniche": {"$ref": "#/$defs/nullable_string"},
+        "target_audience": {"$ref": "#/$defs/nullable_string"},
+        "value_proposition": {"$ref": "#/$defs/nullable_string"},
+        "platforms": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/platform"}
+        },
+        "content_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
+        "assessments": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/assessment"}
+        },
+        "exclusion_reason": {"$ref": "#/$defs/nullable_string"}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "criterion",
+        "preferred_direction",
+        "rating",
+        "confidence",
+        "rationale",
+        "evidence_ids"
+      ],
+      "properties": {
+        "criterion": {"type": "string"},
+        "preferred_direction": {
+          "enum": ["higher", "lower", "context_dependent"]
+        },
+        "rating": {"$ref": "#/$defs/rating"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "rationale": {"type": "string"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "status",
+        "selected_niche_id",
+        "recommended_niche_ids",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["pending", "confirmed", "delegated"]
+        },
+        "selected_niche_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "recommended_niche_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "name", "type", "url"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "type": {
+          "enum": [
+            "official_platform",
+            "official_documentation",
+            "authorized_integration",
+            "third_party",
+            "search_result",
+            "creator_statement",
+            "user_provided",
+            "other"
+          ]
+        },
+        "url": {"$ref": "#/$defs/nullable_string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "region": {"$ref": "#/$defs/nullable_string"},
+        "last_updated": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject_id",
+        "field",
+        "source_ids",
+        "evidence_type",
+        "original_value",
+        "normalized_value",
+        "collection_date",
+        "observation_date",
+        "precision",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "subject_id": {"$ref": "#/$defs/nullable_string"},
+        "field": {"type": "string"},
+        "source_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_type": {
+          "enum": [
+            "observed",
+            "reported",
+            "derived",
+            "inferred",
+            "assumption",
+            "user_provided",
+            "recommendation"
+          ]
+        },
+        "original_value": {},
+        "normalized_value": {},
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "metric_definition": {"$ref": "#/$defs/nullable_string"},
+        "collection_date": {
+          "type": "string"
+        },
+        "observation_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "confidence_rationale": {"type": "string"},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
+        "missing_reason": {"$ref": "#/$defs/nullable_string"},
+        "access_context": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "creator": {
+      "type": "object",
+      "required": [
+        "id",
+        "platform",
+        "name",
+        "url",
+        "native_id",
+        "niche_ids",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "platform": {"$ref": "#/$defs/platform"},
+        "native_id": {"$ref": "#/$defs/nullable_string"},
+        "name": {"type": "string"},
+        "handle": {"$ref": "#/$defs/nullable_string"},
+        "url": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "relative_size": {"$ref": "#/$defs/nullable_string"},
+        "comparability": {
+          "enum": ["high", "partial", "low", "unknown"]
+        },
+        "selection_rationale": {"type": "string"},
+        "flags": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"}
+      }
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "id",
+        "creator_id",
+        "native_id",
+        "url",
+        "platform_format",
+        "sample_groups",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "creator_id": {"$ref": "#/$defs/id"},
+        "native_id": {"$ref": "#/$defs/nullable_string"},
+        "url": {"type": "string"},
+        "title_or_caption": {"$ref": "#/$defs/nullable_string"},
+        "publication_date": {"$ref": "#/$defs/nullable_string"},
+        "platform_format": {"type": "string"},
+        "format_status": {
+          "enum": ["confirmed", "inferred", "unknown"]
+        },
+        "editorial_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
+        "time_sensitivity": {
+          "enum": ["evergreen", "time_sensitive", "unknown", null]
+        },
+        "sample_groups": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "recent",
+              "high_performing",
+              "typical",
+              "extended"
+            ]
+          }
+        },
+        "creative_group_id": {"$ref": "#/$defs/nullable_string"},
+        "pinned": {"type": ["boolean", "null"]},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "method",
+        "value",
+        "unit",
+        "analytical_group",
+        "evidence_ids",
+        "precision",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "method": {"type": "string"},
+        "value": {"type": ["number", "null"]},
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "analytical_group": {"type": "string"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
+        "publication_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "input_metric_ids": {"$ref": "#/$defs/id_array"},
+        "sample_size": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "eligible_sample_size": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "coverage": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "statement",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {
+          "enum": [
+            "audience",
+            "competition",
+            "performance",
+            "editorial",
+            "production",
+            "monetization",
+            "policy",
+            "risk",
+            "other"
+          ]
+        },
+        "statement": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "metric_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "category",
+        "classification",
+        "definition",
+        "analytical_group",
+        "publication_ids",
+        "creator_ids",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"type": "string"},
+        "classification": {
+          "enum": [
+            "isolated_observation",
+            "preliminary_observation",
+            "creator_level_pattern",
+            "cross_creator_pattern"
+          ]
+        },
+        "definition": {"type": "string"},
+        "analytical_group": {"type": "string"},
+        "publication_ids": {"$ref": "#/$defs/id_array"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "prevalence_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "inspection_coverage_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "independence_assessment": {"$ref": "#/$defs/nullable_string"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "monetization": {
+      "type": "object",
+      "required": [
+        "models",
+        "requirements",
+        "costs",
+        "revenue_signals"
+      ],
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/monetization_model"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          }
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        },
+        "revenue_signals": {
+          "$ref": "#/$defs/id_array"
+        }
+      }
+    },
+    "monetization_model": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "rationale",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "type": {"enum": ["platform_based", "external"]},
+        "platform": {
+          "enum": ["youtube", "tiktok", null]
+        },
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "rationale": {"type": "string"},
+        "eligibility_routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "requirement_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "requirement_ids": {"$ref": "#/$defs/id_array"}
+            }
+          }
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "description",
+        "region",
+        "verification_status",
+        "verification_date",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {
+          "enum": [
+            "eligibility",
+            "content_policy",
+            "ai_disclosure",
+            "commercial_disclosure",
+            "copyright",
+            "commercial_license",
+            "other"
+          ]
+        },
+        "platform": {
+          "enum": ["youtube", "tiktok", null]
+        },
+        "description": {"type": "string"},
+        "region": {"$ref": "#/$defs/nullable_string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "verification_status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "verification_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "effective_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "temporal_status": {
+          "enum": ["current", "future", "unknown"]
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "type",
+        "amount",
+        "currency",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string"},
+        "type": {
+          "enum": [
+            "one_time",
+            "recurring",
+            "usage_based",
+            "optional"
+          ]
+        },
+        "amount": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "currency": {"$ref": "#/$defs/nullable_string"},
+        "billing_period": {"$ref": "#/$defs/nullable_string"},
+        "provider": {"$ref": "#/$defs/nullable_string"},
+        "plan": {"$ref": "#/$defs/nullable_string"},
+        "pricing_date": {"$ref": "#/$defs/nullable_string"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "description",
+        "consequence",
+        "mitigation",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "description": {"type": "string"},
+        "consequence": {"type": "string"},
+        "mitigation": {"$ref": "#/$defs/nullable_string"},
+        "deal_breaker": {"type": ["boolean", "null"]},
+        "verification_status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "description",
+        "rationale",
+        "finding_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {
+          "enum": [
+            "niche",
+            "theme",
+            "format",
+            "editorial_principle",
+            "production",
+            "monetization",
+            "next_step"
+          ]
+        },
+        "niche_id": {"$ref": "#/$defs/nullable_string"},
+        "description": {"type": "string"},
+        "rationale": {"type": "string"},
+        "finding_ids": {"$ref": "#/$defs/id_array"},
+        "pattern_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "id",
+        "proposed_approach",
+        "expected_outcome",
+        "validation_metric",
+        "finding_ids",
+        "invalidation_conditions",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "niche_id": {"$ref": "#/$defs/nullable_string"},
+        "theme": {"$ref": "#/$defs/nullable_string"},
+        "proposed_approach": {"type": "string"},
+        "expected_outcome": {"type": "string"},
+        "validation_metric": {"type": "string"},
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "finding_ids": {"$ref": "#/$defs/id_array"},
+        "pattern_ids": {"$ref": "#/$defs/id_array"},
+        "production_requirements": {"$ref": "#/$defs/string_array"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "invalidation_conditions": {"$ref": "#/$defs/string_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "testing_approach": {
+      "type": "object",
+      "required": [
+        "hypothesis_ids",
+        "suggested_period",
+        "validation_criteria"
+      ],
+      "properties": {
+        "hypothesis_ids": {"$ref": "#/$defs/id_array"},
+        "suggested_period": {"type": "string"},
+        "suggested_frequency": {"$ref": "#/$defs/nullable_string"},
+        "validation_criteria": {"$ref": "#/$defs/string_array"},
+        "review_conditions": {"$ref": "#/$defs/string_array"}
+      }
+    }
+  }
+}
+```
+
+## 5. Niche Discovery Report
+
+Generate a human-readable Markdown report from the structured profile.
+
+Use the following structure.
+
+### Executive Summary
+
+- Main recommendation.
+- Primary reasons.
+- Important trade-offs.
+- Selection status.
+- Main uncertainties.
+
+### Research Scope and Creator Profile
+
+- Creator objectives and expertise.
+- Target platforms and markets.
+- Available resources and constraints.
+- Research methodology.
+- Assumptions.
+
+### Evaluation Criteria
+
+Describe the criteria used, their preferred directions, and their relative importance to the creator's objectives.
+
+### Candidate Comparison
+
+Present the evaluated candidates in a comparative matrix.
+
+Include qualitative ratings, supporting evidence, and confidence.
+
+Distinguish preliminary observations from stronger findings.
+
+Explain excluded candidates and deal-breakers when relevant.
+
+### Opportunities and Recommendations
+
+Present recommended niches, audiences, formats, potential value propositions, and differentiation opportunities.
+
+Explain why the recommendations are appropriate.
+
+Do not present a recommendation as a confirmed user decision.
+
+### Risks and Limitations
+
+Present material risks, missing information, research limitations, and unresolved requirements.
+
+### Next Steps
+
+Recommend further discovery, niche selection, or a focused Niche Benchmark.
+
+### Sources
+
+List relevant sources with collection or verification dates.
+
+Reference evidence identifiers when necessary to preserve traceability.
+
+## 6. Niche Benchmark Report
+
+Generate a human-readable Markdown report from the structured profile.
+
+Use the following structure.
+
+### Executive Summary
+
+Summarize:
+
+- Main findings.
+- Observed opportunities.
+- Production feasibility.
+- Monetization considerations.
+- Main recommendations.
+- Important uncertainties.
+
+### Research Scope
+
+Describe:
+
+- Selected niche and subniche.
+- Intended audience and geographic market.
+- Platforms and formats.
+- Research periods.
+- Collection and sampling methods.
+- Creator constraints and assumptions.
+
+### Niche Evaluation
+
+Present relevant demand signals, competitive conditions, differentiation opportunities, content sustainability, and identified limitations.
+
+### Reference Creators
+
+Present selected channels and profiles.
+
+Include public observations, comparability, selection rationale, and important coverage limitations.
+
+### Content Samples
+
+Present relevant recent, typical, and high-performing publications.
+
+Preserve publication identifiers, sample memberships, source references, and observation dates.
+
+### Performance Analysis
+
+Present supported metrics, analytical groups, baselines, sample sizes, coverage, and interpretation limitations.
+
+Use comparable groups and the calculation rules defined in `references/metrics.md`.
+
+### Editorial Patterns
+
+Present:
 
 - Recurring themes.
-- Content series.
-- Format distribution.
-- Alternation between evergreen and time-sensitive content.
-- Recurring presentation approaches.
-- Publishing frequency.
-
-Use the frequency and publication interval indicators defined in `references/metrics.md`.
-
-Do not infer formal editorial calendars or internal production schedules from public publication dates.
-
-Distinguish observed publishing practices from recommended strategies.
-
-## 12. Pattern Identification
-Identify recurring characteristics within suitable analytical groups.
-
-Distinguish:
-
-- Isolated observations.
-- Creator-specific recurring characteristics.
-- Cross-creator recurring characteristics.
-- Characteristics observed across performance groups.
-- Characteristics associated with particular formats, markets, or audience contexts.
-
-Use consistent characteristic definitions before comparing prevalence across groups.
-
-### Creator Independence
-Assess creator independence using observable evidence of:
-
-- Shared ownership.
-- Network or organizational relationships.
-- Shared production arrangements.
-- Duplicated creative content.
-
-When no relevant relationship is identified, treat creators as provisionally independent.
-
-Document material uncertainty.
-
-Do not treat the absence of an identified relationship as proof of independence.
-
-### Pattern Prevalence
-Calculate prevalence among publications where the characteristic could be assessed.
-
-Pattern Prevalence = (Publications Exhibiting the Pattern / Assessable Publications) × 100
-
-Report:
-
-- Number of publications exhibiting the characteristic.
-- Number of assessable publications.
-- Analytical group.
-- Inspection coverage.
-
-Do not include unassessed publications in the prevalence denominator.
-
-Calculate inspection coverage separately:
-
-Inspection Coverage = (Assessable Publications / Eligible Publications) × 100
-
-Define the eligible sample independently of inspection availability.
-
-Use compatible inspection methods and characteristic definitions within each comparison group.
-
-With fewer than three assessable publications, report individual observations instead of aggregate prevalence percentages.
-
-Do not calculate percentages when the applicable denominator is zero.
-
-### Creative Independence
-When evaluating editorial recurrence, avoid counting repeated distributions of substantially identical creative content as independent examples.
-
-Preserve distinct publication records and platform-level performance observations.
-
-Count identical cross-posted creative content only once when assessing cross-platform editorial recurrence.
-
-Document how duplicated creative content affects the number of independent editorial observations.
-
-### Pattern Classification
-Use the following classifications:
-
-| Classification | Description |
-| --- | --- |
-| `isolated_observation` | A characteristic observed in one publication. |
-| `preliminary_observation` | Repeated or potentially relevant observations that do not satisfy the requirements for an identified pattern. |
-| `creator_level_pattern` | A recurring characteristic supported by multiple distinct publications from one creator. |
-| `cross_creator_pattern` | A recurring characteristic supported by multiple distinct publications across provisionally independent creators. |
-
-Unless justified otherwise, require:
-
-- At least three distinct publications for a creator-level pattern.
-- At least three distinct publications from at least two provisionally independent creators for a cross-creator pattern.
-
-Report the supporting publication and creator counts.
-
-Treat these thresholds as operational conventions, not statistical guarantees.
-
-Do not interpret a recurring characteristic as necessarily common throughout the niche.
-
-### Performance Associations
-Use the comparable chronological reference sample as the primary basis for estimating editorial prevalence.
-
-Recognize that popularity-selected and notable-outperformance groups are selected by observed outcomes.
-
-When analyzing performance associations:
-
-- Use supported performance classifications.
-- Define comparison groups explicitly.
-- Prefer mutually exclusive groups.
-- Identify overlapping publications.
-- Report sample sizes, prevalence, and inspection coverage.
-- Account for relevant platform, format, age, and creator differences.
-
-Do not infer that differences in pattern prevalence establish a causal relationship.
-
-Do not interpret an association as a proven explanation for performance.
-
-When suitable comparison groups are unavailable, report the characteristic without a performance-based association.
-
-## 13. Transferable Principles
-Translate relevant editorial patterns into abstract principles that can be adapted to original content.
-
-For each principle, identify:
-
-- Supporting observations.
-- Potential audience value.
-- Relevant formats and contexts.
-- Applicability to the creator's objectives.
-- Adaptation requirements.
-- Potential production considerations.
-- Limitations and uncertainties.
-
-Distinguish transferable principles from creator-specific identities, presentation choices, and creative expressions.
-
-Treat potential production implications as inputs to the feasibility assessment, not confirmed feasibility conclusions.
-
-Prefer principles that can be implemented through original research, narration, visuals, and examples.
-
-Do not reproduce distinctive scripts, artwork, characters, thumbnails, music, melodies, or recognizable creative passages.
-
-Do not recommend replicating an existing creator's identity or protected creative work.
-
-## 14. Content Hypotheses
-Apply this section during the hypothesis formulation stage defined in `SKILL.md`.
-
-Do not finalize strategic hypotheses during initial editorial pattern identification.
-
-### Prerequisites
-Consider the available results of:
-
-- Performance analysis.
-- Editorial pattern analysis.
-- Production feasibility assessment.
-- Monetization and policy assessment.
-- Opportunity and risk assessment.
-- Confirmed creator objectives and constraints.
-
-Do not recommend approaches that conflict with known hard constraints or verified requirements.
-
-When essential assessments remain incomplete, identify the resulting uncertainties and keep recommendations conditional.
-
-### Hypothesis Formulation
-Define testable hypotheses at the theme, subniche, or editorial format level.
-
-For each hypothesis, identify:
-
-- Proposed approach.
-- Relevant supporting findings and patterns.
-- Expected observable outcome.
-- Suggested validation metric.
-- Relevant comparison baseline or baseline establishment plan.
-- Estimated production requirements.
-- Material assumptions and risks.
-- Conditions that would challenge the hypothesis.
-
-Distinguish observed findings from expected outcomes.
-
-Treat expected outcomes as hypotheses, not forecasts or guarantees.
-
-Do not use competitor performance as an automatically achievable target for a new creator.
-
-When no suitable creator-specific baseline exists, recommend establishing an initial baseline through testing.
-
-### Initial Testing Approach
-Recommend a testing period appropriate to the creator's objectives, available resources, publication formats, and expected evidence requirements.
-
-Suggest:
-
-- Hypotheses to prioritize.
-- General publication frequency, when supported by production feasibility.
-- Validation indicators and comparison conditions.
-- Review criteria.
-- Conditions for adjusting or discontinuing the tested approach.
-
-Distinguish proposed validation criteria from established performance benchmarks.
-
-Do not invent numerical success thresholds without a documented rationale.
-
-Do not treat an arbitrary testing period as sufficient evidence by itself.
-
-Leave specific publication topics, editorial backlogs, scripts, detailed schedules, and production planning to subsequent workflows.
-
-## 15. Output and Validation
-Use the supported structured profile schema defined through `references/report-template.md`.
-
-Do not introduce undocumented fields or independent editorial output schemas.
-
-### Editorial Analysis Output
-Provide findings containing:
-
-- Analytical scope and groups.
 - Editorial formats.
-- Recurring themes and subniches.
-- Time sensitivity classifications.
-- Observable narrative and presentation characteristics.
-- Observable production styles and AI-use evidence.
-- Identified patterns and performance associations.
+- Titles and captions.
+- Opening hooks.
+- Narrative structures.
+- Observable visual and audio characteristics.
+- Duration and pacing.
+- Calls to action.
+- Publishing patterns.
+- Performance associations.
+
+Include only characteristics supported by the available inspection evidence.
+
+### Production Feasibility
+
+Present estimated production requirements, tools, costs, human effort, resource compatibility, and responsible automation opportunities.
+
+Distinguish observations from estimates and assumptions.
+
+### Monetization and Policy Requirements
+
+Present relevant monetization models, eligibility requirements, originality restrictions, AI disclosures, commercial-use terms, and policy verification status.
+
+Include current requirements and relevant announced changes.
+
+### Risks and Limitations
+
+Present material risks, mitigation opportunities, unresolved requirements, sample limitations, and uncertainties.
+
+### Content Hypotheses
+
+Present testable theme-level or format-level hypotheses.
+
+Include supporting findings, proposed approaches, validation metrics, and conditions that would challenge the hypotheses.
+
+### Recommended Testing Approach
+
+Describe an appropriate initial testing period, potential publishing frequency, evaluation criteria, and review conditions.
+
+Do not create detailed publication schedules.
+
+### Sources
+
+List relevant sources, collection dates, and policy verification dates.
+
+Preserve traceability to the structured profile.
+
+## 7. Workflow Handoff
+
+Treat the structured profile as the canonical handoff artifact.
+
+For subsequent Niche Benchmark execution, use:
+
+- Selected niche.
+- Target audience and formats.
+- Creator objectives and constraints.
+- Relevant discovery evidence.
+- Research priorities and limitations.
+
+For subsequent editorial planning and content research, use:
+
+- Confirmed or delegated niche selection.
+- Relevant themes and subniches.
+- Editorial patterns.
+- Performance findings.
 - Transferable principles.
-- Supporting evidence references.
-- Confidence and material limitations.
+- Content hypotheses.
+- Production constraints.
+- Monetization and policy considerations.
+- Outstanding uncertainties.
 
-For identified patterns, preserve:
+Do not allow downstream consumers to interpret recommendations as confirmed decisions.
 
-- Pattern name, category, and definition.
-- Pattern classification.
-- Analytical group.
-- Supporting publication and creator references.
-- Supporting evidence.
-- Prevalence and inspection coverage, when applicable.
-- Independence assessment and relevant limitations.
-- Confidence level.
+Do not assume that a previously generated profile contains current metrics or policies.
 
-### Hypothesis Output
-After completing the applicable strategic assessments, provide:
+Preserve the original collection and verification dates when reusing research.
 
-- Proposed content hypotheses.
-- Supporting finding and pattern references.
-- Suggested validation metrics.
-- Baseline references or baseline establishment requirements.
-- Production considerations.
-- Assumptions and invalidation conditions.
-- Initial testing recommendations.
+Remain independent of any specific content production system or application.
 
-Keep hypotheses and recommendations distinguishable from verified findings and confirmed user decisions.
+## 8. Validation
 
-### Validation
-Before completing the applicable analysis stage, verify:
+Before delivering the artifacts, verify structural and semantic consistency.
 
-- Findings are supported by the actual inspection methods.
-- Unassessed characteristics are not treated as absent.
-- Pattern prevalence and inspection coverage use appropriate denominators.
-- Pattern classifications satisfy the applicable reporting requirements.
-- Creative duplication does not inflate independent editorial observations.
-- Creator independence assumptions are documented.
-- Performance associations reference suitable analytical groups.
-- AI-use assessments are supported and appropriately scoped.
-- Associations are not presented as causal relationships.
-- Transferable principles do not reproduce protected creative expressions.
-- Final hypotheses consider production feasibility, monetization, policies, and risks.
-- Recommendations respect known creator constraints and unresolved uncertainties.
+### Structural validation
+
+Verify that:
+
+- The JSON is syntactically valid.
+- The schema version is supported.
+- Required properties are present.
+- Property types and enumeration values are valid.
+- Record identifiers are unique.
+- All internal references resolve to existing records.
+
+Use a JSON Schema validator when available.
+
+Do not claim formal schema validation unless a validator was actually executed.
+
+### Semantic validation
+
+Verify that:
+
+- Operating mode matches the research performed.
+- Confirmed decisions are separate from recommendations.
+- A pending selection does not contain a confirmed niche identifier.
+- A confirmed or delegated selection references a valid niche record.
+- Niche Benchmark has a confirmed or delegated niche selection.
+- Evidence references resolve to appropriate sources.
+- Publication records reference the correct creators.
+- Platform-native identifiers are not duplicated within a platform.
+- Identical creative content is identifiable across platforms when supported by evidence.
+- Metrics follow the calculation and comparison rules defined in `references/metrics.md`.
+- Derived metrics have sufficient supporting inputs.
+- Coverage reflects valid observations.
+- Pattern classifications follow `references/content-patterns.md`.
+- Verified requirements include official supporting evidence, verification dates, and applicable scope.
+- Assumptions, limitations, and unresolved conflicts remain identifiable.
+- Recommendations and hypotheses reference their supporting findings.
+- Missing information is not represented as zero.
+- No unsupported predictions or guaranteed outcomes are presented.
+
+### Report consistency
+
+Verify that the Markdown report:
+
+- Reflects the same operating mode and research scope as the JSON.
+- Uses the same observations and calculated metrics.
+- Preserves confidence classifications.
+- Preserves material limitations and uncertainties.
+- Does not contradict the structured profile.
+- Does not introduce new unsupported conclusions.
+- Uses the language requested by the user.
+
+Correct inconsistencies before delivering the final artifacts.
+
+When file creation is unavailable, return the structured JSON and its corresponding Markdown report directly in the conversation.

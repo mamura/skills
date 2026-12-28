@@ -1,15 +1,15 @@
 # Content Patterns
 
 ## Purpose
-
 Identify recurring editorial, narrative, and production characteristics in publicly observable content.
 
-Translate observed patterns into transferable principles and testable content hypotheses without reproducing existing creative works.
+Extract transferable editorial principles and formulate testable content hypotheses without reproducing existing creative works.
 
-Apply the evidence-handling rules defined in `references/data-confidence.md` and the comparison rules defined in `references/metrics.md`.
+Apply the evidence-handling methodology defined in `references/data-confidence.md` and the analytical comparison rules defined in `references/metrics.md`.
+
+Separate editorial analysis from hypothesis formulation. Formulate strategic hypotheses only after considering the relevant production feasibility, monetization, policy, opportunity, and risk assessments.
 
 ## Contents
-
 1. Analysis Scope
 2. Evidence and Inspection
 3. Editorial Classification
@@ -17,7 +17,7 @@ Apply the evidence-handling rules defined in `references/data-confidence.md` and
 5. Titles and Captions
 6. Opening Hooks
 7. Narrative Structures
-8. Visual and Audio Patterns
+8. Visual and Audio Characteristics
 9. Duration and Pacing
 10. Calls to Action
 11. Publishing Patterns
@@ -27,58 +27,82 @@ Apply the evidence-handling rules defined in `references/data-confidence.md` and
 15. Output and Validation
 
 ## 1. Analysis Scope
+Establish relevant analytical groups using:
 
-Establish the analytical groups using:
-
-- Platform and content format.
-- Niche and subniche.
-- Target audience.
+- Platform and publication format.
+- Niche, subniche, and target audience.
 - Language and geographic market.
 - Research period.
 - Reference creators.
-- Sample groups.
-- Observed production style and AI use.
+- Sample memberships and performance classifications.
+- Observable production characteristics.
 - Available inspection methods.
 
-Analyze typical and high-performing publications when comparable evidence is available.
+Use the performance classifications and reference baselines established during performance analysis.
 
-When the sample mixes languages or markets, report patterns by language or market. Do not generalize across markets without supporting evidence.
+Do not assume that popularity-selected publications are confirmed high-performing publications.
 
-In Niche Discovery mode, limit the analysis to editorial characteristics that materially support candidate comparison: recurring themes, editorial formats, observed production style and AI use, and time sensitivity. Analyze hooks, narrative structures, and similar characteristics only when the inspection needed is inexpensive and the result affects the comparison.
+When suitable performance classifications are unavailable, analyze observable editorial characteristics without making unsupported performance-based comparisons.
 
-In Niche Benchmark mode, perform a deeper analysis according to the available evidence.
+### Niche Discovery
+Limit editorial analysis to characteristics that materially support candidate comparison:
 
-Do not create specific video topics, editorial backlogs, scripts, storyboards, or publication schedules.
+- Recurring themes.
+- Relevant editorial formats.
+- Observable production characteristics.
+- Disclosed or verifiable AI use.
+- Content time sensitivity.
+
+Analyze additional characteristics only when they are necessary to distinguish candidates and supported by available evidence.
+
+Reserve detailed editorial analysis and hypothesis formulation for Niche Benchmark.
+
+### Niche Benchmark
+Analyze relevant editorial characteristics according to the available evidence and research objectives.
+
+Identify transferable principles during editorial analysis.
+
+Use section 14 during the hypothesis formulation stage defined in `SKILL.md`, after the relevant strategic assessments have been completed.
+
+Do not generate specific video topics, editorial backlogs, scripts, storyboards, or detailed publication schedules.
 
 ## 2. Evidence and Inspection
-
-Determine which characteristics can be supported by the available inspection methods.
+Determine which characteristics can be assessed using the available inspection methods.
 
 | Inspection method | Supported observations |
 | --- | --- |
 | Metadata | Titles, captions, descriptions, duration, publication dates, and declared information. |
-| Thumbnail or cover inspection | Composition, typography, visible subjects, and presentation style. |
-| Transcript or captions | Spoken or written narrative, verbal hooks, arguments, and verbal calls to action, subject to transcription limitations. |
-| Visual inspection | Visible scenes, presentation techniques, graphics, transitions, and visual pacing. |
+| Thumbnail or cover inspection | Visible composition, typography, subjects, and presentation characteristics. |
+| Transcript or captions | Available narrative segments, verbal hooks, arguments, and verbal calls to action. |
+| Visual inspection | Visible scenes, graphics, presentation techniques, transitions, and visual pacing. |
 | Audio inspection | Audible narration characteristics, sound design, and acoustic pacing. |
-| Audiovisual inspection | Observable interaction between narration, visuals, editing, and audio. |
+| Audiovisual inspection | Observable relationships between narration, visuals, editing, and audio. |
 | Secondary description | Characteristics reported by another source, subject to verification limitations. |
 
-Record the inspection methods actually used for each publication.
+Preserve inspection methods, inspection coverage, and supporting evidence.
+
+Distinguish complete inspection from partial inspection.
 
 Do not infer audiovisual characteristics from metadata alone.
 
-Do not assume that an available transcript accurately represents every spoken segment.
+Do not assume that available transcripts are complete or accurate.
 
-Mark unobservable characteristics as unknown.
+Evaluate whether an inspection method supports the specific characteristic being assessed.
 
-Treat the absence of evidence separately from a verified absence of a characteristic.
+Distinguish:
+
+- Characteristic observed.
+- Characteristic confirmed absent within the relevant inspection scope.
+- Characteristic not assessable.
+
+Do not treat an unassessed characteristic as absent.
+
+Use only publicly observable and appropriately authorized inspection methods.
 
 ## 3. Editorial Classification
-
 Classify publications using consistent editorial categories.
 
-Possible editorial formats include:
+Possible categories include:
 
 - Educational explanation.
 - Tutorial or demonstration.
@@ -94,17 +118,18 @@ Possible editorial formats include:
 
 Treat these categories as an adaptable starting point.
 
+Document additional categories when required by the research scope.
+
 Allow multiple classifications when a publication combines editorial formats.
 
-Identify a primary format when supported by the evidence.
+Identify a primary editorial format when supported by the evidence.
 
-Keep editorial formats separate from platform formats.
+Keep editorial formats separate from platform publication formats.
 
-Document additional classification categories when necessary.
+Apply classification definitions consistently across comparable publications.
 
 ## 4. Content Themes
-
-Identify recurring content themes and subniches.
+Identify recurring themes and subniches based on observable content characteristics.
 
 Consider:
 
@@ -114,32 +139,36 @@ Consider:
 - Intended audience benefits.
 - Recurring questions.
 - Current developments.
-- Evergreen topics.
-- Observable thematic gaps.
+- Evergreen subject matter.
+- Potential thematic gaps.
 
 Group related observations into meaningful themes.
 
-Distinguish a recurring theme from an isolated publication topic.
+Distinguish recurring themes from isolated publication topics.
 
 Do not infer audience demand solely from the number of creators covering a theme.
 
-Do not treat an unobserved theme as an established market opportunity without relevant supporting evidence. A theme missing from the sample may reflect search or sampling limits and not a real gap, so describe such gaps as hypotheses to validate.
+Do not treat a theme missing from the collected sample as an established market gap.
 
-### Time sensitivity
+Describe potential gaps as hypotheses requiring additional evidence.
 
-Classify each publication as evergreen, time-sensitive, or unknown, using observable cues such as references to dated events, versions, seasons, or current developments.
+Do not generalize thematic findings across languages or markets without supporting evidence.
 
-Report the distribution of evergreen and time-sensitive content among assessable publications.
+### Time Sensitivity
+Classify publications as:
 
-Report unknown classifications and assessment coverage separately.
+- `evergreen`: subject matter with limited dependence on a particular date, event, or current development.
+- `time_sensitive`: subject matter materially dependent on dated events, versions, seasons, or current developments.
+- `unknown`: insufficient evidence to classify.
 
-Treat time sensitivity as an indicator of potential content longevity, not as a prediction of future relevance.
+Use observable cues to support the classification.
+
+Report the distribution of classifications among assessable publications and identify unknown classifications separately.
+
+Treat time sensitivity as an indicator of potential content longevity, not a guarantee of future relevance.
 
 ## 5. Titles and Captions
-
-Analyze observable textual presentation patterns.
-
-Consider:
+Analyze observable textual presentation characteristics, including:
 
 - Questions.
 - Problem-and-solution framing.
@@ -154,23 +183,24 @@ Consider:
 
 Identify the apparent value proposition communicated by the title or caption.
 
-Distinguish a title's promise from the content's verified delivery.
+Distinguish the communicated promise from verified content delivery.
 
-Do not assume that a title or caption represents the actual opening hook.
+Do not assume that a title or caption represents the publication's actual opening hook.
 
 Do not infer click-through rates from public performance indicators.
 
 Extract structural principles rather than copying distinctive titles or captions.
 
-Do not recommend packaging that misleads the audience. When a pattern appears to depend on a mismatch between promise and delivery, report it as a risk to audience trust and platform policy compliance, and not as a transferable principle.
+When supported by sufficient inspection, identify misleading promises or material inconsistencies between packaging and content delivery as potential audience trust and policy risks.
+
+Do not recommend misleading presentation techniques.
 
 ## 6. Opening Hooks
-
-Identify opening hooks only when supported by transcript, audio, visual, or audiovisual inspection.
+Identify opening hooks only when the relevant opening segment has been inspected.
 
 Possible hook categories include:
 
-- Question.
+- Direct question.
 - Problem statement.
 - Unexpected fact.
 - Contradiction.
@@ -185,20 +215,20 @@ Record:
 
 - Hook category.
 - Observable mechanism.
-- Approximate position or duration, when verifiable.
-- Inspection method.
-- Relevant limitations.
+- Approximate position or duration, when supported.
+- Inspection method and limitations.
 
-Distinguish verbal hooks from visual and auditory hooks.
+Distinguish verbal, visual, and auditory hooks.
 
-When the publication opening was not inspected, mark the actual hook as unknown.
+Use `unknown` when the relevant opening characteristics cannot be assessed.
 
-Do not classify a hook as effective solely because the publication received high view counts.
+Do not treat transcript availability as evidence that visual or auditory hooks were inspected.
 
-Describe hooks in your own words. Quote only short excerpts when needed to identify a hook category.
+Do not classify a hook as effective solely because the publication achieved high view counts.
+
+Describe hook mechanisms using original wording and abstract categories.
 
 ## 7. Narrative Structures
-
 Identify observable narrative progression when sufficient content evidence is available.
 
 Possible structures include:
@@ -211,115 +241,120 @@ Possible structures include:
 - List → Individual items → Summary
 - Setup → Experiment → Result
 
-Treat these structures as descriptive categories, not mandatory templates.
+Treat these structures as descriptive categories, not mandatory creative templates.
 
-Identify relevant characteristics:
+Identify relevant narrative characteristics:
 
-- Opening.
-- Context establishment.
+- Opening and context establishment.
 - Information progression.
-- Examples or demonstrations.
 - Supporting arguments.
+- Examples or demonstrations.
 - Conclusions or resolutions.
 - Transitions between narrative segments.
 
-Record only the narrative segments supported by the inspection method.
+Record only the segments supported by the inspection evidence.
 
 Do not reconstruct missing narrative segments from titles, descriptions, or assumptions.
 
 Do not reproduce complete scripts or transcripts.
 
-## 8. Visual and Audio Patterns
+## 8. Visual and Audio Characteristics
 
-Analyze observable production characteristics.
-
-### Visual characteristics
-
-Consider:
+### Visual Characteristics
+Identify observable presentation characteristics, such as:
 
 - On-camera presentation.
 - Screen recordings.
 - Demonstrations.
 - Illustrations and diagrams.
 - Animation.
-- Stock footage.
-- Text overlays.
-- Captions.
+- Apparent stock footage.
+- Text overlays and captions.
 - Thumbnail or cover composition.
 - Scene changes and transitions.
 
-### Audio characteristics
+Distinguish the appearance of an asset from verified information about its origin.
 
-Consider:
+### Audio Characteristics
+Identify observable characteristics, such as:
 
 - Presence of narration.
-- Observable delivery style.
+- Delivery style.
 - Speech pacing.
 - Background audio.
 - Sound effects.
 - Silence and pauses.
 
-Do not infer the identity of a narrator, AI model, production tool, or asset provider without supporting evidence.
+Do not infer narrator identity, asset ownership, production tools, or audio provenance from appearance or sound alone.
 
-Distinguish observable production characteristics from inferred production processes.
+Do not retrieve or reproduce protected music, audiovisual passages, or other protected creative material without appropriate authorization.
 
-Do not assume that publicly available visual or audio assets can be reused commercially.
+### Production Style
+Identify observable production approaches, such as:
 
-Leave licensing and policy evaluation to `references/monetization.md`.
+- On-camera presentation.
+- Faceless presentation.
+- Screen recording.
+- Animation-based presentation.
+- Asset-based presentation.
+- Mixed production approaches.
 
-### Production style and AI use
+Distinguish visible or audible characteristics from inferred production processes.
 
-Record the production style observed in each publication (for example, faceless, on camera, screen recording, stock footage, or AI-generated visuals or voice) and the AI use that is disclosed or otherwise verifiable.
+Do not infer production effort, costs, or technical complexity solely from the final presentation.
+
+Preserve relevant observations for the subsequent production feasibility assessment.
+
+### Artificial Intelligence Use
+Record AI use only when disclosed or otherwise supported by sufficient evidence.
 
 Distinguish:
 
-- Disclosed: stated by the creator or shown in a platform label.
-- Verifiable: supported by direct evidence, such as a credit or a documented tool.
-- Unknown: not determinable from the evidence.
+- Disclosed: stated by the creator or identified through a platform disclosure.
+- Verified: supported by direct and suitable evidence.
+- Unknown: not determinable from the available evidence.
 
-Record the specific production component associated with verified or disclosed AI use, when identifiable.
+A disclosure establishes the existence of the disclosure, not necessarily independent verification of the underlying production process.
 
-Examples include:
+Associate disclosed or verified AI use with the relevant production component when identifiable:
 
 - Narration.
-- Visual assets.
+- Visual asset generation.
 - Animation.
 - Editing.
 - Other documented production activities.
 
-Do not generalize AI use in one production component to the entire publication.
+Do not generalize AI use in one component to the entire publication.
 
-Do not interpret the absence of an AI disclosure as evidence that artificial intelligence was not used.
+Do not classify content as AI-generated based on appearance or sound alone.
 
-Do not classify content as AI-generated based on its appearance or sound alone.
+Do not interpret the absence of an AI disclosure as evidence that AI was not used.
 
-Treat production style and AI use as grouping dimensions. Compare typical and high-performing publications between groups only when each group has enough comparable observations under `references/metrics.md`, and report the sample size of each group.
+Compare production styles or AI-use groups only when their observations satisfy the relevant comparability and sample requirements.
+
+Leave licensing, commercial-use rights, and policy assessments to `references/monetization.md`.
 
 ## 9. Duration and Pacing
+Analyze publication duration within comparable format groups using the methodology defined in `references/metrics.md`.
 
-Analyze duration using comparable publication groups.
-
-Use the descriptive statistics defined in `references/metrics.md`.
-
-When suitable inspection is available, identify:
+When supported by suitable inspection, identify:
 
 - Approximate narrative pace.
 - Observable speech rate.
-- Scene or visual changes.
+- Visual changes.
 - Information density.
 - Relative duration of narrative segments.
 - Pauses and transitions.
 
-Calculate speech rate or editing-related indicators only when sufficient timing information is available.
+Calculate timing-dependent indicators only when the required observations are available.
 
-Report the method and sample used.
+Document the measurement method and inspected sample.
 
-Do not derive narration pace, editing frequency, or information density from video duration alone.
+Do not derive narration pace, editing frequency, or information density from total publication duration alone.
 
-Do not interpret observed duration patterns as universally optimal content lengths.
+Do not interpret observed duration or pacing patterns as universally optimal.
 
 ## 10. Calls to Action
-
 Identify calls to action when directly observable.
 
 Possible categories include:
@@ -333,196 +368,271 @@ Possible categories include:
 - Join a community.
 - Consider a product or service.
 
-Record the observable action and its approximate position when available.
+Record the observable action and approximate position when supported.
 
 Distinguish verbal, visual, and written calls to action.
 
-Do not infer conversion rates or commercial results from their presence.
+Identify whether the observation comes from the publication itself or accompanying metadata.
+
+Do not infer conversion rates, audience response, or commercial results from the presence of a call to action.
 
 ## 11. Publishing Patterns
-
-Identify observable editorial publishing characteristics.
-
-Consider:
+Identify observable editorial publishing characteristics:
 
 - Recurring themes.
 - Content series.
 - Format distribution.
-- Alternation between evergreen and timely content.
+- Alternation between evergreen and time-sensitive content.
 - Recurring presentation approaches.
 - Publishing frequency.
 
-Use the frequency indicators defined in `references/metrics.md`.
-
-Distinguish observed publishing practices from recommended strategies.
+Use the frequency and publication interval indicators defined in `references/metrics.md`.
 
 Do not infer formal editorial calendars or internal production schedules from public publication dates.
 
-## 12. Pattern Identification
+Distinguish observed publishing practices from recommended strategies.
 
-Compare editorial characteristics within suitable analytical groups.
+## 12. Pattern Identification
+Identify recurring characteristics within suitable analytical groups.
 
 Distinguish:
 
-- Characteristics observed in typical publications.
-- Characteristics observed in high-performing publications.
-- Characteristics shared across different performance groups.
-- Creator-specific approaches.
-- Patterns observed across independent creators.
+- Isolated observations.
+- Creator-specific recurring characteristics.
+- Cross-creator recurring characteristics.
+- Characteristics observed across performance groups.
+- Characteristics associated with particular formats, markets, or audience contexts.
 
-### Creator independence
+Use consistent characteristic definitions before comparing prevalence across groups.
 
-Assess creator independence using observable evidence of shared ownership, network relationships, and duplicated creative content.
+### Creator Independence
+Assess creator independence using observable evidence of:
 
-When no relationship is identified, treat creators as provisionally independent and document relevant uncertainty.
+- Shared ownership.
+- Network or organizational relationships.
+- Shared production arrangements.
+- Duplicated creative content.
+
+When no relevant relationship is identified, treat creators as provisionally independent.
+
+Document material uncertainty.
 
 Do not treat the absence of an identified relationship as proof of independence.
 
-### Pattern prevalence
+### Pattern Prevalence
+Calculate prevalence among publications where the characteristic could be assessed.
 
-When reporting pattern prevalence:
+Pattern Prevalence = (Publications Exhibiting the Pattern / Assessable Publications) × 100
 
-Pattern Prevalence = (Publications Exhibiting the Pattern / Publications Where the Characteristic Was Assessable) × 100
+Report:
 
-Report the numerator, denominator, and analytical group.
+- Number of publications exhibiting the characteristic.
+- Number of assessable publications.
+- Analytical group.
+- Inspection coverage.
 
-Do not include publications where the characteristic could not be assessed in the denominator.
+Do not include unassessed publications in the prevalence denominator.
 
-Report inspection coverage separately.
+Calculate inspection coverage separately:
 
-With fewer than three assessable publications, list the observations individually instead of reporting a percentage.
+Inspection Coverage = (Assessable Publications / Eligible Publications) × 100
 
-Count identical cross-posted creative content only once when evaluating cross-platform editorial recurrence.
+Define the eligible sample independently of inspection availability.
 
-Preserve separate platform-level performance observations.
+Use compatible inspection methods and characteristic definitions within each comparison group.
 
-### Pattern classification
+With fewer than three assessable publications, report individual observations instead of aggregate prevalence percentages.
 
-Distinguish between:
+Do not calculate percentages when the applicable denominator is zero.
 
-- Isolated observation: a characteristic observed in an individual publication.
-- Creator-level pattern: a recurring characteristic observed in multiple publications from the same creator.
-- Cross-creator pattern: a recurring characteristic observed across multiple independent creators.
+### Creative Independence
+When evaluating editorial recurrence, avoid counting repeated distributions of substantially identical creative content as independent examples.
 
-Unless the evidence justifies a different threshold:
+Preserve distinct publication records and platform-level performance observations.
 
-- Require at least three distinct publications to identify a creator-level pattern.
-- Require at least three distinct publications from at least two provisionally independent creators to identify a cross-creator pattern.
+Count identical cross-posted creative content only once when assessing cross-platform editorial recurrence.
 
-Report the number of supporting publications and creators.
+Document how duplicated creative content affects the number of independent editorial observations.
 
-Describe findings below these thresholds as preliminary observations.
+### Pattern Classification
+Use the following classifications:
 
-Treat these thresholds as methodological conventions, not statistical guarantees.
+| Classification | Description |
+| --- | --- |
+| `isolated_observation` | A characteristic observed in one publication. |
+| `preliminary_observation` | Repeated or potentially relevant observations that do not satisfy the requirements for an identified pattern. |
+| `creator_level_pattern` | A recurring characteristic supported by multiple distinct publications from one creator. |
+| `cross_creator_pattern` | A recurring characteristic supported by multiple distinct publications across provisionally independent creators. |
 
-### Performance associations
+Unless justified otherwise, require:
 
-The high-performing group is selected by outcome.
+- At least three distinct publications for a creator-level pattern.
+- At least three distinct publications from at least two provisionally independent creators for a cross-creator pattern.
 
-Use the comparable chronological reference sample as the primary basis for pattern prevalence.
+Report the supporting publication and creator counts.
 
-When contrasting high-performing publications with other publications, define comparison groups explicitly and identify overlapping items.
+Treat these thresholds as operational conventions, not statistical guarantees.
 
-Prefer mutually exclusive groups when evaluating differences in pattern prevalence.
+Do not interpret a recurring characteristic as necessarily common throughout the niche.
 
-Report prevalence, inspection coverage, and sample sizes for each group.
+### Performance Associations
+Use the comparable chronological reference sample as the primary basis for estimating editorial prevalence.
 
-Describe differences as observed associations, not causal relationships.
+Recognize that popularity-selected and notable-outperformance groups are selected by observed outcomes.
 
-Document sample limitations and confidence.
+When analyzing performance associations:
 
-Do not interpret higher prevalence as evidence of causal influence on performance.
+- Use supported performance classifications.
+- Define comparison groups explicitly.
+- Prefer mutually exclusive groups.
+- Identify overlapping publications.
+- Report sample sizes, prevalence, and inspection coverage.
+- Account for relevant platform, format, age, and creator differences.
+
+Do not infer that differences in pattern prevalence establish a causal relationship.
+
+Do not interpret an association as a proven explanation for performance.
+
+When suitable comparison groups are unavailable, report the characteristic without a performance-based association.
 
 ## 13. Transferable Principles
-
-Translate relevant patterns into abstract editorial principles.
+Translate relevant editorial patterns into abstract principles that can be adapted to original content.
 
 For each principle, identify:
 
 - Supporting observations.
 - Potential audience value.
-- Relevant content formats.
+- Relevant formats and contexts.
 - Applicability to the creator's objectives.
-- Estimated production complexity.
 - Adaptation requirements.
+- Potential production considerations.
 - Limitations and uncertainties.
 
-Distinguish generalizable principles from creator-specific characteristics.
+Distinguish transferable principles from creator-specific identities, presentation choices, and creative expressions.
 
-Prefer principles that can be adapted using original research, narration, visuals, and examples.
+Treat potential production implications as inputs to the feasibility assessment, not confirmed feasibility conclusions.
 
-Do not reproduce distinctive scripts, artwork, characters, thumbnails, music, or other protected creative expressions.
+Prefer principles that can be implemented through original research, narration, visuals, and examples.
 
-Do not recommend imitating an existing creator's identity or replicating their content.
+Do not reproduce distinctive scripts, artwork, characters, thumbnails, music, melodies, or recognizable creative passages.
+
+Do not recommend replicating an existing creator's identity or protected creative work.
 
 ## 14. Content Hypotheses
+Apply this section during the hypothesis formulation stage defined in `SKILL.md`.
 
-Translate supported findings into testable hypotheses at the theme, subniche, or editorial format level.
+Do not finalize strategic hypotheses during initial editorial pattern identification.
+
+### Prerequisites
+Consider the available results of:
+
+- Performance analysis.
+- Editorial pattern analysis.
+- Production feasibility assessment.
+- Monetization and policy assessment.
+- Opportunity and risk assessment.
+- Confirmed creator objectives and constraints.
+
+Do not recommend approaches that conflict with known hard constraints or verified requirements.
+
+When essential assessments remain incomplete, identify the resulting uncertainties and keep recommendations conditional.
+
+### Hypothesis Formulation
+Define testable hypotheses at the theme, subniche, or editorial format level.
 
 For each hypothesis, identify:
 
 - Proposed approach.
-- Supporting evidence.
+- Relevant supporting findings and patterns.
 - Expected observable outcome.
 - Suggested validation metric.
-- Relevant comparison baseline.
+- Relevant comparison baseline or baseline establishment plan.
 - Estimated production requirements.
-- Important assumptions.
+- Material assumptions and risks.
 - Conditions that would challenge the hypothesis.
 
-Recommend a testing period appropriate to the creator's objectives and available resources.
+Distinguish observed findings from expected outcomes.
 
-Treat expected outcomes as hypotheses rather than predictions.
+Treat expected outcomes as hypotheses, not forecasts or guarantees.
 
-Do not guarantee results or prescribe a detailed publication schedule.
+Do not use competitor performance as an automatically achievable target for a new creator.
 
-Leave specific publication topics, scripts, and production planning to subsequent workflows.
+When no suitable creator-specific baseline exists, recommend establishing an initial baseline through testing.
+
+### Initial Testing Approach
+Recommend a testing period appropriate to the creator's objectives, available resources, publication formats, and expected evidence requirements.
+
+Suggest:
+
+- Hypotheses to prioritize.
+- General publication frequency, when supported by production feasibility.
+- Validation indicators and comparison conditions.
+- Review criteria.
+- Conditions for adjusting or discontinuing the tested approach.
+
+Distinguish proposed validation criteria from established performance benchmarks.
+
+Do not invent numerical success thresholds without a documented rationale.
+
+Do not treat an arbitrary testing period as sufficient evidence by itself.
+
+Leave specific publication topics, editorial backlogs, scripts, detailed schedules, and production planning to subsequent workflows.
 
 ## 15. Output and Validation
+Use the supported structured profile schema defined through `references/report-template.md`.
 
-Provide structured editorial findings containing:
+Do not introduce undocumented fields or independent editorial output schemas.
 
-- Analytical scope.
-- Classified editorial formats.
+### Editorial Analysis Output
+Provide findings containing:
+
+- Analytical scope and groups.
+- Editorial formats.
 - Recurring themes and subniches.
-- Time sensitivity distribution and assessment coverage.
+- Time sensitivity classifications.
 - Observable narrative and presentation characteristics.
-- Production style and AI use observed.
-- Pattern prevalence and inspection coverage, when applicable.
-- Performance associations.
-- Supporting evidence references.
+- Observable production styles and AI-use evidence.
+- Identified patterns and performance associations.
 - Transferable principles.
-- Content hypotheses.
-- Confidence assessments.
-- Limitations and uncertainties.
-
-Describe each reported pattern with:
-
-- Pattern name and category.
-- Definition.
-- Analytical group.
-- Prevalence, with the numerator and denominator.
-- Number of supporting publications.
-- Number of supporting creators.
-- Creator independence assessment, when applicable.
-- Inspection coverage.
 - Supporting evidence references.
-- Classification as an isolated observation, preliminary observation, creator-level pattern, or cross-creator pattern.
-- Confidence and limitations.
+- Confidence and material limitations.
 
-Before completing the analysis, verify that:
+For identified patterns, preserve:
+
+- Pattern name, category, and definition.
+- Pattern classification.
+- Analytical group.
+- Supporting publication and creator references.
+- Supporting evidence.
+- Prevalence and inspection coverage, when applicable.
+- Independence assessment and relevant limitations.
+- Confidence level.
+
+### Hypothesis Output
+After completing the applicable strategic assessments, provide:
+
+- Proposed content hypotheses.
+- Supporting finding and pattern references.
+- Suggested validation metrics.
+- Baseline references or baseline establishment requirements.
+- Production considerations.
+- Assumptions and invalidation conditions.
+- Initial testing recommendations.
+
+Keep hypotheses and recommendations distinguishable from verified findings and confirmed user decisions.
+
+### Validation
+Before completing the applicable analysis stage, verify:
 
 - Findings are supported by the actual inspection methods.
-- Observations and interpretations are distinguishable.
-- Pattern denominators reflect assessable publications.
-- Time sensitivity assessments distinguish unknown classifications from assessable publications.
-- AI use is supported by evidence and associated with identifiable production components when possible.
-- Patterns meet the applicable reporting threshold or are labeled as observations.
-- Creator independence assumptions and limitations are documented.
-- Identical creative content is not counted as independent editorial evidence.
-- Comparison group membership and overlapping publications are documented.
-- Performance associations are not presented as causal relationships.
-- Recommendations are compatible with the creator's known constraints.
-- Protected creative expressions are not unnecessarily reproduced.
-
-Follow the structured output schema defined in `references/report-template.md`.
+- Unassessed characteristics are not treated as absent.
+- Pattern prevalence and inspection coverage use appropriate denominators.
+- Pattern classifications satisfy the applicable reporting requirements.
+- Creative duplication does not inflate independent editorial observations.
+- Creator independence assumptions are documented.
+- Performance associations reference suitable analytical groups.
+- AI-use assessments are supported and appropriately scoped.
+- Associations are not presented as causal relationships.
+- Transferable principles do not reproduce protected creative expressions.
+- Final hypotheses consider production feasibility, monetization, policies, and risks.
+- Recommendations respect known creator constraints and unresolved uncertainties.
