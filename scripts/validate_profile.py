@@ -19,7 +19,9 @@ def main():
         help="Executa apenas a validação contra o JSON Schema",
     )
     args = parser.parse_args()
-    results = validate_profile(args.profile, SCHEMA, structural_only=args.structural_only)
+    results = validate_profile(
+        args.profile, SCHEMA, structural_only=args.structural_only
+    )
     for result in results:
         show(result)
     errors = sum(len(result.errors) for result in results)
