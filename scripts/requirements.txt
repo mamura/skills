@@ -2,3 +2,4 @@ PyYAML>=6.0,<7.0
 pytest>=8.0,<10.0
 ruff>=0.11,<1.0
 markdown-it-py>=3,<5
+jsonschema[format]>=4.22,<5.0
