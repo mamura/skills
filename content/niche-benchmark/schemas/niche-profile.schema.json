@@ -13,7 +13,10 @@
     "evidence_conflicts",
     "creators",
     "publications",
+    "collection_samples",
+    "analytical_groups",
     "metrics",
+    "performance_classifications",
     "findings",
     "patterns",
     "production_feasibility",
@@ -70,10 +73,28 @@
         "$ref": "#/$defs/publication"
       }
     },
+    "collection_samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collection_sample"
+      }
+    },
+    "analytical_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/analytical_group"
+      }
+    },
     "metrics": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/metric"
+      }
+    },
+    "performance_classifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/performance_classification"
       }
     },
     "findings": {
@@ -985,41 +1006,289 @@
         "native_id",
         "url",
         "platform_format",
-        "sample_groups",
+        "collection_sample_ids",
         "evidence_ids"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "creator_id": {"$ref": "#/$defs/id"},
-        "native_id": {"$ref": "#/$defs/nullable_string"},
-        "url": {"type": "string"},
-        "title_or_caption": {"$ref": "#/$defs/nullable_string"},
-        "publication_date": {"$ref": "#/$defs/nullable_string"},
-        "platform_format": {"type": "string"},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "creator_id": {
+          "$ref": "#/$defs/id"
+        },
+        "native_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "title_or_caption": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "publication_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "platform_format": {
+          "type": "string"
+        },
         "format_status": {
-          "enum": ["confirmed", "inferred", "unknown"]
+          "enum": [
+            "confirmed",
+            "inferred",
+            "unknown"
+          ]
         },
-        "editorial_formats": {"$ref": "#/$defs/string_array"},
-        "themes": {"$ref": "#/$defs/string_array"},
+        "editorial_formats": {
+          "$ref": "#/$defs/string_array"
+        },
+        "themes": {
+          "$ref": "#/$defs/string_array"
+        },
         "time_sensitivity": {
-          "enum": ["evergreen", "time_sensitive", "unknown", null]
+          "enum": [
+            "evergreen",
+            "time_sensitive",
+            "unknown",
+            null
+          ]
         },
-        "sample_groups": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "enum": [
-              "recent",
-              "high_performing",
-              "typical",
-              "extended"
-            ]
-          }
+        "creative_group_id": {
+          "$ref": "#/$defs/nullable_string"
         },
-        "creative_group_id": {"$ref": "#/$defs/nullable_string"},
-        "pinned": {"type": ["boolean", "null"]},
-        "inspection_methods": {"$ref": "#/$defs/string_array"},
-        "evidence_ids": {"$ref": "#/$defs/id_array"}
+        "pinned": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "inspection_methods": {
+          "$ref": "#/$defs/string_array"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "collection_sample_ids": {
+          "$ref": "#/$defs/id_array",
+          "description": "References to collection_samples. A publication may belong to several samples; keep a single publication record."
+        }
+      }
+    },
+    "collection_sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "creator_id",
+        "platform_format",
+        "selection_type",
+        "selection_method",
+        "selection_metric",
+        "target_period",
+        "observed_period",
+        "chronological_completeness",
+        "eligible_population_size",
+        "exclusion_criteria",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "creator_id": {
+          "$ref": "#/$defs/id"
+        },
+        "platform_format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_type": {
+          "enum": [
+            "recent",
+            "candidate_high_performing",
+            "extended"
+          ],
+          "description": "Collection membership only. Candidate high-performing publications are not confirmed exceptional performers."
+        },
+        "selection_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_metric": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "target_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/research_window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/research_window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_sample_id": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Original sample when this collection extends its chronological research window."
+        },
+        "chronological_completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "not_applicable"
+          ],
+          "description": "Completeness of the relevant chronological publication list within the stated collection window; use not_applicable for popularity-based sampling."
+        },
+        "eligible_population_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Number of eligible publications in the applicable population when reliably known; null otherwise. Actual sample membership is derived from publications.collection_sample_ids."
+        },
+        "exclusion_criteria": {
+          "$ref": "#/$defs/string_array"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      }
+    },
+    "publication_age_band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_days",
+        "maximum_days"
+      ],
+      "properties": {
+        "minimum_days": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maximum_days": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "description": "Inclusive publication age limits for comparable observations; null bound means unspecified."
+    },
+    "analytical_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "niche_ids",
+        "platform",
+        "platform_formats",
+        "creator_ids",
+        "publication_ids",
+        "collection_sample_ids",
+        "research_period",
+        "observation_period",
+        "age_band",
+        "selection_criteria",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "enum": [
+            "performance",
+            "editorial",
+            "publishing",
+            "comparison",
+            "other"
+          ]
+        },
+        "niche_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "platform": {
+          "enum": [
+            "youtube",
+            "tiktok",
+            null
+          ],
+          "description": "Platform of the group, or null for explicitly cross-platform or non-platform analysis. Do not aggregate incompatible performance metrics."
+        },
+        "platform_formats": {
+          "$ref": "#/$defs/string_array"
+        },
+        "creator_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "publication_ids": {
+          "$ref": "#/$defs/id_array",
+          "description": "Eligible publications before excluding observations with unavailable metrics."
+        },
+        "collection_sample_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "research_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/research_window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/research_window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/publication_age_band"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selection_criteria": {
+          "$ref": "#/$defs/string_array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
       }
     },
     "metric": {
@@ -1030,40 +1299,325 @@
         "method",
         "value",
         "unit",
-        "analytical_group",
+        "analytical_group_id",
         "evidence_ids",
         "precision",
-        "confidence"
+        "confidence",
+        "role",
+        "sample_size",
+        "eligible_sample_size",
+        "coverage",
+        "baseline_metric_id",
+        "baseline_method",
+        "excluded_publication_id"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "name": {"type": "string"},
-        "method": {"type": "string"},
-        "value": {"type": ["number", "null"]},
-        "unit": {"$ref": "#/$defs/nullable_string"},
-        "analytical_group": {"type": "string"},
-        "creator_ids": {"$ref": "#/$defs/id_array"},
-        "publication_ids": {"$ref": "#/$defs/id_array"},
-        "evidence_ids": {"$ref": "#/$defs/id_array"},
-        "input_metric_ids": {"$ref": "#/$defs/id_array"},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "creator_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "publication_ids": {
+          "$ref": "#/$defs/id_array",
+          "description": "Publication inputs valid for this metric when applicable, not the full eligible group."
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "input_metric_ids": {
+          "$ref": "#/$defs/id_array"
+        },
         "sample_size": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0
         },
         "eligible_sample_size": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0
         },
         "coverage": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0,
           "maximum": 100
         },
-        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
-        "precision": {"$ref": "#/$defs/precision"},
-        "confidence": {"$ref": "#/$defs/confidence"},
-        "limitations": {"$ref": "#/$defs/string_array"}
-      }
+        "baseline_metric_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "precision": {
+          "$ref": "#/$defs/precision"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        },
+        "analytical_group_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "indicator",
+            "baseline",
+            "performance_multiplier",
+            "coverage"
+          ]
+        },
+        "baseline_method": {
+          "enum": [
+            "shared",
+            "leave_one_out",
+            null
+          ],
+          "description": "Method for baseline records; null for other metric roles."
+        },
+        "excluded_publication_id": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Evaluated publication excluded from a leave-one-out baseline; null otherwise."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "baseline"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baseline_method": {
+                "enum": [
+                  "shared",
+                  "leave_one_out"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "baseline_method": {
+                "type": "null"
+              },
+              "excluded_publication_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "baseline_method": {
+                "const": "leave_one_out"
+              }
+            },
+            "required": [
+              "baseline_method"
+            ]
+          },
+          "then": {
+            "properties": {
+              "excluded_publication_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "excluded_publication_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "performance_multiplier"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "role",
+              "value"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baseline_metric_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "performance_classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "publication_id",
+        "analytical_group_id",
+        "baseline_metric_id",
+        "multiplier_metric_id",
+        "typical_example",
+        "outperformance_status",
+        "threshold_multiplier",
+        "rationale",
+        "confidence",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "publication_id": {
+          "$ref": "#/$defs/id"
+        },
+        "analytical_group_id": {
+          "$ref": "#/$defs/id"
+        },
+        "baseline_metric_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "multiplier_metric_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "typical_example": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the publication is selected as a representative example; null when typicality cannot be assessed. Independent from outperformance status."
+        },
+        "outperformance_status": {
+          "enum": [
+            "undetermined",
+            "at_or_below_baseline",
+            "above_baseline",
+            "notable_outperformance"
+          ]
+        },
+        "threshold_multiplier": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 1,
+          "description": "Documented conventional threshold for notable outperformance, not a statistical-significance threshold."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "typical_example": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "typical_example"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baseline_metric_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outperformance_status": {
+                "enum": [
+                  "at_or_below_baseline",
+                  "above_baseline",
+                  "notable_outperformance"
+                ]
+              }
+            },
+            "required": [
+              "outperformance_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "baseline_metric_id": {
+                "$ref": "#/$defs/id"
+              },
+              "multiplier_metric_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outperformance_status": {
+                "const": "notable_outperformance"
+              }
+            },
+            "required": [
+              "outperformance_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "threshold_multiplier": {
+                "type": "number",
+                "exclusiveMinimum": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "finding": {
       "type": "object",
@@ -1105,16 +1659,22 @@
         "category",
         "classification",
         "definition",
-        "analytical_group",
+        "analytical_group_id",
         "publication_ids",
         "creator_ids",
         "evidence_ids",
         "confidence"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "name": {"type": "string"},
-        "category": {"type": "string"},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
         "classification": {
           "enum": [
             "isolated_observation",
@@ -1123,16 +1683,36 @@
             "cross_creator_pattern"
           ]
         },
-        "definition": {"type": "string"},
-        "analytical_group": {"type": "string"},
-        "publication_ids": {"$ref": "#/$defs/id_array"},
-        "creator_ids": {"$ref": "#/$defs/id_array"},
-        "evidence_ids": {"$ref": "#/$defs/id_array"},
-        "prevalence_metric_id": {"$ref": "#/$defs/nullable_string"},
-        "inspection_coverage_metric_id": {"$ref": "#/$defs/nullable_string"},
-        "independence_assessment": {"$ref": "#/$defs/nullable_string"},
-        "confidence": {"$ref": "#/$defs/confidence"},
-        "limitations": {"$ref": "#/$defs/string_array"}
+        "definition": {
+          "type": "string"
+        },
+        "publication_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "creator_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "prevalence_metric_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "inspection_coverage_metric_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "independence_assessment": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        },
+        "analytical_group_id": {
+          "$ref": "#/$defs/id"
+        }
       }
     },
     "production_feasibility": {
