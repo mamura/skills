@@ -125,9 +125,12 @@ def validate_semantics(profile: dict, path: Path) -> ValidationResult:
         if obj.get("subject_id") is not None and obj["subject_id"] not in index:
             issue("SEM002", f"{location}.subject_id: registro inexistente")
 
-        if obj.get("start_date") and obj.get("end_date"):
-            if obj["start_date"] > obj["end_date"]:
-                issue("SEM003", f"{location}: período invertido")
+        if (
+            obj.get("start_date")
+            and obj.get("end_date")
+            and obj["start_date"] > obj["end_date"]
+        ):
+            issue("SEM003", f"{location}: período invertido")
 
     check_cycles(profile, issue)
     check_relationships(profile, get, issue)
@@ -242,13 +245,18 @@ def check_performance(profile, get, issue):
                 issue("SEM010", f"{label}: observações válidas excedem itens elegíveis")
             if eligible == 0 and coverage is not None:
                 issue("SEM010", f"{label}: cobertura sem itens elegíveis")
-            elif eligible > 0 and coverage is not None:
-                if not isclose(coverage, 100 * valid / eligible, abs_tol=0.5):
-                    issue("SEM010", f"{label}: cobertura incompatível com os totais")
+            elif (
+                eligible > 0
+                and coverage is not None
+                and not isclose(coverage, 100 * valid / eligible, abs_tol=0.5)
+            ):
+                issue("SEM010", f"{label}: cobertura incompatível com os totais")
 
-        if metric["baseline_method"] == "leave_one_out":
-            if metric["excluded_publication_id"] in metric.get("publication_ids", []):
-                issue("SEM011", f"{label}: publicação excluída integra o baseline")
+        if (
+            metric["baseline_method"] == "leave_one_out"
+            and metric["excluded_publication_id"] in metric.get("publication_ids", [])
+        ):
+            issue("SEM011", f"{label}: publicação excluída integra o baseline")
 
         if metric["role"] == "performance_multiplier" and metric["value"] is not None:
             baseline = get(metric["baseline_metric_id"], "metrics")
@@ -308,6 +316,10 @@ def check_monetization(profile, get, issue):
         total = estimate["total_cost_including_labor_per_publication"]
         direct = estimate["direct_cost_per_publication"]
         labor = estimate["labor_cost_per_publication"]
-        if total is not None and direct is not None and labor is not None:
-            if not isclose(total, direct + labor, abs_tol=0.02):
-                issue("SEM014", f"{estimate['id']}: custo total incoerente")
+        if (
+            total is not None
+            and direct is not None
+            and labor is not None
+            and not isclose(total, direct + labor, abs_tol=0.02)
+        ):
+            issue("SEM014", f"{estimate['id']}: custo total incoerente")
