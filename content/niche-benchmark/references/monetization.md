@@ -1,16 +1,15 @@
-
 # Monetization and Policy Assessment
 
 ## Purpose
+Evaluate plausible monetization models, platform eligibility requirements, content policies, commercial-use rights, and relevant production costs.
 
-Evaluate monetization opportunities, platform eligibility requirements, content policies, commercial-use rights, and relevant economic constraints.
+Provide evidence for niche selection, production feasibility, strategic risk assessment, and subsequent hypothesis formulation.
 
-Support evidence-based niche selection and benchmarking without guaranteeing monetization approval, profitability, or future revenue.
+Do not guarantee monetization approval, profitability, or future revenue.
 
-Apply the verification and confidence rules defined in `references/data-confidence.md`.
+Apply the evidence verification and confidence methodology defined in `references/data-confidence.md`.
 
 ## Contents
-
 1. Assessment Scope
 2. Monetization Models
 3. Platform Eligibility
@@ -26,90 +25,101 @@ Apply the verification and confidence rules defined in `references/data-confiden
 13. Official References
 
 ## 1. Assessment Scope
-
 Establish:
 
 - Operating mode.
-- Niche and subniche.
-- Target platforms and content formats.
-- Creator objectives.
-- Creator's applicable country or region.
-- Target audience and geographic market.
+- Niche, subniche, and intended audience.
+- Target platforms and publication formats.
+- Creator objectives and production constraints.
+- Creator's applicable eligibility region.
+- Audience geographic market.
 - Intended production approach.
-- Available budget and resources.
-- Relevant monetization models.
+- Available budget and relevant resources.
+- Plausible monetization models.
 
 Distinguish the creator's applicable region from the geographic market of the intended audience.
 
-Do not infer the creator's region exclusively from the content language or target market.
+Do not infer the creator's region exclusively from content language or audience location.
 
-When the applicable region is unknown, identify regional requirements that need verification and avoid country-specific eligibility conclusions.
+When the applicable region is unknown, identify unresolved geographic requirements and avoid creator-specific eligibility conclusions.
 
-In Niche Discovery mode, perform a screening-level assessment focused on material opportunities, restrictions, and deal-breakers. The screening covers:
+### Niche Discovery
+Perform a screening-level assessment focused on:
 
-- An overview of the eligibility requirements of the relevant monetization programs.
-- Originality, repetitive-content, and AI-related policies.
-- Disclosure requirements.
+- Plausible monetization opportunities.
+- Relevant program availability and eligibility conditions.
+- Originality and content reuse policies.
+- AI-related and commercial disclosure requirements.
 - Sensitive content categories.
-- Potential commercial-use restrictions associated with the intended tool and asset categories.
-- Provider-specific commercial-use terms when a specific tool or subscription plan materially affects candidate feasibility.
+- Potential commercial-use restrictions.
+- Material costs or restrictions that may affect candidate feasibility.
 
-In Niche Discovery mode, do not provide revenue estimates, and do not perform detailed production cost analysis.
+Investigate provider-specific terms when a particular tool or subscription plan materially affects the discovery decision.
 
-In Niche Benchmark mode, investigate relevant requirements and economic considerations in greater depth.
+Do not perform detailed production costing or revenue estimation.
 
-This assessment may identify platform-specific identity, account, and payout requirements.
+Provide evidence for the relevant candidate assessment criteria.
 
-It does not provide individualized tax, legal-entity, accounting, or legal advice.
+### Niche Benchmark
+Investigate the relevant requirements, commercial-use conditions, costs, and monetization opportunities in greater depth.
 
-Recommend qualified professional advice when these matters materially affect the user's decision.
+Reuse production feasibility findings and previously collected evidence when suitable.
+
+Do not duplicate unrelated editorial or operational assessments.
+
+This assessment may identify platform-specific identity, account, payment, and commercial requirements.
+
+It does not provide individualized tax, accounting, legal-entity, or legal advice.
+
+Recommend qualified professional review when unresolved legal or financial matters materially affect the creator's decision.
 
 ## 2. Monetization Models
+Identify monetization models compatible with the niche, audience, platform, and creator objectives.
 
-Identify monetization models compatible with the niche, audience, platform, and creator's objectives.
-
-Consider:
-
-### Platform-based monetization
+### Platform-based Monetization
+Potential models include:
 
 - Advertising revenue sharing.
 - Creator reward programs.
 - Memberships and subscriptions.
-- Fan funding.
+- Fan funding and gifts.
 - Livestream monetization.
-- Platform commerce and shopping features.
+- Platform commerce and affiliate features.
 
-### External monetization
+### External Monetization
+Potential models include:
 
 - Sponsorships.
 - Affiliate marketing.
-- Digital products.
-- Physical products.
+- Digital or physical products.
 - Courses and educational resources.
 - Consulting and professional services.
 - Paid communities.
 - Software and subscription services.
 - Licensing original content.
 
-Distinguish platform-dependent revenue models from external revenue models.
+Distinguish platform-dependent models from external models.
 
-Evaluate each relevant model according to:
+For each relevant model, consider:
 
 - Audience compatibility.
 - Applicable requirements.
-- Production and operational demands.
+- Operational and production demands.
 - Commercial restrictions.
 - Required resources.
 - Revenue dependencies.
-- Observable supporting evidence.
+- Available supporting evidence.
+
+Distinguish observed use of a monetization model by reference creators from its potential applicability to the user.
+
+Do not treat a plausible monetization model as evidence of actual revenue or profitability.
 
 Do not assume that every monetization model is available or appropriate for every niche.
 
 ## 3. Platform Eligibility
+Research current eligibility requirements using applicable official platform documentation.
 
-Research current eligibility requirements using official platform documentation.
-
-Verify, when applicable:
+Verify, when relevant:
 
 - Program and feature availability.
 - Geographic eligibility.
@@ -117,95 +127,124 @@ Verify, when applicable:
 - Account type and standing.
 - Subscriber or follower requirements.
 - Required views, watch time, or engagement.
-- Eligible content formats and durations.
+- Eligible publication formats and durations.
 - Measurement periods.
 - Qualified or valid performance metrics.
 - Identity, payment, and account requirements.
 - Application and review processes.
 - Continued participation requirements.
 
-Programs may offer more than one eligibility route. Record each route separately, with its own thresholds and measurement period.
+Record alternative eligibility routes separately.
 
+Preserve the conditions required within each route and distinguish alternative conditions from cumulative requirements.
+
+Do not combine thresholds from different programs, features, or eligibility routes.
+
+### Eligibility Boundaries
 Keep the following assessments separate:
 
-- Permission to publish.
-- Eligibility to apply for monetization.
-- Approval for monetization.
-- Eligibility of individual publications.
-- Actual revenue generation.
+| Assessment | Meaning |
+| --- | --- |
+| Publishing permission | Whether the proposed content may be published under applicable platform rules. |
+| Application eligibility | Whether the creator satisfies the requirements to apply for a program or feature. |
+| Approval | Whether the platform has accepted the creator into the program. |
+| Publication eligibility | Whether an individual publication satisfies applicable monetization conditions. |
+| Revenue generation | Whether actual financial returns have been established. |
 
-Meeting published numerical thresholds does not guarantee approval.
+Meeting published numerical thresholds does not guarantee approval or revenue generation.
 
-Record policy scope, applicable region, official source, verification date, and verification status.
+Do not infer private account status or program participation from public content observations.
 
-Distinguish requirements currently in effect from announced future changes, and record the effective date of each announced change.
+### Verification Procedure
+Follow the policy verification methodology defined in `references/data-confidence.md`.
 
-Do not rely on remembered thresholds or outdated platform documentation.
+For each material requirement, preserve:
 
-### Verification procedure
+- Platform, program, or feature.
+- Applicable geographic scope.
+- Official source.
+- Documentation locale.
+- Verification date.
+- Effective date, when available.
+- Verification status.
+- Conditions and measurement periods.
+- Relevant exceptions and limitations.
 
-1. Use the official documentation applicable to the creator's region and language. Record the page locale and the "last updated" date when the page shows one.
-2. Record the requirement as stated by the source, preserving its conditions, thresholds, exceptions, and measurement periods without rounding or reinterpreting them.
-3. If an official page cannot be read by the available tools, mark the requirement as unverified and provide the official URL.
+Prefer official documentation applicable to the creator's region.
 
-   When the requirement is essential, request relevant official page text or screenshots from the user.
+Record the page's update date when available.
 
-   Treat supplied material as user-provided evidence and evaluate its origin, completeness, applicable region, and date according to `references/data-confidence.md`.
+Preserve published numerical requirements without rounding or unsupported interpretation.
 
-   Do not automatically treat user-provided material as independently verified.
-4. Treat blog posts, guides, and third-party summaries as pointers to where to look, not as verification. They often repeat outdated or simplified thresholds.
-5. Do not treat the absence of a requirement in a secondary source as evidence that it does not exist.
+Distinguish requirements currently in effect from announced future changes.
 
-### Comparison with observed performance
+Do not present a future requirement as currently applicable.
 
-When comparable public observations are available, contextualize verified eligibility thresholds using the performance of relevant reference creators.
+When official documentation cannot be accessed or the requirement remains ambiguous:
 
-Compare only observations that use compatible metric definitions and measurement periods.
+- Mark the requirement as unverified.
+- Provide an appropriate official verification source when available.
+- Explain the unresolved condition.
+- Request relevant official documentation from the user when essential.
 
-Do not equate public views with qualified views, valid watch hours, or other private monetization metrics.
+Evaluate user-provided documentation according to its provenance, completeness, applicable region, and date.
 
-Report observed audience sizes and channel ages as contextual information.
+Do not automatically classify user-provided material as independently verified.
 
-State when a reference creator reached an eligibility threshold only when direct evidence supports that conclusion.
+Use unofficial summaries as discovery aids, not as authoritative verification.
 
-Do not estimate the time the user would need to become eligible solely from reference channel performance.
+Do not rely on remembered eligibility thresholds.
 
-Describe these comparisons as contextual evidence rather than forecasts.
+### Comparison with Observed Performance
+Contextualize verified eligibility requirements using comparable public observations when appropriate.
+
+Compare only observations with compatible:
+
+- Metric definitions.
+- Measurement periods.
+- Geographic and program scope.
+- Publication formats.
+
+Do not equate public views with qualified views, valid watch hours, or other unavailable monetization metrics.
+
+Report audience sizes, publication activity, and channel or profile ages as contextual evidence.
+
+Do not state when a reference creator achieved eligibility unless suitable evidence supports that conclusion.
+
+Do not estimate the time required for the user to become eligible solely from reference creator performance.
 
 ## 4. YouTube Monetization
-
 Investigate relevant YouTube monetization programs and features.
 
 Potential areas include:
 
 - YouTube Partner Program.
-- Advertising revenue for long-form videos.
+- Long-form advertising revenue.
 - Shorts monetization.
 - Memberships and fan funding.
 - Shopping and affiliate features.
 - Livestream-related monetization.
 
-Verify current eligibility requirements for each relevant feature.
+Verify current requirements for each relevant program, feature, and eligibility route.
 
-Distinguish entry-level program access from eligibility for specific revenue-sharing features.
+Distinguish initial program access from eligibility for specific revenue-sharing features.
 
-Investigate:
+Investigate applicable:
 
 - Channel-level monetization policies.
 - Publication-level advertiser-friendly requirements.
 - Originality and reused-content restrictions.
 - Repetitive or mass-produced content policies.
-- Synthetic and AI-generated content disclosures.
-- Copyright claims and music restrictions.
-- Paid promotion disclosure requirements.
-- Announced program updates and their effective dates.
+- Synthetic and altered content disclosure requirements.
+- Copyright and music restrictions.
+- Paid promotion disclosures.
+- Announced requirements with future effective dates.
 
 Do not assume that public view counts are equivalent to monetization-qualified views.
 
-Do not infer monetization approval from the presence of advertisements, sponsorships, or commercial links.
+Do not infer monetization approval from advertisements, sponsorships, memberships, or commercial links alone.
 
 ## 5. TikTok Monetization
-
 Investigate relevant TikTok monetization programs and features.
 
 Potential areas include:
@@ -216,11 +255,11 @@ Potential areas include:
 - TikTok Shop and affiliate opportunities.
 - Brand partnerships.
 
-Verify the current availability and eligibility requirements for each relevant program or feature.
+Verify current program availability and requirements for the relevant creator region.
 
-Investigate:
+Investigate applicable:
 
-- Applicable account types.
+- Account type and standing.
 - Creator age and geographic requirements.
 - Follower and qualified-view thresholds.
 - Publication format and duration restrictions.
@@ -228,80 +267,89 @@ Investigate:
 - Synthetic and AI-generated content policies.
 - Commercial content disclosures.
 - Commercial music restrictions.
-- Announced program updates and their effective dates.
+- Announced requirements with future effective dates.
 
-Distinguish eligibility for platform rewards from eligibility for external commercial arrangements.
+Distinguish platform reward eligibility from eligibility for external commercial arrangements.
 
-Do not assume that every TikTok publication format qualifies for creator rewards.
+Do not assume that all publication formats qualify for creator reward programs.
 
 Do not equate publicly displayed views with qualified monetization views.
 
-Program availability varies by country and changes over time. Verify it for the creator's region before drawing any conclusion.
+Do not generalize program availability from one country or region to another.
 
 ## 6. Content Originality and Reuse
-
-Assess whether the proposed production approach can provide original value and comply with relevant platform policies.
+Assess whether the proposed production approach can provide original value and satisfy applicable platform requirements.
 
 Consider:
 
-- Original research.
-- Original analysis and commentary.
+- Original research, analysis, and commentary.
 - Educational or entertainment value.
 - Original narration and visual presentation.
-- Creative transformation of permitted source material.
+- Creative transformation of permitted material.
 - Repeated or minimally differentiated publications.
 - Reposted and compiled content.
-- Content cross-posted from another platform, including platform rules on watermarks and reposted material.
+- Cross-platform distribution and applicable watermark restrictions.
 - Automated or mass-produced content.
 - Misleading titles, captions, or thumbnails.
 
 Distinguish copyright permission from platform monetization eligibility.
 
-Permission to use third-party content does not necessarily establish sufficient originality for monetization.
+Permission to use third-party material does not necessarily establish sufficient originality for a monetization program.
 
-Do not assume that adding narration, captions, transitions, or minor edits automatically satisfies originality requirements.
+Do not assume that narration, captions, transitions, or minor edits automatically satisfy originality requirements.
 
-Evaluate the proposed production process rather than attempting to determine monetization compliance solely from its final visual appearance.
+Evaluate the proposed production process and creative contribution.
+
+Do not determine policy compliance solely from the visual appearance of the finished publication.
+
+When compliance depends on implementation details that are not yet defined, identify the assessment as conditional.
 
 ## 7. Artificial Intelligence Requirements
+Evaluate the implications of the creator's intended AI use according to applicable platform policies.
 
-Evaluate the implications of AI-assisted or AI-generated content according to current platform policies.
+Identify relevant production components:
 
-Identify the intended use of AI in:
-
-- Research.
+- Research and content preparation.
 - Script development.
 - Narration and voice generation.
-- Image generation.
-- Video generation.
+- Image and video generation.
 - Animation.
 - Editing.
 - Music and sound effects.
 - Automated production workflows.
 
-Verify applicable requirements concerning:
+Investigate applicable requirements concerning:
 
-- Synthetic or altered content disclosures, including which kinds of AI use require disclosure (for example, whether the requirement depends on realism or on how meaningful the alteration is) and which kinds of production assistance do not.
-- How the platform requires disclosure to be applied, and whether it may apply labels automatically.
-- The consequences the policy states for failing to disclose.
+- Synthetic or altered content disclosures.
+- Types of AI use that require disclosure.
+- Disclosure mechanisms and automatic labels.
+- Consequences of non-compliance.
 - Originality and meaningful creative contribution.
 - Repetitive or mass-produced content.
 - Representation of real people, events, or places.
-- Voice and likeness rights.
+- Voice and likeness permissions.
 - Misleading or deceptive content.
 - Sensitive content categories.
 
+Distinguish production assistance from generated or materially altered publication content when the applicable policies make that distinction.
+
 Do not treat AI use alone as proof of monetization eligibility or ineligibility.
 
-Distinguish platform compliance from tool licensing and intellectual property rights.
+Do not infer policy compliance solely from the presence or absence of an AI disclosure.
 
-Do not recommend concealing required AI disclosures or bypassing platform detection mechanisms.
+Distinguish:
+
+- Platform permission and disclosure compliance.
+- Tool and subscription licensing.
+- Rights associated with generated assets.
+- Third-party intellectual property and likeness rights.
+
+Do not recommend concealing required disclosures or bypassing platform detection mechanisms.
 
 ## 8. Copyright and Commercial-Use Rights
+Identify commercial-use requirements associated with the proposed production approach.
 
-Identify the commercial-use requirements associated with the proposed production approach.
-
-Evaluate relevant resources, including:
+Relevant resources may include:
 
 - Images and illustrations.
 - Stock footage.
@@ -312,78 +360,132 @@ Evaluate relevant resources, including:
 - Third-party video excerpts.
 - Software and production tools.
 
-When a specific provider, asset, or subscription plan is proposed, verify its current terms.
+When a particular provider, asset, or subscription plan is proposed, verify its applicable official terms.
 
 Consider:
 
 - Commercial-use permission.
+- Rights associated with generated outputs.
 - Attribution requirements.
-- Geographic restrictions.
-- Platform restrictions.
-- Subscription or plan limitations.
-- Redistribution restrictions.
-- Modification rights.
+- Geographic and platform restrictions.
+- Plan or subscription limitations.
+- Redistribution and modification restrictions.
 - Voice and likeness permissions.
 - Third-party intellectual property restrictions.
+- Continued usage rights after subscription cancellation or plan changes, when relevant.
 
-Do not assume that a free tool, freely accessible asset, or royalty-free resource permits unrestricted commercial use.
+Distinguish provider terms from asset-specific licenses.
 
-Do not assume that a license granted for one platform applies to another platform.
+Do not assume that permission to use a production tool establishes unrestricted rights over all of its outputs.
 
-Distinguish ownership, usage permission, and monetization eligibility.
+Evaluate the applicable plan and license conditions associated with asset creation and intended distribution.
 
-When license terms cannot be verified, mark commercial-use rights as unverified.
+Do not assume that a free tool, publicly accessible asset, or royalty-free resource permits unrestricted commercial use.
 
-Recommend professional review when material legal uncertainties cannot be resolved through the available documentation.
+Do not assume that a license granted for use on one platform applies to another platform.
+
+Distinguish ownership, usage permission, distribution rights, and monetization eligibility.
+
+When the relevant terms cannot be verified, mark the commercial-use rights as unverified.
+
+Identify unresolved rights as risks rather than assuming permission.
+
+Do not retrieve or reproduce protected creative material to evaluate licensing conditions.
+
+Recommend qualified professional review when material legal uncertainties cannot be resolved through available documentation.
 
 ## 9. Production Costs
+Estimate the financial costs associated with the proposed production approach when supported by sufficient evidence.
 
-Estimate relevant production costs when sufficient information is available.
+Use the production requirements and human effort estimates established during production feasibility assessment.
 
-Consider:
+Consider relevant cost categories:
 
 - Research and content preparation.
-- AI subscriptions and usage-based charges.
+- AI subscriptions and usage charges.
 - Voice generation.
 - Image and video generation.
 - Stock assets and music licenses.
 - Editing software.
 - Equipment.
 - Hosting and infrastructure.
-- Human production effort.
+- Human production effort, when a monetary labor cost is applicable.
 
-When tools or services are identified, research their current prices and applicable commercial-use terms.
+Investigate current provider pricing and commercial-use conditions when specific tools or services materially affect the assessment.
 
+### Cost Classification
 Distinguish:
 
 - One-time costs.
 - Recurring subscription costs.
 - Usage-based costs.
 - Optional costs.
-- Unverified costs.
 
-Record the currency, pricing date, applicable plan, and relevant assumptions. When converting between currencies, record the exchange rate and its date.
+Preserve the cost category independently of its verification status.
 
-Estimate cost per publication only when production requirements and pricing information support the calculation.
+When a cost is unknown or unverified, preserve that limitation instead of assigning a zero amount.
 
-Production Cost per Publication = Applicable Variable Costs + Allocated Fixed Costs
+A confirmed zero-price plan does not establish unrestricted usage capacity or commercial-use permission.
 
-Distinguish direct financial costs from human production effort.
+### Pricing Conditions
+Record, when relevant:
 
-Report estimated production time separately when no monetary labor cost has been specified.
+- Provider and subscription plan.
+- Currency and pricing date.
+- Billing period.
+- Included usage allowances.
+- Additional usage charges.
+- Relevant resource limits.
+- Applicable fees and taxes, when established.
+- Commercial-use conditions.
+- Supporting sources and assumptions.
 
-When assigning a monetary value to human effort, document the hourly rate and identify it as an assumption.
+Distinguish regular pricing from temporary promotional offers.
 
-Do not include unspecified labor costs as zero.
+Do not assume that free credits, introductory offers, or usage allowances are permanent or renewable.
 
-Document the allocation method and assumed production volume.
+When converting currencies, record the exchange rate, source, and applicable date.
 
-Do not present production cost estimates as guaranteed actual expenses.
+### Cost per Publication
+Calculate estimated cost per publication only when production requirements and pricing information support the calculation.
 
-When available budget or production resources are unknown, mark economic feasibility conclusions as provisional.
+Estimated Cost per Publication = Applicable Variable Costs + Allocated Fixed Costs
+
+Document:
+
+- Estimated resource consumption.
+- Assumed production volume.
+- Allocation period and method.
+- Shared resource assumptions.
+- Excluded or optional expenses.
+- Material cost uncertainties.
+
+Allocate recurring costs across the assumed production volume for the applicable billing period.
+
+Allocate one-time costs only when a documented allocation horizon and method are appropriate.
+
+Avoid counting included usage allowances and additional usage charges twice.
+
+Do not present a partial cost estimate as the complete cost of production.
+
+### Human Production Effort
+Keep estimated human effort separate from direct financial expenses.
+
+Preserve relevant production time estimates and assumptions from the production feasibility assessment.
+
+Include monetary labor costs only when an applicable rate is provided or an explicit valuation assumption is necessary.
+
+Document the hourly rate, estimated hours, and applicable assumptions.
+
+Do not represent unspecified labor costs as zero.
+
+Distinguish direct financial production costs from estimated total costs including valued labor.
+
+When budget, production volume, or resource requirements are unknown, qualify economic feasibility conclusions accordingly.
+
+Do not present estimated expenses as guaranteed actual costs.
 
 ## 10. Revenue Evidence
-
 Investigate publicly observable monetization signals.
 
 Possible signals include:
@@ -395,122 +497,150 @@ Possible signals include:
 - Creator-reported revenue.
 - Publicly documented commercial arrangements.
 
-Distinguish observed commercial activity from verified financial results.
+Distinguish observed commercial activity from reported or independently verified financial results.
+
+When financial information is available, identify its applicable:
+
+- Revenue model.
+- Creator or business.
+- Time period.
+- Geographic market.
+- Platform and publication format.
+- Gross or net revenue definition.
+- Source and confidence.
 
 Do not infer revenue from:
 
-- View counts alone.
+- Public view counts alone.
 - Subscriber or follower counts.
 - The presence of advertisements.
-- Public engagement ratios.
+- Public interaction ratios.
 - Sponsorship frequency.
-- Unverified third-party revenue estimates.
+- Unsupported third-party revenue estimates.
 
-Do not calculate revenue projections unless sufficient, relevant, and traceable evidence supports the assumptions.
+Do not treat another creator's reported revenue as representative of the niche or predictive of the user's future revenue.
 
-When a justified estimate is requested, document:
+### Conditional Revenue Estimates
+Do not calculate revenue projections by default.
 
-- Revenue model.
-- Applicable region and format.
-- Source and date of financial assumptions.
-- Relevant fees and costs.
+Provide estimates only when explicitly requested and supported by sufficient relevant, traceable evidence.
+
+Document:
+
+- Revenue model and applicable scope.
+- Financial assumptions and supporting sources.
+- Relevant dates and measurement definitions.
 - Calculation method.
-- Uncertainties and limitations.
+- Fees and cost assumptions.
+- Material uncertainties and limitations.
 
-Use ranges or scenarios rather than unsupported point estimates.
+Use conditional scenarios or supported ranges rather than unsupported point estimates.
 
-Do not guarantee revenue, profitability, or monetization approval.
+Do not invent CPM, RPM, conversion rates, sponsorship values, or other financial assumptions.
+
+When sufficient evidence is unavailable, explain the limitation instead of producing an unsupported estimate.
+
+Do not guarantee revenue, profitability, return on investment, or monetization approval.
 
 ## 11. Risk Assessment
-
-Identify risks that materially affect the proposed niche or production approach.
+Identify material risks associated with monetization, platform compliance, commercial-use rights, and production costs.
 
 Consider:
 
-- Monetization program ineligibility.
+- Program ineligibility.
 - Geographic restrictions.
-- Copyright and commercial-use limitations.
+- Copyright and licensing limitations.
 - Originality and reused-content concerns.
 - Repetitive or mass-produced content.
 - Required AI and commercial disclosures.
-- Dependency on a single revenue model.
+- Dependency on specific monetization models.
+- Dependency on individual providers or subscription plans.
 - Unstable production costs.
 - Sensitive or regulated content categories.
-- Changes in platform policies, including announced changes with a future effective date.
+- Applicable policy changes.
 
 Evaluate sensitive categories with particular care, including health, financial advice, politics, news, and content directed at children.
 
 For each material risk, identify:
 
 - Risk description.
-- Relevant platform, program, or production component.
+- Affected platform, program, or production component.
 - Supporting evidence.
 - Potential consequence.
-- Possible mitigation.
+- Possible compliant mitigation.
 - Remaining uncertainty.
-- Verification status and confidence.
+- Verification status, when applicable.
+- Confidence level.
 
 Distinguish verified incompatibilities from potential or unverified risks.
 
-Identify deal-breakers using the criteria defined in `references/niche-discovery.md` when operating in Niche Discovery mode.
+Identify confirmed deal-breakers according to the applicable discovery methodology.
 
-Do not recommend circumventing platform policies or legal restrictions.
+Do not treat an unresolved licensing or eligibility condition as a confirmed prohibition without supporting evidence.
+
+Preserve unresolved risks for the broader opportunity and risk assessment defined in `SKILL.md`.
+
+Do not recommend circumventing legal restrictions or platform policies.
 
 ## 12. Output and Validation
+Use the supported structured profile schema defined through `references/report-template.md`.
 
-Provide structured monetization findings containing:
+Do not introduce undocumented schema fields or independent monetization output schemas.
 
-- Relevant monetization models.
-- Region and platform scope.
-- Current eligibility requirements.
-- Announced future changes and their effective dates.
+Provide findings containing:
+
+- Relevant monetization models and supporting evidence.
+- Applicable platform, program, and geographic scope.
+- Verified and unverified eligibility requirements.
+- Current requirements and announced future changes.
 - Content and disclosure requirements.
 - AI-related considerations.
-- Commercial-use and licensing requirements.
-- Production cost estimates, when supported.
-- Estimated human production effort, when supported.
-- Observable monetization evidence.
+- Commercial-use and licensing conditions.
+- Supported production cost estimates.
+- Relevant human production effort estimates.
+- Observable monetization signals.
 - Material risks and mitigation opportunities.
-- Verification dates, locales, and official sources.
-- Verification status of each requirement.
-- Confidence assessments.
-- Limitations and unresolved requirements.
+- Official source references and verification dates.
+- Confidence assessments and unresolved limitations.
 
-In Niche Discovery mode, organize the findings as evidence for the Monetization Potential and Risk Exposure criteria defined in `references/niche-discovery.md`.
+Keep verified requirements separate from creator-specific eligibility conclusions.
 
-Before completing the assessment, verify that:
+In Niche Discovery mode, provide findings appropriate to the relevant candidate evaluation criteria.
 
-- Platform requirements were researched rather than recalled from memory.
-- Relevant official sources are identified.
-- Verification dates and applicable regions are recorded.
-- Requirements that could not be read from an official source are marked unverified.
-- User-provided evidence is identified and assessed according to `references/data-confidence.md`.
-- Current requirements are separated from future announced changes.
-- Program eligibility is distinguished from approval and revenue generation.
-- Eligibility threshold comparisons use compatible metric definitions and measurement periods.
-- Commercial-use rights are not assumed.
-- Production costs include their underlying assumptions.
-- Direct financial costs and human production effort are distinguished.
-- Unsupported revenue estimates are excluded.
-- Unverified requirements and material risks are explicitly identified.
+In Niche Benchmark mode, provide detailed evidence for production feasibility, monetization, risk assessment, and subsequent hypothesis formulation.
 
-Follow the structured output schema defined in `references/report-template.md`.
+Before completing the assessment, verify:
+
+- Material requirements were researched rather than recalled from memory.
+- Official sources, applicable regions, and verification dates are identified.
+- Unverified conditions are explicitly marked.
+- Current and future requirements remain distinguishable.
+- Alternative eligibility routes and cumulative conditions are not conflated.
+- Eligibility, approval, publication eligibility, and revenue remain separate.
+- Comparisons use compatible metric definitions and periods.
+- Commercial-use permissions are not assumed.
+- Pricing and cost assumptions are documented.
+- Direct financial costs and human production effort remain distinguishable.
+- Unknown expenses are not represented as zero.
+- Unsupported financial estimates are excluded.
+- Material risks and unresolved requirements are available to subsequent assessments.
 
 ## 13. Official References
+Use the following official resources as starting points.
 
-Use the following official resources as starting points. Locate and verify the specific documentation relevant to the current research.
+Locate and verify the documentation applicable to the current research scope, creator region, and relevant program or feature.
 
-Many help pages show a localized version. Use the version applicable to the creator's region and language, and record the locale consulted.
+Record the documentation locale and verification date.
 
 ### YouTube
 
 - YouTube Partner Program overview and eligibility:
   https://support.google.com/youtube/answer/72851
 
-- YouTube Partner Program updates (announced changes):
+- YouTube Partner Program updates:
   https://support.google.com/youtube/answer/12843009
 
-- YouTube Partner Program availability by country or region:
+- YouTube Partner Program regional availability:
   https://support.google.com/youtube/answer/7101720
 
 - Monetization modules and features:
@@ -525,15 +655,13 @@ Many help pages show a localized version. Use the version applicable to the crea
 - Advertiser-friendly content guidelines:
   https://support.google.com/youtube/answer/6162278
 
-- Disclosing use of GenAI content:
+- Synthetic and altered content disclosures:
   https://support.google.com/youtube/answer/14328491
 
 - YouTube Audio Library:
   https://support.google.com/youtube/answer/3376882
 
 ### TikTok
-
-TikTok help pages may disallow automated access. When they cannot be read, follow the verification procedure in section 3.
 
 - TikTok Help Center:
   https://support.tiktok.com/
@@ -550,10 +678,11 @@ TikTok help pages may disallow automated access. When they cannot be read, follo
 - TikTok Community Guidelines:
   https://www.tiktok.com/community-guidelines/
 
-### Production tools and assets
+When official documentation cannot be accessed, follow the verification procedure defined in section 3.
 
-Consult the official pricing, licensing, and terms-of-service documentation of each relevant provider.
+### Production Tools and Assets
+Consult official pricing, licensing, asset-specific terms, and terms-of-service documentation for relevant providers.
 
-Do not treat third-party summaries as authoritative evidence of commercial-use permissions.
+Do not treat third-party summaries as authoritative evidence of commercial-use permission.
 
-Re-verify material requirements whenever the findings are used for a new assessment.
+Reassess material requirements and license conditions when reusing previous findings for a new assessment.
