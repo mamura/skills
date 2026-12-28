@@ -28,243 +28,132 @@
     "limitations"
   ],
   "properties": {
-    "metadata": {
-      "$ref": "#/$defs/metadata"
-    },
-    "scope": {
-      "$ref": "#/$defs/scope"
-    },
+    "metadata": {"$ref": "#/$defs/metadata"},
+    "scope": {"$ref": "#/$defs/scope"},
     "niches": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/niche"
-      }
+      "items": {"$ref": "#/$defs/niche"}
     },
-    "selection": {
-      "$ref": "#/$defs/selection"
-    },
+    "selection": {"$ref": "#/$defs/selection"},
     "sources": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/source"
-      }
+      "items": {"$ref": "#/$defs/source"}
     },
     "evidence": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/evidence"
-      }
+      "items": {"$ref": "#/$defs/evidence"}
     },
     "evidence_conflicts": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/evidence_conflict"
-      }
+      "items": {"$ref": "#/$defs/evidence_conflict"}
     },
     "creators": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/creator"
-      }
+      "items": {"$ref": "#/$defs/creator"}
     },
     "publications": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/publication"
-      }
+      "items": {"$ref": "#/$defs/publication"}
     },
     "collection_samples": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/collection_sample"
-      }
+      "items": {"$ref": "#/$defs/collection_sample"}
     },
     "analytical_groups": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/analytical_group"
-      }
+      "items": {"$ref": "#/$defs/analytical_group"}
     },
     "metrics": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/metric"
-      }
+      "items": {"$ref": "#/$defs/metric"}
     },
     "performance_classifications": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/performance_classification"
-      }
+      "items": {"$ref": "#/$defs/performance_classification"}
     },
     "findings": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/finding"
-      }
+      "items": {"$ref": "#/$defs/finding"}
     },
     "patterns": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/pattern"
-      }
+      "items": {"$ref": "#/$defs/pattern"}
     },
     "production_feasibility": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/production_feasibility"
-      }
+      "items": {"$ref": "#/$defs/production_feasibility"}
     },
-    "monetization": {
-      "$ref": "#/$defs/monetization"
-    },
+    "monetization": {"$ref": "#/$defs/monetization"},
     "risks": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/risk"
-      }
+      "items": {"$ref": "#/$defs/risk"}
     },
     "recommendations": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/recommendation"
-      }
+      "items": {"$ref": "#/$defs/recommendation"}
     },
     "hypotheses": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/hypothesis"
-      }
+      "items": {"$ref": "#/$defs/hypothesis"}
     },
     "testing_approach": {
       "anyOf": [
-        {
-          "$ref": "#/$defs/testing_approach"
-        },
-        {
-          "type": "null"
-        }
+        {"$ref": "#/$defs/testing_approach"},
+        {"type": "null"}
       ]
     },
-    "limitations": {
-      "$ref": "#/$defs/string_array"
-    }
+    "limitations": {"$ref": "#/$defs/string_array"}
   },
   "$defs": {
-    "id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "nullable_string": {
-      "type": ["string", "null"]
-    },
+    "id": {"type": "string", "minLength": 1},
+    "nullable_string": {"type": ["string", "null"]},
     "string_array": {
       "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "items": {"type": "string"}
     },
     "id_array": {
       "type": "array",
       "uniqueItems": true,
-      "items": {
-        "$ref": "#/$defs/id"
-      }
+      "items": {"$ref": "#/$defs/id"}
     },
-    "confidence": {
-      "enum": ["high", "medium", "low", "unknown"]
-    },
-    "rating": {
-      "enum": ["high", "medium", "low", "unknown"]
-    },
-    "precision": {
-      "enum": ["exact", "rounded", "estimated", "unavailable", null]
-    },
-    "verification_status": {
-      "enum": ["verified", "unverified"]
-    },
-    "platform": {
-      "enum": ["youtube", "tiktok"]
-    },
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "rating": {"enum": ["high", "medium", "low", "unknown"]},
+    "precision": {"enum": ["exact", "rounded", "estimated", "unavailable", null]},
+    "verification_status": {"enum": ["verified", "unverified"]},
+    "platform": {"enum": ["youtube", "tiktok"]},
     "metadata": {
       "type": "object",
-      "required": [
-        "schema_version",
-        "operating_mode",
-        "generated_at",
-        "language",
-        "market"
-      ],
+      "required": ["schema_version", "operating_mode", "generated_at", "language", "market"],
       "properties": {
-        "schema_version": {
-          "const": "2.0.0"
-        },
-        "operating_mode": {
-          "enum": ["niche_discovery", "niche_benchmark"]
-        },
-        "generated_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "language": {
-          "type": "string"
-        },
-        "market": {
-          "$ref": "#/$defs/nullable_string"
-        }
-      }
+        "schema_version": {"const": "2.0.0"},
+        "operating_mode": {"enum": ["niche_discovery", "niche_benchmark"]},
+        "generated_at": {"type": "string", "format": "date-time"},
+        "language": {"type": "string"},
+        "market": {"$ref": "#/$defs/nullable_string"}
+      },
+      "additionalProperties": false
     },
     "research_window": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "start_date",
-        "end_date",
-        "description"
-      ],
+      "required": ["start_date", "end_date", "description"],
       "properties": {
-        "start_date": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date"
-        },
-        "end_date": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date"
-        },
-        "description": {
-          "type": "string"
-        }
+        "start_date": {"type": ["string", "null"], "format": "date"},
+        "end_date": {"type": ["string", "null"], "format": "date"},
+        "description": {"type": "string"}
       }
     },
     "research_status": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "status",
-        "rationale",
-        "unresolved_questions"
-      ],
+      "required": ["status", "rationale", "unresolved_questions"],
       "properties": {
         "status": {
-          "enum": [
-            "completed",
-            "partial",
-            "blocked"
-          ],
+          "enum": ["completed", "partial", "blocked"],
           "description": "State of the investigation independently of niche selection. Completed means the research objectives have been sufficiently addressed within documented limitations; partial means material objectives remain unresolved; blocked means meaningful research cannot proceed."
         },
-        "rationale": {
-          "type": "string"
-        },
-        "unresolved_questions": {
-          "$ref": "#/$defs/string_array"
-        }
+        "rationale": {"type": "string"},
+        "unresolved_questions": {"$ref": "#/$defs/string_array"}
       }
     },
     "scope": {
@@ -285,147 +174,74 @@
         "collection_log"
       ],
       "properties": {
-        "objectives": {
-          "$ref": "#/$defs/string_array"
-        },
+        "objectives": {"$ref": "#/$defs/string_array"},
         "creator_profile": {
           "type": "object",
           "properties": {
-            "interests": {
-              "$ref": "#/$defs/string_array"
-            },
-            "expertise": {
-              "$ref": "#/$defs/string_array"
-            },
-            "resources": {
-              "$ref": "#/$defs/string_array"
-            },
-            "available_time": {
-              "$ref": "#/$defs/nullable_string"
-            },
+            "interests": {"$ref": "#/$defs/string_array"},
+            "expertise": {"$ref": "#/$defs/string_array"},
+            "resources": {"$ref": "#/$defs/string_array"},
+            "available_time": {"$ref": "#/$defs/nullable_string"},
             "budget": {
-              "type": [
-                "object",
-                "null"
-              ],
+              "type": ["object", "null"],
               "properties": {
-                "amount": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0
-                },
-                "currency": {
-                  "$ref": "#/$defs/nullable_string"
-                },
-                "period": {
-                  "$ref": "#/$defs/nullable_string"
-                }
-              }
+                "amount": {"type": ["number", "null"], "minimum": 0},
+                "currency": {"$ref": "#/$defs/nullable_string"},
+                "period": {"$ref": "#/$defs/nullable_string"}
+              },
+              "additionalProperties": false
             },
-            "applicable_region": {
-              "$ref": "#/$defs/nullable_string"
-            },
-            "production_preferences": {
-              "$ref": "#/$defs/string_array"
-            },
-            "intended_ai_use": {
-              "$ref": "#/$defs/string_array"
-            },
-            "available_hours_per_week": {
-              "type": [
-                "number",
-                "null"
-              ],
-              "minimum": 0
-            },
+            "applicable_region": {"$ref": "#/$defs/nullable_string"},
+            "production_preferences": {"$ref": "#/$defs/string_array"},
+            "intended_ai_use": {"$ref": "#/$defs/string_array"},
+            "available_hours_per_week": {"type": ["number", "null"], "minimum": 0},
             "willingness_to_appear_on_camera": {
-              "enum": [
-                "willing",
-                "unwilling",
-                "conditional",
-                "unknown"
-              ],
+              "enum": ["willing", "unwilling", "conditional", "unknown"],
               "description": "Use unknown when not specified. Describe conditions in production_preferences."
             },
             "willingness_to_use_personal_narration": {
-              "enum": [
-                "willing",
-                "unwilling",
-                "conditional",
-                "unknown"
-              ],
+              "enum": ["willing", "unwilling", "conditional", "unknown"],
               "description": "Use unknown when not specified. Describe conditions in production_preferences."
             }
-          }
+          },
+          "additionalProperties": false
         },
         "platforms": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/platform"
-          }
+          "items": {"$ref": "#/$defs/platform"}
         },
-        "content_formats": {
-          "$ref": "#/$defs/string_array"
-        },
-        "comparison_profile": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "content_formats": {"$ref": "#/$defs/string_array"},
+        "comparison_profile": {"$ref": "#/$defs/nullable_string"},
         "constraints": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "description",
-              "type"
-            ],
+            "required": ["description", "type"],
             "properties": {
-              "description": {
-                "type": "string"
-              },
-              "type": {
-                "enum": [
-                  "hard",
-                  "preference"
-                ]
-              }
-            }
+              "description": {"type": "string"},
+              "type": {"enum": ["hard", "preference"]}
+            },
+            "additionalProperties": false
           }
         },
-        "confirmed_inputs": {
-          "$ref": "#/$defs/string_array"
-        },
-        "assumptions": {
-          "$ref": "#/$defs/string_array"
-        },
+        "confirmed_inputs": {"$ref": "#/$defs/string_array"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
         "research_period": {
           "type": "object",
           "additionalProperties": false,
           "description": "Intended publication-date eligibility windows, not the dates on which evidence was retrieved.",
-          "required": [
-            "recent",
-            "candidate_high_performing"
-          ],
+          "required": ["recent", "candidate_high_performing"],
           "properties": {
             "recent": {
               "anyOf": [
-                {
-                  "$ref": "#/$defs/research_window"
-                },
-                {
-                  "type": "null"
-                }
+                {"$ref": "#/$defs/research_window"},
+                {"type": "null"}
               ]
             },
             "candidate_high_performing": {
               "anyOf": [
-                {
-                  "$ref": "#/$defs/research_window"
-                },
-                {
-                  "type": "null"
-                }
+                {"$ref": "#/$defs/research_window"},
+                {"type": "null"}
               ]
             }
           }
@@ -433,56 +249,35 @@
         "collection_log": {
           "type": "object",
           "properties": {
-            "queries": {
-              "$ref": "#/$defs/string_array"
-            },
-            "selection_method": {
-              "type": "string"
-            },
-            "access_failures": {
-              "$ref": "#/$defs/string_array"
-            },
-            "access_context": {
-              "$ref": "#/$defs/string_array"
-            },
-            "tool_limitations": {
-              "$ref": "#/$defs/string_array"
-            },
-            "source_ids": {
-              "$ref": "#/$defs/id_array"
-            },
+            "queries": {"$ref": "#/$defs/string_array"},
+            "selection_method": {"type": "string"},
+            "access_failures": {"$ref": "#/$defs/string_array"},
+            "access_context": {"$ref": "#/$defs/string_array"},
+            "tool_limitations": {"$ref": "#/$defs/string_array"},
+            "source_ids": {"$ref": "#/$defs/id_array"},
             "operation_count": {
-              "type": [
-                "integer",
-                "null"
-              ],
+              "type": ["integer", "null"],
               "minimum": 0,
               "description": "Number of research or page-reading operations when reliably recorded; null when unavailable."
             }
-          }
+          },
+          "additionalProperties": false
         },
-        "research_questions": {
-          "$ref": "#/$defs/string_array"
-        },
+        "research_questions": {"$ref": "#/$defs/string_array"},
         "content_languages": {
           "$ref": "#/$defs/string_array",
           "description": "Languages of the content and audiences included in the research; distinct from the report language in metadata.language. Use an empty array if unspecified."
         },
-        "research_status": {
-          "$ref": "#/$defs/research_status"
-        },
+        "research_status": {"$ref": "#/$defs/research_status"},
         "collection_period": {
           "description": "Actual dates of new evidence collection for this execution. Use null when no new collection occurred. Reused evidence retains its original collection dates.",
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ]
         }
-      }
+      },
+      "additionalProperties": false
     },
     "niche": {
       "type": "object",
@@ -499,83 +294,63 @@
         "research_priorities"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "category": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "subniche": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "target_audience": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "value_proposition": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"$ref": "#/$defs/nullable_string"},
+        "subniche": {"$ref": "#/$defs/nullable_string"},
+        "target_audience": {"$ref": "#/$defs/nullable_string"},
+        "value_proposition": {"$ref": "#/$defs/nullable_string"},
         "platforms": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/platform"
-          }
+          "items": {"$ref": "#/$defs/platform"}
         },
-        "content_formats": {
-          "$ref": "#/$defs/string_array"
-        },
-        "themes": {
-          "$ref": "#/$defs/string_array"
-        },
+        "content_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
         "assessments": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/assessment"
-          }
+          "items": {"$ref": "#/$defs/assessment"}
         },
-        "exclusion_reason": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "exclusion_reason": {"$ref": "#/$defs/nullable_string"},
         "evaluation_status": {
-          "enum": [
-            "not_evaluated",
-            "screened",
-            "shortlisted",
-            "partially_evaluated",
-            "evaluated",
-            "excluded"
-          ],
+          "enum": ["not_evaluated", "screened", "shortlisted", "partially_evaluated", "evaluated", "excluded"],
           "description": "Current stage of candidate evaluation; distinct from user selection. Use exclusion_reason when excluded."
         },
         "research_priorities": {
           "$ref": "#/$defs/string_array",
           "description": "Evidence gaps or research priorities for subsequent validation or benchmarking."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evaluation_status": {"const": "excluded"}
+            },
+            "required": ["evaluation_status"]
+          },
+          "then": {
+            "required": ["exclusion_reason"],
+            "properties": {
+              "exclusion_reason": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     },
     "assessment": {
       "type": "object",
-      "required": [
-        "criterion",
-        "preferred_direction",
-        "rating",
-        "confidence",
-        "rationale",
-        "evidence_ids"
-      ],
+      "required": ["criterion", "preferred_direction", "rating", "confidence", "rationale", "evidence_ids"],
       "properties": {
         "criterion": {"type": "string"},
-        "preferred_direction": {
-          "enum": ["higher", "lower", "context_dependent"]
-        },
+        "preferred_direction": {"enum": ["higher", "lower", "context_dependent"]},
         "rating": {"$ref": "#/$defs/rating"},
         "confidence": {"$ref": "#/$defs/confidence"},
         "rationale": {"type": "string"},
         "evidence_ids": {"$ref": "#/$defs/id_array"},
         "limitations": {"$ref": "#/$defs/string_array"}
-      }
+      },
+      "additionalProperties": false
     },
     "selection": {
       "type": "object",
@@ -583,50 +358,79 @@
         "status",
         "selected_niche_id",
         "recommended_niche_ids",
-        "rationale"
+        "rationale",
+        "delegated_authority",
+        "decision_evidence_ids"
       ],
       "properties": {
-        "status": {
-          "enum": ["pending", "confirmed", "delegated"]
+        "status": {"enum": ["pending", "confirmed", "delegated"]},
+        "selected_niche_id": {"$ref": "#/$defs/nullable_string"},
+        "recommended_niche_ids": {"$ref": "#/$defs/id_array"},
+        "rationale": {"$ref": "#/$defs/nullable_string"},
+        "delegated_authority": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Explicit authority delegated by the user to select a niche; null when no choice was delegated."
         },
-        "selected_niche_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "recommended_niche_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "rationale": {
-          "$ref": "#/$defs/nullable_string"
+        "decision_evidence_ids": {
+          "$ref": "#/$defs/id_array",
+          "description": "Supporting user-provided decision or delegation evidence when available."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {"const": "pending"}
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "selected_niche_id": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "selected_niche_id": {"$ref": "#/$defs/id"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {"const": "delegated"}
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "delegated_authority": {"type": "string", "minLength": 1},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          },
+          "else": {
+            "properties": {
+              "delegated_authority": {"type": "null"}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     },
     "date_or_datetime": {
       "type": "string",
       "anyOf": [
-        {
-          "format": "date"
-        },
-        {
-          "format": "date-time"
-        }
+        {"format": "date"},
+        {"format": "date-time"}
       ],
       "description": "ISO 8601 calendar date or timestamp with timezone; do not invent unavailable time information."
     },
     "source": {
       "type": "object",
-      "required": [
-        "id",
-        "name",
-        "type",
-        "url"
-      ],
+      "required": ["id", "name", "type", "url"],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
         "type": {
           "enum": [
             "official_platform",
@@ -639,46 +443,30 @@
             "other"
           ]
         },
-        "url": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "locale": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "region": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "last_updated": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        },
+        "url": {"$ref": "#/$defs/nullable_string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "region": {"$ref": "#/$defs/nullable_string"},
+        "last_updated": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"},
         "upstream_source_ids": {
           "$ref": "#/$defs/id_array",
           "description": "Known original or intermediate sources on which this source depends. Empty or absent does not establish source independence."
         }
-      }
+      },
+      "additionalProperties": false
     },
     "reuse_origin": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "profile_reference",
-        "evidence_id"
-      ],
+      "required": ["profile_reference", "evidence_id"],
       "properties": {
         "profile_reference": {
           "type": "string",
           "minLength": 1,
           "description": "Identifier, filename, or other traceable reference to the originating profile."
         },
-        "evidence_id": {
-          "$ref": "#/$defs/id"
-        },
-        "schema_version": {
-          "$ref": "#/$defs/nullable_string"
-        }
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "schema_version": {"$ref": "#/$defs/nullable_string"}
       }
     },
     "evidence": {
@@ -701,18 +489,10 @@
         "confidence_rationale"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "subject_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "field": {
-          "type": "string"
-        },
-        "source_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "subject_id": {"$ref": "#/$defs/nullable_string"},
+        "field": {"type": "string"},
+        "source_ids": {"$ref": "#/$defs/id_array"},
         "evidence_type": {
           "enum": [
             "observed",
@@ -726,38 +506,25 @@
         },
         "original_value": {},
         "normalized_value": {},
-        "unit": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "metric_definition": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "metric_definition": {"$ref": "#/$defs/nullable_string"},
         "collection_date": {
-          "$ref": "#/$defs/date_or_datetime"
+          "anyOf": [
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
+          ],
+          "description": "Actual retrieval date of evidence when applicable; null for records with no collection event, such as a documented assumption."
         },
         "observation_date": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/date_or_datetime"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
-        "precision": {
-          "$ref": "#/$defs/precision"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "confidence_rationale": {
-          "type": "string",
-          "minLength": 1
-        },
-        "inspection_methods": {
-          "$ref": "#/$defs/string_array"
-        },
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "confidence_rationale": {"type": "string", "minLength": 1},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
         "missing_reason": {
           "enum": [
             "not_publicly_available",
@@ -771,55 +538,34 @@
             null
           ]
         },
-        "access_context": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        },
+        "access_context": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"},
         "input_evidence_ids": {
           "$ref": "#/$defs/id_array",
           "description": "Supporting evidence records within the same profile. Do not create circular dependencies."
         },
         "method": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": ["string", "null"],
           "description": "Calculation, transformation, or interpretation method when applicable."
         },
         "observation_period": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ],
           "description": "Observation interval when a point-in-time observation date cannot describe the measured period."
         },
-        "inspection_coverage": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "inspection_coverage": {"$ref": "#/$defs/nullable_string"},
         "verification_date": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/date_or_datetime"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
         "reuse_origin": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/reuse_origin"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/reuse_origin"},
+            {"type": "null"}
           ],
           "description": "Original profile reference when reused evidence needs cross-profile provenance."
         }
@@ -828,75 +574,47 @@
         {
           "if": {
             "properties": {
-              "evidence_type": {
-                "enum": [
-                  "observed",
-                  "reported",
-                  "user_provided"
-                ]
-              }
+              "evidence_type": {"enum": ["observed", "reported", "user_provided"]}
             },
-            "required": [
-              "evidence_type"
-            ]
+            "required": ["evidence_type"]
           },
           "then": {
             "properties": {
-              "source_ids": {
-                "minItems": 1
-              }
+              "source_ids": {"minItems": 1},
+              "collection_date": {"$ref": "#/$defs/date_or_datetime"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "evidence_type": {
-                "enum": [
-                  "derived",
-                  "inferred"
-                ]
-              }
+              "evidence_type": {"enum": ["derived", "inferred"]}
             },
-            "required": [
-              "evidence_type"
-            ]
+            "required": ["evidence_type"]
           },
           "then": {
             "properties": {
-              "input_evidence_ids": {
-                "minItems": 1
-              },
-              "method": {
-                "type": "string",
-                "minLength": 1
-              }
+              "input_evidence_ids": {"minItems": 1},
+              "method": {"type": "string", "minLength": 1}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "precision": {
-                "const": "unavailable"
-              }
+              "precision": {"const": "unavailable"}
             },
-            "required": [
-              "precision"
-            ]
+            "required": ["precision"]
           },
           "then": {
             "properties": {
-              "normalized_value": {
-                "type": "null"
-              },
-              "missing_reason": {
-                "type": "string"
-              }
+              "normalized_value": {"type": "null"},
+              "missing_reason": {"type": "string"}
             }
           }
         }
-      ]
+      ],
+      "additionalProperties": false
     },
     "evidence_conflict": {
       "type": "object",
@@ -913,58 +631,30 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "subject_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "field": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array",
-          "minItems": 2
-        },
-        "status": {
-          "enum": [
-            "resolved",
-            "unresolved"
-          ]
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "subject_id": {"$ref": "#/$defs/nullable_string"},
+        "field": {"type": "string", "minLength": 1},
+        "evidence_ids": {"$ref": "#/$defs/id_array", "minItems": 2},
+        "status": {"enum": ["resolved", "unresolved"]},
         "selected_evidence_id": {
           "$ref": "#/$defs/nullable_string",
           "description": "Evidence preferred for analysis after resolution; null when unresolved or no competing observation is suitable."
         },
-        "rationale": {
-          "type": "string",
-          "minLength": 1
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "rationale": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       },
       "allOf": [
         {
           "if": {
             "properties": {
-              "status": {
-                "const": "unresolved"
-              }
+              "status": {"const": "unresolved"}
             },
-            "required": [
-              "status"
-            ]
+            "required": ["status"]
           },
           "then": {
             "properties": {
-              "selected_evidence_id": {
-                "type": "null"
-              }
+              "selected_evidence_id": {"type": "null"}
             }
           }
         }
@@ -972,15 +662,7 @@
     },
     "creator": {
       "type": "object",
-      "required": [
-        "id",
-        "platform",
-        "name",
-        "url",
-        "native_id",
-        "niche_ids",
-        "evidence_ids"
-      ],
+      "required": ["id", "platform", "name", "url", "native_id", "niche_ids", "evidence_ids"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "platform": {"$ref": "#/$defs/platform"},
@@ -990,13 +672,12 @@
         "url": {"type": "string"},
         "niche_ids": {"$ref": "#/$defs/id_array"},
         "relative_size": {"$ref": "#/$defs/nullable_string"},
-        "comparability": {
-          "enum": ["high", "partial", "low", "unknown"]
-        },
+        "comparability": {"enum": ["high", "partial", "low", "unknown"]},
         "selection_rationale": {"type": "string"},
         "flags": {"$ref": "#/$defs/string_array"},
         "evidence_ids": {"$ref": "#/$defs/id_array"}
-      }
+      },
+      "additionalProperties": false
     },
     "publication": {
       "type": "object",
@@ -1010,68 +691,32 @@
         "evidence_ids"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "creator_id": {
-          "$ref": "#/$defs/id"
-        },
-        "native_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "url": {
-          "type": "string"
-        },
-        "title_or_caption": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "creator_id": {"$ref": "#/$defs/id"},
+        "native_id": {"$ref": "#/$defs/nullable_string"},
+        "url": {"type": "string"},
+        "title_or_caption": {"$ref": "#/$defs/nullable_string"},
         "publication_date": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "platform_format": {
-          "type": "string"
-        },
-        "format_status": {
-          "enum": [
-            "confirmed",
-            "inferred",
-            "unknown"
+          "anyOf": [
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
-        "editorial_formats": {
-          "$ref": "#/$defs/string_array"
-        },
-        "themes": {
-          "$ref": "#/$defs/string_array"
-        },
-        "time_sensitivity": {
-          "enum": [
-            "evergreen",
-            "time_sensitive",
-            "unknown",
-            null
-          ]
-        },
-        "creative_group_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "pinned": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "inspection_methods": {
-          "$ref": "#/$defs/string_array"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "platform_format": {"type": "string"},
+        "format_status": {"enum": ["confirmed", "inferred", "unknown"]},
+        "editorial_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
+        "time_sensitivity": {"enum": ["evergreen", "time_sensitive", "unknown", null]},
+        "creative_group_id": {"$ref": "#/$defs/nullable_string"},
+        "pinned": {"type": ["boolean", "null"]},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
         "collection_sample_ids": {
           "$ref": "#/$defs/id_array",
           "description": "References to collection_samples. A publication may belong to several samples; keep a single publication record."
         }
-      }
+      },
+      "additionalProperties": false
     },
     "collection_sample": {
       "type": "object",
@@ -1091,49 +736,25 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "creator_id": {
-          "$ref": "#/$defs/id"
-        },
-        "platform_format": {
-          "type": "string",
-          "minLength": 1
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "creator_id": {"$ref": "#/$defs/id"},
+        "platform_format": {"type": "string", "minLength": 1},
         "selection_type": {
-          "enum": [
-            "recent",
-            "candidate_high_performing",
-            "extended"
-          ],
+          "enum": ["recent", "candidate_high_performing", "extended"],
           "description": "Collection membership only. Candidate high-performing publications are not confirmed exceptional performers."
         },
-        "selection_method": {
-          "type": "string",
-          "minLength": 1
-        },
-        "selection_metric": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "selection_method": {"type": "string", "minLength": 1},
+        "selection_metric": {"$ref": "#/$defs/nullable_string"},
         "target_period": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ]
         },
         "observed_period": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ]
         },
         "parent_sample_id": {
@@ -1141,55 +762,26 @@
           "description": "Original sample when this collection extends its chronological research window."
         },
         "chronological_completeness": {
-          "enum": [
-            "complete",
-            "partial",
-            "unknown",
-            "not_applicable"
-          ],
+          "enum": ["complete", "partial", "unknown", "not_applicable"],
           "description": "Completeness of the relevant chronological publication list within the stated collection window; use not_applicable for popularity-based sampling."
         },
         "eligible_population_size": {
-          "type": [
-            "integer",
-            "null"
-          ],
+          "type": ["integer", "null"],
           "minimum": 0,
           "description": "Number of eligible publications in the applicable population when reliably known; null otherwise. Actual sample membership is derived from publications.collection_sample_ids."
         },
-        "exclusion_criteria": {
-          "$ref": "#/$defs/string_array"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "exclusion_criteria": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       }
     },
     "publication_age_band": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "minimum_days",
-        "maximum_days"
-      ],
+      "required": ["minimum_days", "maximum_days"],
       "properties": {
-        "minimum_days": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "maximum_days": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        }
+        "minimum_days": {"type": ["number", "null"], "minimum": 0},
+        "maximum_days": {"type": ["number", "null"], "minimum": 0}
       },
       "description": "Inclusive publication age limits for comparable observations; null bound means unspecified."
     },
@@ -1213,82 +805,41 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "purpose": {
-          "enum": [
-            "performance",
-            "editorial",
-            "publishing",
-            "comparison",
-            "other"
-          ]
-        },
-        "niche_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "purpose": {"enum": ["performance", "editorial", "publishing", "comparison", "other"]},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
         "platform": {
-          "enum": [
-            "youtube",
-            "tiktok",
-            null
-          ],
+          "enum": ["youtube", "tiktok", null],
           "description": "Platform of the group, or null for explicitly cross-platform or non-platform analysis. Do not aggregate incompatible performance metrics."
         },
-        "platform_formats": {
-          "$ref": "#/$defs/string_array"
-        },
-        "creator_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "platform_formats": {"$ref": "#/$defs/string_array"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
         "publication_ids": {
           "$ref": "#/$defs/id_array",
           "description": "Eligible publications before excluding observations with unavailable metrics."
         },
-        "collection_sample_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "collection_sample_ids": {"$ref": "#/$defs/id_array"},
         "research_period": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ]
         },
         "observation_period": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/research_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/research_window"},
+            {"type": "null"}
           ]
         },
         "age_band": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/publication_age_band"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/publication_age_band"},
+            {"type": "null"}
           ]
         },
-        "selection_criteria": {
-          "$ref": "#/$defs/string_array"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "selection_criteria": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       }
     },
     "metric": {
@@ -1312,88 +863,29 @@
         "excluded_publication_id"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "method": {
-          "type": "string"
-        },
-        "value": {
-          "type": [
-            "number",
-            "null"
-          ]
-        },
-        "unit": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "creator_ids": {
-          "$ref": "#/$defs/id_array"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "method": {"type": "string"},
+        "value": {"type": ["number", "null"]},
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
         "publication_ids": {
           "$ref": "#/$defs/id_array",
           "description": "Publication inputs valid for this metric when applicable, not the full eligible group."
         },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "input_metric_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "sample_size": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "eligible_sample_size": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "coverage": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0,
-          "maximum": 100
-        },
-        "baseline_metric_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "precision": {
-          "$ref": "#/$defs/precision"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        },
-        "analytical_group_id": {
-          "$ref": "#/$defs/id"
-        },
-        "role": {
-          "enum": [
-            "indicator",
-            "baseline",
-            "performance_multiplier",
-            "coverage"
-          ]
-        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "input_metric_ids": {"$ref": "#/$defs/id_array"},
+        "sample_size": {"type": ["integer", "null"], "minimum": 0},
+        "eligible_sample_size": {"type": ["integer", "null"], "minimum": 0},
+        "coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"},
+        "analytical_group_id": {"$ref": "#/$defs/id"},
+        "role": {"enum": ["indicator", "baseline", "performance_multiplier", "coverage"]},
         "baseline_method": {
-          "enum": [
-            "shared",
-            "leave_one_out",
-            null
-          ],
+          "enum": ["shared", "leave_one_out", null],
           "description": "Method for baseline records; null for other metric roles."
         },
         "excluded_publication_id": {
@@ -1405,85 +897,56 @@
         {
           "if": {
             "properties": {
-              "role": {
-                "const": "baseline"
-              }
+              "role": {"const": "baseline"}
             },
-            "required": [
-              "role"
-            ]
+            "required": ["role"]
           },
           "then": {
             "properties": {
-              "baseline_method": {
-                "enum": [
-                  "shared",
-                  "leave_one_out"
-                ]
-              }
+              "baseline_method": {"enum": ["shared", "leave_one_out"]}
             }
           },
           "else": {
             "properties": {
-              "baseline_method": {
-                "type": "null"
-              },
-              "excluded_publication_id": {
-                "type": "null"
-              }
+              "baseline_method": {"type": "null"},
+              "excluded_publication_id": {"type": "null"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "baseline_method": {
-                "const": "leave_one_out"
-              }
+              "baseline_method": {"const": "leave_one_out"}
             },
-            "required": [
-              "baseline_method"
-            ]
+            "required": ["baseline_method"]
           },
           "then": {
             "properties": {
-              "excluded_publication_id": {
-                "$ref": "#/$defs/id"
-              }
+              "excluded_publication_id": {"$ref": "#/$defs/id"}
             }
           },
           "else": {
             "properties": {
-              "excluded_publication_id": {
-                "type": "null"
-              }
+              "excluded_publication_id": {"type": "null"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "role": {
-                "const": "performance_multiplier"
-              },
-              "value": {
-                "type": "number"
-              }
+              "role": {"const": "performance_multiplier"},
+              "value": {"type": "number"}
             },
-            "required": [
-              "role",
-              "value"
-            ]
+            "required": ["role", "value"]
           },
           "then": {
             "properties": {
-              "baseline_metric_id": {
-                "$ref": "#/$defs/id"
-              }
+              "baseline_metric_id": {"$ref": "#/$defs/id"}
             }
           }
         }
-      ]
+      ],
+      "additionalProperties": false
     },
     "performance_classification": {
       "type": "object",
@@ -1502,72 +965,38 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "publication_id": {
-          "$ref": "#/$defs/id"
-        },
-        "analytical_group_id": {
-          "$ref": "#/$defs/id"
-        },
-        "baseline_metric_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "multiplier_metric_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "publication_id": {"$ref": "#/$defs/id"},
+        "analytical_group_id": {"$ref": "#/$defs/id"},
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "multiplier_metric_id": {"$ref": "#/$defs/nullable_string"},
         "typical_example": {
-          "type": [
-            "boolean",
-            "null"
-          ],
+          "type": ["boolean", "null"],
           "description": "Whether the publication is selected as a representative example; null when typicality cannot be assessed. Independent from outperformance status."
         },
         "outperformance_status": {
-          "enum": [
-            "undetermined",
-            "at_or_below_baseline",
-            "above_baseline",
-            "notable_outperformance"
-          ]
+          "enum": ["undetermined", "at_or_below_baseline", "above_baseline", "notable_outperformance"]
         },
         "threshold_multiplier": {
-          "type": [
-            "number",
-            "null"
-          ],
+          "type": ["number", "null"],
           "exclusiveMinimum": 1,
           "description": "Documented conventional threshold for notable outperformance, not a statistical-significance threshold."
         },
-        "rationale": {
-          "type": "string",
-          "minLength": 1
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "rationale": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       },
       "allOf": [
         {
           "if": {
             "properties": {
-              "typical_example": {
-                "type": "boolean"
-              }
+              "typical_example": {"type": "boolean"}
             },
-            "required": [
-              "typical_example"
-            ]
+            "required": ["typical_example"]
           },
           "then": {
             "properties": {
-              "baseline_metric_id": {
-                "$ref": "#/$defs/id"
-              }
+              "baseline_metric_id": {"$ref": "#/$defs/id"}
             }
           }
         },
@@ -1575,45 +1004,28 @@
           "if": {
             "properties": {
               "outperformance_status": {
-                "enum": [
-                  "at_or_below_baseline",
-                  "above_baseline",
-                  "notable_outperformance"
-                ]
+                "enum": ["at_or_below_baseline", "above_baseline", "notable_outperformance"]
               }
             },
-            "required": [
-              "outperformance_status"
-            ]
+            "required": ["outperformance_status"]
           },
           "then": {
             "properties": {
-              "baseline_metric_id": {
-                "$ref": "#/$defs/id"
-              },
-              "multiplier_metric_id": {
-                "$ref": "#/$defs/id"
-              }
+              "baseline_metric_id": {"$ref": "#/$defs/id"},
+              "multiplier_metric_id": {"$ref": "#/$defs/id"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "outperformance_status": {
-                "const": "notable_outperformance"
-              }
+              "outperformance_status": {"const": "notable_outperformance"}
             },
-            "required": [
-              "outperformance_status"
-            ]
+            "required": ["outperformance_status"]
           },
           "then": {
             "properties": {
-              "threshold_multiplier": {
-                "type": "number",
-                "exclusiveMinimum": 1
-              }
+              "threshold_multiplier": {"type": "number", "exclusiveMinimum": 1}
             }
           }
         }
@@ -1621,13 +1033,7 @@
     },
     "finding": {
       "type": "object",
-      "required": [
-        "id",
-        "category",
-        "statement",
-        "evidence_ids",
-        "confidence"
-      ],
+      "required": ["id", "category", "statement", "evidence_ids", "confidence"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "category": {
@@ -1649,7 +1055,8 @@
         "metric_ids": {"$ref": "#/$defs/id_array"},
         "confidence": {"$ref": "#/$defs/confidence"},
         "limitations": {"$ref": "#/$defs/string_array"}
-      }
+      },
+      "additionalProperties": false
     },
     "pattern": {
       "type": "object",
@@ -1666,15 +1073,9 @@
         "confidence"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "category": {
-          "type": "string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"type": "string"},
         "classification": {
           "enum": [
             "isolated_observation",
@@ -1683,37 +1084,18 @@
             "cross_creator_pattern"
           ]
         },
-        "definition": {
-          "type": "string"
-        },
-        "publication_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "creator_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "prevalence_metric_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "inspection_coverage_metric_id": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "independence_assessment": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        },
-        "analytical_group_id": {
-          "$ref": "#/$defs/id"
-        }
-      }
+        "definition": {"type": "string"},
+        "publication_ids": {"$ref": "#/$defs/id_array"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "prevalence_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "inspection_coverage_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "independence_assessment": {"$ref": "#/$defs/nullable_string"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"},
+        "analytical_group_id": {"$ref": "#/$defs/id"}
+      },
+      "additionalProperties": false
     },
     "production_feasibility": {
       "type": "object",
@@ -1738,146 +1120,66 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "niche_id": {
-          "$ref": "#/$defs/id"
-        },
-        "platform": {
-          "enum": [
-            "youtube",
-            "tiktok",
-            null
-          ]
-        },
-        "platform_format": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "editorial_format": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "approach": {
-          "type": "string"
-        },
-        "status": {
-          "enum": [
-            "feasible",
-            "conditional",
-            "infeasible",
-            "unknown"
-          ]
-        },
-        "rationale": {
-          "type": "string"
-        },
-        "production_requirements": {
-          "$ref": "#/$defs/string_array"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "niche_id": {"$ref": "#/$defs/id"},
+        "platform": {"enum": ["youtube", "tiktok", null]},
+        "platform_format": {"$ref": "#/$defs/nullable_string"},
+        "editorial_format": {"$ref": "#/$defs/nullable_string"},
+        "approach": {"type": "string"},
+        "status": {"enum": ["feasible", "conditional", "infeasible", "unknown"]},
+        "rationale": {"type": "string"},
+        "production_requirements": {"$ref": "#/$defs/string_array"},
         "estimated_human_hours_per_publication": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/human_effort_estimate"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/human_effort_estimate"},
+            {"type": "null"}
           ]
         },
-        "automation_opportunities": {
-          "$ref": "#/$defs/string_array"
-        },
-        "cost_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "license_requirement_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "risk_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "assumptions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "automation_opportunities": {"$ref": "#/$defs/string_array"},
+        "cost_ids": {"$ref": "#/$defs/id_array"},
+        "license_requirement_ids": {"$ref": "#/$defs/id_array"},
+        "risk_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       }
     },
     "human_effort_estimate": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "minimum_hours",
-        "maximum_hours",
-        "evidence_ids",
-        "assumptions",
-        "confidence"
-      ],
+      "required": ["minimum_hours", "maximum_hours", "evidence_ids", "assumptions", "confidence"],
       "properties": {
-        "minimum_hours": {
-          "type": "number",
-          "minimum": 0
-        },
-        "maximum_hours": {
-          "type": "number",
-          "minimum": 0
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "assumptions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        }
+        "minimum_hours": {"type": "number", "minimum": 0},
+        "maximum_hours": {"type": "number", "minimum": 0},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
       }
     },
     "monetization": {
       "type": "object",
-      "required": [
-        "models",
-        "requirements",
-        "costs",
-        "cost_estimates",
-        "revenue_signals"
-      ],
+      "required": ["models", "requirements", "costs", "cost_estimates", "revenue_signals"],
       "properties": {
         "models": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/monetization_model"
-          }
+          "items": {"$ref": "#/$defs/monetization_model"}
         },
         "requirements": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/requirement"
-          }
+          "items": {"$ref": "#/$defs/requirement"}
         },
         "costs": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/cost"
-          }
+          "items": {"$ref": "#/$defs/cost"}
         },
-        "revenue_signals": {
-          "$ref": "#/$defs/id_array"
-        },
+        "revenue_signals": {"$ref": "#/$defs/id_array"},
         "cost_estimates": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/cost_estimate"
-          }
+          "items": {"$ref": "#/$defs/cost_estimate"}
         }
-      }
+      },
+      "additionalProperties": false
     },
     "monetization_model": {
       "type": "object",
@@ -1896,64 +1198,28 @@
         "eligibility_rationale"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "platform_based",
-            "external"
-          ]
-        },
-        "platform": {
-          "enum": [
-            "youtube",
-            "tiktok",
-            null
-          ]
-        },
-        "niche_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "rationale": {
-          "type": "string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "type": {"enum": ["platform_based", "external"]},
+        "platform": {"enum": ["youtube", "tiktok", null]},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "rationale": {"type": "string"},
         "eligibility_routes": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/eligibility_route"
-          },
+          "items": {"$ref": "#/$defs/eligibility_route"},
           "description": "Alternative eligibility paths. All requirement_ids within each path must be considered together."
         },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "program_name": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "feature_name": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "program_name": {"$ref": "#/$defs/nullable_string"},
+        "feature_name": {"$ref": "#/$defs/nullable_string"},
         "eligibility_status": {
-          "enum": [
-            "eligible_to_apply",
-            "not_eligible_to_apply",
-            "unknown",
-            "not_applicable"
-          ],
+          "enum": ["eligible_to_apply", "not_eligible_to_apply", "unknown", "not_applicable"],
           "description": "Eligibility to apply or use the relevant monetization feature, not approval, publication-level eligibility, or revenue."
         },
-        "eligibility_rationale": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+        "eligibility_rationale": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
     },
     "eligibility_route": {
       "type": "object",
@@ -1970,13 +1236,8 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
         "requirement_ids": {
           "$ref": "#/$defs/id_array",
           "minItems": 1,
@@ -1984,66 +1245,30 @@
         },
         "requirement_assessments": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/eligibility_requirement_assessment"
-          }
+          "items": {"$ref": "#/$defs/eligibility_requirement_assessment"}
         },
         "eligibility_status": {
-          "enum": [
-            "eligible_to_apply",
-            "not_eligible_to_apply",
-            "unknown",
-            "not_applicable"
-          ]
+          "enum": ["eligible_to_apply", "not_eligible_to_apply", "unknown", "not_applicable"]
         },
-        "rationale": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       }
     },
     "eligibility_requirement_assessment": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "requirement_id",
-        "status",
-        "rationale",
-        "evidence_ids",
-        "confidence"
-      ],
+      "required": ["requirement_id", "status", "rationale", "evidence_ids", "confidence"],
       "properties": {
-        "requirement_id": {
-          "$ref": "#/$defs/id"
-        },
+        "requirement_id": {"$ref": "#/$defs/id"},
         "status": {
-          "enum": [
-            "met",
-            "not_met",
-            "unknown",
-            "not_applicable"
-          ],
+          "enum": ["met", "not_met", "unknown", "not_applicable"],
           "description": "Creator-specific assessment, separate from official verification of the requirement. Use not_applicable only when the applicable exception is supported."
         },
-        "rationale": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        }
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
       }
     },
     "requirement": {
@@ -2067,9 +1292,7 @@
         "license_scope"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
+        "id": {"$ref": "#/$defs/id"},
         "category": {
           "enum": [
             "eligibility",
@@ -2081,91 +1304,42 @@
             "other"
           ]
         },
-        "platform": {
-          "enum": [
-            "youtube",
-            "tiktok",
-            null
-          ]
-        },
-        "description": {
-          "type": "string"
-        },
-        "locale": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "verification_status": {
-          "$ref": "#/$defs/verification_status"
-        },
+        "platform": {"enum": ["youtube", "tiktok", null]},
+        "description": {"type": "string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "verification_status": {"$ref": "#/$defs/verification_status"},
         "verification_date": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/date_or_datetime"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
         "effective_date": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/date_or_datetime"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
-        "temporal_status": {
-          "enum": [
-            "current",
-            "future",
-            "unknown"
-          ]
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        },
-        "program_name": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "feature_name": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "geographic_scope": {
-          "enum": [
-            "global",
-            "regional",
-            "not_applicable",
-            "unknown"
-          ]
-        },
+        "temporal_status": {"enum": ["current", "future", "unknown"]},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"},
+        "program_name": {"$ref": "#/$defs/nullable_string"},
+        "feature_name": {"$ref": "#/$defs/nullable_string"},
+        "geographic_scope": {"enum": ["global", "regional", "not_applicable", "unknown"]},
         "regions": {
           "$ref": "#/$defs/string_array",
           "description": "Geographic areas explicitly documented by the applicable source. Empty does not imply global applicability."
         },
         "numeric_condition": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/numeric_condition"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/numeric_condition"},
+            {"type": "null"}
           ]
         },
         "license_scope": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/license_scope"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/license_scope"},
+            {"type": "null"}
           ]
         }
       },
@@ -2173,143 +1347,83 @@
         {
           "if": {
             "properties": {
-              "verification_status": {
-                "const": "verified"
-              }
+              "verification_status": {"const": "verified"}
             },
-            "required": [
-              "verification_status"
-            ]
+            "required": ["verification_status"]
           },
           "then": {
             "properties": {
-              "verification_date": {
-                "$ref": "#/$defs/date_or_datetime"
-              },
-              "evidence_ids": {
-                "minItems": 1
-              }
+              "verification_date": {"$ref": "#/$defs/date_or_datetime"},
+              "evidence_ids": {"minItems": 1}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "geographic_scope": {
-                "const": "regional"
-              }
+              "geographic_scope": {"const": "regional"}
             },
-            "required": [
-              "geographic_scope"
-            ]
+            "required": ["geographic_scope"]
           },
           "then": {
             "properties": {
-              "regions": {
-                "minItems": 1
-              }
+              "regions": {"minItems": 1}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "category": {
-                "const": "commercial_license"
-              }
+              "category": {"const": "commercial_license"}
             },
-            "required": [
-              "category"
-            ]
+            "required": ["category"]
           },
           "then": {
             "properties": {
-              "license_scope": {
-                "$ref": "#/$defs/license_scope"
-              }
+              "license_scope": {"$ref": "#/$defs/license_scope"}
             }
           },
           "else": {
             "properties": {
-              "license_scope": {
-                "type": "null"
-              }
+              "license_scope": {"type": "null"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "category": {
-                "const": "commercial_license"
-              },
-              "verification_status": {
-                "const": "unverified"
-              }
+              "category": {"const": "commercial_license"},
+              "verification_status": {"const": "unverified"}
             },
-            "required": [
-              "category",
-              "verification_status"
-            ]
+            "required": ["category", "verification_status"]
           },
           "then": {
             "properties": {
               "license_scope": {
                 "properties": {
-                  "commercial_use_status": {
-                    "const": "unknown"
-                  }
+                  "commercial_use_status": {"const": "unknown"}
                 }
               }
             }
           }
         }
-      ]
+      ],
+      "additionalProperties": false
     },
     "numeric_condition": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "metric",
-        "operator",
-        "value",
-        "unit",
-        "metric_definition",
-        "measurement_window"
-      ],
+      "required": ["metric", "operator", "value", "unit", "metric_definition", "measurement_window"],
       "properties": {
-        "metric": {
-          "type": "string",
-          "minLength": 1
-        },
-        "operator": {
-          "enum": [
-            "gte",
-            "gt",
-            "lte",
-            "lt",
-            "eq"
-          ]
-        },
-        "value": {
-          "type": "number",
-          "minimum": 0
-        },
-        "unit": {
-          "type": "string",
-          "minLength": 1
-        },
-        "metric_definition": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "metric": {"type": "string", "minLength": 1},
+        "operator": {"enum": ["gte", "gt", "lte", "lt", "eq"]},
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "metric_definition": {"$ref": "#/$defs/nullable_string"},
         "measurement_window": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/measurement_window"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/measurement_window"},
+            {"type": "null"}
           ]
         }
       }
@@ -2317,42 +1431,12 @@
     "measurement_window": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "kind",
-        "duration",
-        "unit",
-        "description"
-      ],
+      "required": ["kind", "duration", "unit", "description"],
       "properties": {
-        "kind": {
-          "enum": [
-            "rolling",
-            "calendar",
-            "lifetime",
-            "other"
-          ]
-        },
-        "duration": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "exclusiveMinimum": 0
-        },
-        "unit": {
-          "enum": [
-            "hour",
-            "day",
-            "week",
-            "month",
-            "year",
-            null
-          ]
-        },
-        "description": {
-          "type": "string",
-          "minLength": 1
-        }
+        "kind": {"enum": ["rolling", "calendar", "lifetime", "other"]},
+        "duration": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "unit": {"enum": ["hour", "day", "week", "month", "year", null]},
+        "description": {"type": "string", "minLength": 1}
       }
     },
     "license_scope": {
@@ -2372,12 +1456,8 @@
         "continued_use_after_cancellation"
       ],
       "properties": {
-        "provider": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "plan": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "provider": {"$ref": "#/$defs/nullable_string"},
+        "plan": {"$ref": "#/$defs/nullable_string"},
         "resource_type": {
           "enum": [
             "software",
@@ -2392,48 +1472,21 @@
             "unknown"
           ]
         },
-        "resource_description": {
-          "type": "string",
-          "minLength": 1
-        },
+        "resource_description": {"type": "string", "minLength": 1},
         "commercial_use_status": {
-          "enum": [
-            "permitted",
-            "conditional",
-            "prohibited",
-            "unknown"
-          ],
+          "enum": ["permitted", "conditional", "prohibited", "unknown"],
           "description": "Permission under the applicable verified terms, not a guarantee of third-party rights or platform monetization eligibility."
         },
-        "attribution_status": {
-          "enum": [
-            "required",
-            "not_required",
-            "unknown",
-            "not_applicable"
-          ]
-        },
+        "attribution_status": {"enum": ["required", "not_required", "unknown", "not_applicable"]},
         "permitted_platforms": {
           "$ref": "#/$defs/string_array",
           "description": "Explicitly documented permitted platforms, if applicable; an empty array does not establish unrestricted permission."
         },
-        "conditions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "redistribution_restrictions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "modification_restrictions": {
-          "$ref": "#/$defs/string_array"
-        },
+        "conditions": {"$ref": "#/$defs/string_array"},
+        "redistribution_restrictions": {"$ref": "#/$defs/string_array"},
+        "modification_restrictions": {"$ref": "#/$defs/string_array"},
         "continued_use_after_cancellation": {
-          "enum": [
-            "permitted",
-            "conditional",
-            "prohibited",
-            "unknown",
-            "not_applicable"
-          ]
+          "enum": ["permitted", "conditional", "prohibited", "unknown", "not_applicable"]
         }
       }
     },
@@ -2462,220 +1515,107 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "description": {
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "one_time",
-            "recurring",
-            "usage_based",
-            "unknown"
-          ]
-        },
-        "amount": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "currency": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "billing_period": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "provider": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "plan": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string"},
+        "type": {"enum": ["one_time", "recurring", "usage_based", "unknown"]},
+        "amount": {"type": ["number", "null"], "minimum": 0},
+        "currency": {"$ref": "#/$defs/nullable_string"},
+        "billing_period": {"$ref": "#/$defs/nullable_string"},
+        "provider": {"$ref": "#/$defs/nullable_string"},
+        "plan": {"$ref": "#/$defs/nullable_string"},
         "pricing_date": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/date_or_datetime"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/date_or_datetime"},
+            {"type": "null"}
           ]
         },
-        "assumptions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
         "amount_basis": {
-          "enum": [
-            "one_time",
-            "per_billing_period",
-            "per_unit",
-            "per_publication",
-            "unknown"
-          ],
+          "enum": ["one_time", "per_billing_period", "per_unit", "per_publication", "unknown"],
           "description": "Unit or period to which amount applies."
         },
         "optional": {
-          "type": [
-            "boolean",
-            "null"
-          ],
+          "type": ["boolean", "null"],
           "description": "Whether the expense is optional, independent of billing type."
         },
-        "pricing_status": {
-          "$ref": "#/$defs/verification_status"
-        },
-        "precision": {
-          "$ref": "#/$defs/precision"
-        },
-        "usage_unit": {
-          "$ref": "#/$defs/nullable_string"
-        },
+        "pricing_status": {"$ref": "#/$defs/verification_status"},
+        "precision": {"$ref": "#/$defs/precision"},
+        "usage_unit": {"$ref": "#/$defs/nullable_string"},
         "included_usage": {
           "anyOf": [
-            {
-              "$ref": "#/$defs/included_usage"
-            },
-            {
-              "type": "null"
-            }
+            {"$ref": "#/$defs/included_usage"},
+            {"type": "null"}
           ]
         },
-        "pricing_conditions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "pricing_conditions": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       },
       "allOf": [
         {
           "if": {
             "properties": {
-              "pricing_status": {
-                "const": "verified"
-              }
+              "pricing_status": {"const": "verified"}
             },
-            "required": [
-              "pricing_status"
-            ]
+            "required": ["pricing_status"]
           },
           "then": {
             "properties": {
-              "pricing_date": {
-                "$ref": "#/$defs/date_or_datetime"
-              },
-              "evidence_ids": {
-                "minItems": 1
-              }
+              "pricing_date": {"$ref": "#/$defs/date_or_datetime"},
+              "evidence_ids": {"minItems": 1}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "amount": {
-                "type": "number"
-              }
+              "amount": {"type": "number"}
             },
-            "required": [
-              "amount"
-            ]
+            "required": ["amount"]
           },
           "then": {
             "properties": {
-              "currency": {
-                "type": "string",
-                "minLength": 1
-              },
-              "precision": {
-                "enum": [
-                  "exact",
-                  "rounded",
-                  "estimated"
-                ]
-              }
+              "currency": {"type": "string", "minLength": 1},
+              "precision": {"enum": ["exact", "rounded", "estimated"]}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "amount": {
-                "type": "null"
-              }
+              "amount": {"type": "null"}
             },
-            "required": [
-              "amount"
-            ]
+            "required": ["amount"]
           },
           "then": {
             "properties": {
-              "precision": {
-                "const": "unavailable"
-              }
+              "precision": {"const": "unavailable"}
             }
           }
         }
-      ]
+      ],
+      "additionalProperties": false
     },
     "included_usage": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "quantity",
-        "unit"
-      ],
+      "required": ["quantity", "unit"],
       "properties": {
-        "quantity": {
-          "type": "number",
-          "minimum": 0
-        },
-        "unit": {
-          "type": "string",
-          "minLength": 1
-        }
+        "quantity": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1}
       }
     },
     "currency_conversion": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "from_currency",
-        "to_currency",
-        "rate",
-        "observation_date",
-        "evidence_ids"
-      ],
+      "required": ["from_currency", "to_currency", "rate", "observation_date", "evidence_ids"],
       "properties": {
-        "from_currency": {
-          "type": "string",
-          "minLength": 1
-        },
-        "to_currency": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rate": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "observation_date": {
-          "$ref": "#/$defs/date_or_datetime"
-        },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array",
-          "minItems": 1
-        }
+        "from_currency": {"type": "string", "minLength": 1},
+        "to_currency": {"type": "string", "minLength": 1},
+        "rate": {"type": "number", "exclusiveMinimum": 0},
+        "observation_date": {"$ref": "#/$defs/date_or_datetime"},
+        "evidence_ids": {"$ref": "#/$defs/id_array", "minItems": 1}
       }
     },
     "cost_estimate": {
@@ -2705,194 +1645,80 @@
         "limitations"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "production_feasibility_id": {
-          "$ref": "#/$defs/id"
-        },
-        "cost_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "currency": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "assumed_publication_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 1
-        },
-        "allocation_period": {
-          "$ref": "#/$defs/nullable_string"
-        },
-        "allocation_method": {
-          "type": "string",
-          "minLength": 1
-        },
+        "id": {"$ref": "#/$defs/id"},
+        "production_feasibility_id": {"$ref": "#/$defs/id"},
+        "cost_ids": {"$ref": "#/$defs/id_array"},
+        "currency": {"$ref": "#/$defs/nullable_string"},
+        "assumed_publication_count": {"type": ["integer", "null"], "minimum": 1},
+        "allocation_period": {"$ref": "#/$defs/nullable_string"},
+        "allocation_method": {"type": "string", "minLength": 1},
         "direct_cost_completeness": {
-          "enum": [
-            "complete",
-            "partial",
-            "unknown"
-          ],
+          "enum": ["complete", "partial", "unknown"],
           "description": "Completeness of the direct financial expense estimate, independently of labor valuation."
         },
-        "known_direct_cost_subtotal_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "variable_cost_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "allocated_fixed_cost_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "direct_cost_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "labor_hourly_rate": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "labor_hours_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "labor_cost_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "total_cost_including_labor_per_publication": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
+        "known_direct_cost_subtotal_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "variable_cost_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "allocated_fixed_cost_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "direct_cost_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "labor_hourly_rate": {"type": ["number", "null"], "minimum": 0},
+        "labor_hours_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "labor_cost_per_publication": {"type": ["number", "null"], "minimum": 0},
+        "total_cost_including_labor_per_publication": {"type": ["number", "null"], "minimum": 0},
         "currency_conversions": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/currency_conversion"
-          }
+          "items": {"$ref": "#/$defs/currency_conversion"}
         },
-        "evidence_ids": {
-          "$ref": "#/$defs/id_array"
-        },
-        "assumptions": {
-          "$ref": "#/$defs/string_array"
-        },
-        "confidence": {
-          "$ref": "#/$defs/confidence"
-        },
-        "limitations": {
-          "$ref": "#/$defs/string_array"
-        }
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
       },
       "allOf": [
         {
           "if": {
             "properties": {
-              "direct_cost_completeness": {
-                "const": "complete"
-              }
+              "direct_cost_completeness": {"const": "complete"}
             },
-            "required": [
-              "direct_cost_completeness"
-            ]
+            "required": ["direct_cost_completeness"]
           },
           "then": {
             "properties": {
-              "direct_cost_per_publication": {
-                "type": "number",
-                "minimum": 0
-              },
-              "currency": {
-                "type": "string",
-                "minLength": 1
-              }
+              "direct_cost_per_publication": {"type": "number", "minimum": 0},
+              "currency": {"type": "string", "minLength": 1}
             }
           },
           "else": {
             "properties": {
-              "direct_cost_per_publication": {
-                "type": "null"
-              },
-              "total_cost_including_labor_per_publication": {
-                "type": "null"
-              }
+              "direct_cost_per_publication": {"type": "null"},
+              "total_cost_including_labor_per_publication": {"type": "null"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "labor_cost_per_publication": {
-                "type": "null"
-              }
+              "labor_cost_per_publication": {"type": "null"}
             },
-            "required": [
-              "labor_cost_per_publication"
-            ]
+            "required": ["labor_cost_per_publication"]
           },
           "then": {
             "properties": {
-              "total_cost_including_labor_per_publication": {
-                "type": "null"
-              }
+              "total_cost_including_labor_per_publication": {"type": "null"}
             }
           }
         },
         {
           "if": {
             "properties": {
-              "total_cost_including_labor_per_publication": {
-                "type": "number"
-              }
+              "total_cost_including_labor_per_publication": {"type": "number"}
             },
-            "required": [
-              "total_cost_including_labor_per_publication"
-            ]
+            "required": ["total_cost_including_labor_per_publication"]
           },
           "then": {
             "properties": {
-              "direct_cost_per_publication": {
-                "type": "number",
-                "minimum": 0
-              },
-              "labor_cost_per_publication": {
-                "type": "number",
-                "minimum": 0
-              },
-              "currency": {
-                "type": "string",
-                "minLength": 1
-              }
+              "direct_cost_per_publication": {"type": "number", "minimum": 0},
+              "labor_cost_per_publication": {"type": "number", "minimum": 0},
+              "currency": {"type": "string", "minLength": 1}
             }
           }
         }
@@ -2900,15 +1726,7 @@
     },
     "risk": {
       "type": "object",
-      "required": [
-        "id",
-        "category",
-        "description",
-        "consequence",
-        "mitigation",
-        "evidence_ids",
-        "confidence"
-      ],
+      "required": ["id", "category", "description", "consequence", "mitigation", "evidence_ids", "confidence"],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "category": {"type": "string"},
@@ -2917,13 +1735,12 @@
         "consequence": {"type": "string"},
         "mitigation": {"$ref": "#/$defs/nullable_string"},
         "deal_breaker": {"type": ["boolean", "null"]},
-        "verification_status": {
-          "$ref": "#/$defs/verification_status"
-        },
+        "verification_status": {"$ref": "#/$defs/verification_status"},
         "evidence_ids": {"$ref": "#/$defs/id_array"},
         "confidence": {"$ref": "#/$defs/confidence"},
         "limitations": {"$ref": "#/$defs/string_array"}
-      }
+      },
+      "additionalProperties": false
     },
     "recommendation": {
       "type": "object",
@@ -2933,7 +1750,13 @@
         "description",
         "rationale",
         "finding_ids",
-        "confidence"
+        "confidence",
+        "niche_id",
+        "conditions",
+        "production_feasibility_ids",
+        "requirement_ids",
+        "risk_ids",
+        "evidence_ids"
       ],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
@@ -2955,8 +1778,29 @@
         "pattern_ids": {"$ref": "#/$defs/id_array"},
         "confidence": {"$ref": "#/$defs/confidence"},
         "assumptions": {"$ref": "#/$defs/string_array"},
-        "limitations": {"$ref": "#/$defs/string_array"}
-      }
+        "limitations": {"$ref": "#/$defs/string_array"},
+        "conditions": {"$ref": "#/$defs/string_array"},
+        "production_feasibility_ids": {"$ref": "#/$defs/id_array"},
+        "requirement_ids": {"$ref": "#/$defs/id_array"},
+        "risk_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "niche"}
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "niche_id": {"$ref": "#/$defs/id"}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     },
     "hypothesis": {
       "type": "object",
@@ -2967,7 +1811,20 @@
         "validation_metric",
         "finding_ids",
         "invalidation_conditions",
-        "confidence"
+        "confidence",
+        "niche_id",
+        "theme",
+        "readiness_status",
+        "baseline_strategy",
+        "baseline_metric_id",
+        "baseline_establishment_plan",
+        "validation_criteria",
+        "comparison_conditions",
+        "production_feasibility_ids",
+        "requirement_ids",
+        "risk_ids",
+        "assumptions",
+        "limitations"
       ],
       "properties": {
         "id": {"$ref": "#/$defs/id"},
@@ -2976,29 +1833,188 @@
         "proposed_approach": {"type": "string"},
         "expected_outcome": {"type": "string"},
         "validation_metric": {"type": "string"},
-        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "baseline_metric_id": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Reference to an existing comparable baseline when the validation strategy uses one."
+        },
         "finding_ids": {"$ref": "#/$defs/id_array"},
         "pattern_ids": {"$ref": "#/$defs/id_array"},
         "production_requirements": {"$ref": "#/$defs/string_array"},
         "assumptions": {"$ref": "#/$defs/string_array"},
         "invalidation_conditions": {"$ref": "#/$defs/string_array"},
-        "confidence": {"$ref": "#/$defs/confidence"}
-      }
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "readiness_status": {
+          "enum": ["ready_for_testing", "conditional", "unknown"],
+          "description": "Supported readiness for a proposed test, not user approval or guaranteed success."
+        },
+        "baseline_strategy": {
+          "enum": ["existing_comparable_baseline", "establish_initial_baseline", "not_required", "unknown"],
+          "description": "Use not_required only when a documented absolute validation criterion does not require a baseline. Competitor performance is not automatically an achievable target."
+        },
+        "baseline_establishment_plan": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Plan to establish a creator-specific initial baseline when suitable observations are not yet available."
+        },
+        "validation_criteria": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1,
+          "description": "Observable criteria justified by evidence or documented assumptions; do not invent success thresholds."
+        },
+        "comparison_conditions": {"$ref": "#/$defs/string_array"},
+        "production_feasibility_ids": {"$ref": "#/$defs/id_array"},
+        "requirement_ids": {"$ref": "#/$defs/id_array"},
+        "risk_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "baseline_strategy": {"const": "existing_comparable_baseline"}
+            },
+            "required": ["baseline_strategy"]
+          },
+          "then": {
+            "properties": {
+              "baseline_metric_id": {"$ref": "#/$defs/id"}
+            }
+          },
+          "else": {
+            "properties": {
+              "baseline_metric_id": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "baseline_strategy": {"const": "establish_initial_baseline"}
+            },
+            "required": ["baseline_strategy"]
+          },
+          "then": {
+            "properties": {
+              "baseline_establishment_plan": {"type": "string", "minLength": 1}
+            }
+          },
+          "else": {
+            "properties": {
+              "baseline_establishment_plan": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "readiness_status": {"const": "ready_for_testing"}
+            },
+            "required": ["readiness_status"]
+          },
+          "then": {
+            "properties": {
+              "baseline_strategy": {
+                "enum": ["existing_comparable_baseline", "establish_initial_baseline", "not_required"]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     },
     "testing_approach": {
       "type": "object",
       "required": [
         "hypothesis_ids",
         "suggested_period",
-        "validation_criteria"
+        "validation_criteria",
+        "suggested_duration_days",
+        "planned_publications",
+        "suggested_frequency",
+        "review_conditions",
+        "assumptions",
+        "limitations"
       ],
       "properties": {
-        "hypothesis_ids": {"$ref": "#/$defs/id_array"},
+        "hypothesis_ids": {"$ref": "#/$defs/id_array", "minItems": 1},
         "suggested_period": {"type": "string"},
         "suggested_frequency": {"$ref": "#/$defs/nullable_string"},
-        "validation_criteria": {"$ref": "#/$defs/string_array"},
-        "review_conditions": {"$ref": "#/$defs/string_array"}
+        "validation_criteria": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1
+        },
+        "review_conditions": {"$ref": "#/$defs/string_array"},
+        "suggested_duration_days": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Proposed duration when meaningfully specified in days; null rather than inventing a fixed testing period."
+        },
+        "planned_publications": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Approximate intended volume for initial testing, when supported by production feasibility; not a detailed publication schedule."
+        },
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "operating_mode": {"const": "niche_benchmark"}
+            },
+            "required": ["operating_mode"]
+          }
+        },
+        "required": ["metadata"]
+      },
+      "then": {
+        "properties": {
+          "selection": {
+            "properties": {
+              "status": {"enum": ["confirmed", "delegated"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "operating_mode": {"const": "niche_discovery"}
+            },
+            "required": ["operating_mode"]
+          }
+        },
+        "required": ["metadata"]
+      },
+      "then": {
+        "properties": {
+          "hypotheses": {"maxItems": 0},
+          "testing_approach": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "testing_approach": {"type": "object"}
+        },
+        "required": ["testing_approach"]
+      },
+      "then": {
+        "properties": {
+          "hypotheses": {"minItems": 1}
+        }
       }
     }
-  }
+  ]
 }
