@@ -1846,6 +1846,7 @@
         "models",
         "requirements",
         "costs",
+        "cost_estimates",
         "revenue_signals"
       ],
       "properties": {
@@ -1869,6 +1870,12 @@
         },
         "revenue_signals": {
           "$ref": "#/$defs/id_array"
+        },
+        "cost_estimates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost_estimate"
+          }
         }
       }
     },
@@ -1880,30 +1887,163 @@
         "type",
         "rationale",
         "evidence_ids",
-        "confidence"
+        "confidence",
+        "platform",
+        "program_name",
+        "feature_name",
+        "eligibility_routes",
+        "eligibility_status",
+        "eligibility_rationale"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "name": {"type": "string"},
-        "type": {"enum": ["platform_based", "external"]},
-        "platform": {
-          "enum": ["youtube", "tiktok", null]
+        "id": {
+          "$ref": "#/$defs/id"
         },
-        "niche_ids": {"$ref": "#/$defs/id_array"},
-        "rationale": {"type": "string"},
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "platform_based",
+            "external"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "youtube",
+            "tiktok",
+            null
+          ]
+        },
+        "niche_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "rationale": {
+          "type": "string"
+        },
         "eligibility_routes": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["name", "requirement_ids"],
-            "properties": {
-              "name": {"type": "string"},
-              "requirement_ids": {"$ref": "#/$defs/id_array"}
-            }
+            "$ref": "#/$defs/eligibility_route"
+          },
+          "description": "Alternative eligibility paths. All requirement_ids within each path must be considered together."
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "program_name": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "feature_name": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "eligibility_status": {
+          "enum": [
+            "eligible_to_apply",
+            "not_eligible_to_apply",
+            "unknown",
+            "not_applicable"
+          ],
+          "description": "Eligibility to apply or use the relevant monetization feature, not approval, publication-level eligibility, or revenue."
+        },
+        "eligibility_rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "eligibility_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "requirement_ids",
+        "requirement_assessments",
+        "eligibility_status",
+        "rationale",
+        "evidence_ids",
+        "confidence",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement_ids": {
+          "$ref": "#/$defs/id_array",
+          "minItems": 1,
+          "description": "All conditions within this route are cumulative; routes of the same model are alternative paths."
+        },
+        "requirement_assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eligibility_requirement_assessment"
           }
         },
-        "evidence_ids": {"$ref": "#/$defs/id_array"},
-        "confidence": {"$ref": "#/$defs/confidence"}
+        "eligibility_status": {
+          "enum": [
+            "eligible_to_apply",
+            "not_eligible_to_apply",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      }
+    },
+    "eligibility_requirement_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "status",
+        "rationale",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "not_met",
+            "unknown",
+            "not_applicable"
+          ],
+          "description": "Creator-specific assessment, separate from official verification of the requirement. Use not_applicable only when the applicable exception is supported."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
       }
     },
     "requirement": {
@@ -1912,13 +2052,24 @@
         "id",
         "category",
         "description",
-        "region",
         "verification_status",
         "verification_date",
-        "evidence_ids"
+        "evidence_ids",
+        "platform",
+        "program_name",
+        "feature_name",
+        "geographic_scope",
+        "regions",
+        "locale",
+        "effective_date",
+        "temporal_status",
+        "numeric_condition",
+        "license_scope"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
         "category": {
           "enum": [
             "eligibility",
@@ -1931,25 +2082,359 @@
           ]
         },
         "platform": {
-          "enum": ["youtube", "tiktok", null]
+          "enum": [
+            "youtube",
+            "tiktok",
+            null
+          ]
         },
-        "description": {"type": "string"},
-        "region": {"$ref": "#/$defs/nullable_string"},
-        "locale": {"$ref": "#/$defs/nullable_string"},
+        "description": {
+          "type": "string"
+        },
+        "locale": {
+          "$ref": "#/$defs/nullable_string"
+        },
         "verification_status": {
           "$ref": "#/$defs/verification_status"
         },
         "verification_date": {
-          "$ref": "#/$defs/nullable_string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date_or_datetime"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "effective_date": {
-          "$ref": "#/$defs/nullable_string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date_or_datetime"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "temporal_status": {
-          "enum": ["current", "future", "unknown"]
+          "enum": [
+            "current",
+            "future",
+            "unknown"
+          ]
         },
-        "evidence_ids": {"$ref": "#/$defs/id_array"},
-        "limitations": {"$ref": "#/$defs/string_array"}
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        },
+        "program_name": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "feature_name": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "geographic_scope": {
+          "enum": [
+            "global",
+            "regional",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "regions": {
+          "$ref": "#/$defs/string_array",
+          "description": "Geographic areas explicitly documented by the applicable source. Empty does not imply global applicability."
+        },
+        "numeric_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/numeric_condition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/license_scope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "verification_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verification_date": {
+                "$ref": "#/$defs/date_or_datetime"
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "geographic_scope": {
+                "const": "regional"
+              }
+            },
+            "required": [
+              "geographic_scope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "regions": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "commercial_license"
+              }
+            },
+            "required": [
+              "category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "license_scope": {
+                "$ref": "#/$defs/license_scope"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "license_scope": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "commercial_license"
+              },
+              "verification_status": {
+                "const": "unverified"
+              }
+            },
+            "required": [
+              "category",
+              "verification_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "license_scope": {
+                "properties": {
+                  "commercial_use_status": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "numeric_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "operator",
+        "value",
+        "unit",
+        "metric_definition",
+        "measurement_window"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator": {
+          "enum": [
+            "gte",
+            "gt",
+            "lte",
+            "lt",
+            "eq"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metric_definition": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "measurement_window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/measurement_window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "measurement_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "duration",
+        "unit",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "rolling",
+            "calendar",
+            "lifetime",
+            "other"
+          ]
+        },
+        "duration": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "month",
+            "year",
+            null
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "license_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "plan",
+        "resource_type",
+        "resource_description",
+        "commercial_use_status",
+        "attribution_status",
+        "permitted_platforms",
+        "conditions",
+        "redistribution_restrictions",
+        "modification_restrictions",
+        "continued_use_after_cancellation"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "plan": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "resource_type": {
+          "enum": [
+            "software",
+            "ai_generated_output",
+            "voice",
+            "music",
+            "sound_effect",
+            "image",
+            "video",
+            "font",
+            "other",
+            "unknown"
+          ]
+        },
+        "resource_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commercial_use_status": {
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown"
+          ],
+          "description": "Permission under the applicable verified terms, not a guarantee of third-party rights or platform monetization eligibility."
+        },
+        "attribution_status": {
+          "enum": [
+            "required",
+            "not_required",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "permitted_platforms": {
+          "$ref": "#/$defs/string_array",
+          "description": "Explicitly documented permitted platforms, if applicable; an empty array does not establish unrestricted permission."
+        },
+        "conditions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "redistribution_restrictions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "modification_restrictions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "continued_use_after_cancellation": {
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown",
+            "not_applicable"
+          ]
+        }
       }
     },
     "cost": {
@@ -1961,32 +2446,457 @@
         "amount",
         "currency",
         "evidence_ids",
-        "confidence"
+        "confidence",
+        "amount_basis",
+        "optional",
+        "pricing_status",
+        "pricing_date",
+        "precision",
+        "provider",
+        "plan",
+        "billing_period",
+        "usage_unit",
+        "included_usage",
+        "pricing_conditions",
+        "assumptions",
+        "limitations"
       ],
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "description": {"type": "string"},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string"
+        },
         "type": {
           "enum": [
             "one_time",
             "recurring",
             "usage_based",
-            "optional"
+            "unknown"
           ]
         },
         "amount": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0
         },
-        "currency": {"$ref": "#/$defs/nullable_string"},
-        "billing_period": {"$ref": "#/$defs/nullable_string"},
-        "provider": {"$ref": "#/$defs/nullable_string"},
-        "plan": {"$ref": "#/$defs/nullable_string"},
-        "pricing_date": {"$ref": "#/$defs/nullable_string"},
-        "assumptions": {"$ref": "#/$defs/string_array"},
-        "evidence_ids": {"$ref": "#/$defs/id_array"},
-        "confidence": {"$ref": "#/$defs/confidence"}
+        "currency": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "billing_period": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "provider": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "plan": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "pricing_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date_or_datetime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "amount_basis": {
+          "enum": [
+            "one_time",
+            "per_billing_period",
+            "per_unit",
+            "per_publication",
+            "unknown"
+          ],
+          "description": "Unit or period to which amount applies."
+        },
+        "optional": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether the expense is optional, independent of billing type."
+        },
+        "pricing_status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "precision": {
+          "$ref": "#/$defs/precision"
+        },
+        "usage_unit": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "included_usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/included_usage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pricing_conditions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pricing_status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "pricing_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "pricing_date": {
+                "$ref": "#/$defs/date_or_datetime"
+              },
+              "evidence_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "amount"
+            ]
+          },
+          "then": {
+            "properties": {
+              "currency": {
+                "type": "string",
+                "minLength": 1
+              },
+              "precision": {
+                "enum": [
+                  "exact",
+                  "rounded",
+                  "estimated"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "amount": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "amount"
+            ]
+          },
+          "then": {
+            "properties": {
+              "precision": {
+                "const": "unavailable"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "included_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantity",
+        "unit"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
       }
+    },
+    "currency_conversion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_currency",
+        "to_currency",
+        "rate",
+        "observation_date",
+        "evidence_ids"
+      ],
+      "properties": {
+        "from_currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "observation_date": {
+          "$ref": "#/$defs/date_or_datetime"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array",
+          "minItems": 1
+        }
+      }
+    },
+    "cost_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "production_feasibility_id",
+        "cost_ids",
+        "currency",
+        "assumed_publication_count",
+        "allocation_period",
+        "allocation_method",
+        "direct_cost_completeness",
+        "known_direct_cost_subtotal_per_publication",
+        "variable_cost_per_publication",
+        "allocated_fixed_cost_per_publication",
+        "direct_cost_per_publication",
+        "labor_hourly_rate",
+        "labor_hours_per_publication",
+        "labor_cost_per_publication",
+        "total_cost_including_labor_per_publication",
+        "currency_conversions",
+        "evidence_ids",
+        "assumptions",
+        "confidence",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "production_feasibility_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "currency": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "assumed_publication_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "allocation_period": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "allocation_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direct_cost_completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ],
+          "description": "Completeness of the direct financial expense estimate, independently of labor valuation."
+        },
+        "known_direct_cost_subtotal_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "variable_cost_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "allocated_fixed_cost_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "direct_cost_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "labor_hourly_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "labor_hours_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "labor_cost_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total_cost_including_labor_per_publication": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency_conversions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/currency_conversion"
+          }
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "direct_cost_completeness": {
+                "const": "complete"
+              }
+            },
+            "required": [
+              "direct_cost_completeness"
+            ]
+          },
+          "then": {
+            "properties": {
+              "direct_cost_per_publication": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "direct_cost_per_publication": {
+                "type": "null"
+              },
+              "total_cost_including_labor_per_publication": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "labor_cost_per_publication": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "labor_cost_per_publication"
+            ]
+          },
+          "then": {
+            "properties": {
+              "total_cost_including_labor_per_publication": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "total_cost_including_labor_per_publication": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "total_cost_including_labor_per_publication"
+            ]
+          },
+          "then": {
+            "properties": {
+              "direct_cost_per_publication": {
+                "type": "number",
+                "minimum": 0
+              },
+              "labor_cost_per_publication": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "risk": {
       "type": "object",
