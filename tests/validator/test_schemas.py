@@ -6,7 +6,6 @@ import pytest
 from scripts.validator.rules.schemas import SchemaRule
 from scripts.validator.runner import validate_skill
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
@@ -215,9 +214,7 @@ def test_runner_skips_schema_rule(skill):
         validate_skill(skill, skill.parents[1])
     )
 
-    assert SchemaRule.name not in [
-        result.name for result in results
-    ]
+    assert SchemaRule.name not in [result.name for result in results]
 
     assert all(result.passed for result in results)
 
@@ -230,9 +227,7 @@ def test_runner_includes_schema_rule(skill):
     )
 
     schema_results = [
-        result
-        for result in results
-        if result.name == SchemaRule.name
+        result for result in results if result.name == SchemaRule.name
     ]
 
     assert len(schema_results) == 1
@@ -246,11 +241,7 @@ def test_runner_reports_schema_errors(skill):
         validate_skill(skill, skill.parents[1])
     )
 
-    codes = [
-        issue.code
-        for result in results
-        for issue in result.errors
-    ]
+    codes = [issue.code for result in results for issue in result.errors]
 
     assert codes == ["SCH005"]
 
