@@ -1,5 +1,7 @@
 # Niche Benchmark
 
+![Niche Benchmark • Descubra e avalie nichos de conteúdo com IA](./cover.webp)
+
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-3054AB)](../../LICENSE) [![2 modos de operação](https://img.shields.io/badge/Modos-2-CBEF30)](#modos-de-operação) [![Agent Skills](https://img.shields.io/badge/Agent_Skills-padr%C3%A3o_aberto-132447)](https://agentskills.io/specification)
 
 [Ler o SKILL.md](./SKILL.md) · [Consultar o JSON Schema](./schemas/niche-profile.schema.json) · [Como instalar](#instalação)
