@@ -1,128 +1,131 @@
 # Performance Metrics
 
 ## Purpose
+Define the calculations, reference baselines, and comparison rules used to analyze publicly observable content performance.
 
-Define the calculations and comparison rules used to analyze publicly observable content performance.
+Apply the methodology to Niche Discovery and Niche Benchmark according to the research objectives and available evidence.
 
-Apply these metrics to Niche Discovery and Niche Benchmark according to the available evidence and required research depth.
+Use the evidence-handling, precision, missing data, and confidence rules defined in `references/data-confidence.md`.
 
-Use `references/data-confidence.md` for evidence handling, precision, missing values, and confidence assessment.
+Do not perform editorial interpretation, revenue estimation, or private analytics analysis.
 
 ## Contents
-
 1. Analytical Groups
 2. Metric Selection
 3. Descriptive Statistics
 4. Publication Age
 5. Performance Metrics
 6. Reference Baseline
-7. High-performing Publications
+7. Performance Classification
 8. Publishing Frequency
 9. Metric Coverage
 10. Comparative Analysis
-11. Interpretation and Validation
+11. Output and Validation
 
 ## 1. Analytical Groups
-
-Establish comparable groups before calculating performance metrics.
+Establish suitable analytical groups before calculating or comparing performance metrics.
 
 Consider:
 
 - Platform.
-- Platform content format.
+- Platform publication format.
 - Channel or profile.
 - Relative audience size.
 - Publication age.
 - Research period.
-- Sample group.
-- Metric definition.
+- Sample membership and selection method.
+- Metric definition and unit.
 - Observation dates.
 
 Keep YouTube long-form videos, YouTube Shorts, TikTok videos, and other platform formats separate.
 
-Do not aggregate incompatible metric definitions.
+Do not aggregate incompatible metrics or publication formats.
 
-Document grouping criteria and relevant comparison limitations.
+Compare creator sizes within the relevant platform and reference population.
+
+When creator size is used as a grouping criterion, document the grouping method, audience count observations, and relevant limitations.
+
+Do not assign creators with unavailable audience counts to unsupported size groups.
+
+Define analytical groups according to the research scope and evidence availability.
+
+Do not force comparisons between incompatible groups merely to produce aggregate results.
 
 ## 2. Metric Selection
-
 Calculate only indicators that:
 
 - Address the research objectives.
-- Have sufficient supporting data.
+- Have sufficient supporting evidence.
+- Use compatible metric definitions.
 - Can be interpreted meaningfully.
-- Use documented and comparable metric definitions.
 
-Do not calculate private analytics from public observations.
+Treat derived indicators as analytical measurements, not official platform analytics.
 
-Do not infer:
+Do not infer unavailable private analytics from public observations, including:
 
 - Audience retention.
 - Watch time.
 - Click-through rate.
 - Unique viewers.
-- Subscriber conversion.
+- Subscriber or follower conversion.
 - Revenue.
 - Impressions.
 
-Treat all derived indicators as analytical observations rather than official platform analytics.
+### Niche Discovery
+Use a reduced metric set appropriate to exploratory research.
 
-### Metric set by operating mode
-
-In Niche Benchmark mode, calculate the metrics that the collected evidence supports.
-
-In Niche Discovery mode, use a reduced set, because the collection is limited. Calculate only:
-
-- Sample size and median views (or average views per day when ages differ materially).
-- The reference baseline, when enough comparable observations exist.
-- The view-to-audience ratio, when audience counts are available.
-- Metric coverage.
-
-Add other indicators only when they are necessary to support the discovery decision.
-
-## 3. Descriptive Statistics
-
-Prefer medians when describing typical performance.
-
-Calculate the median by sorting valid observations:
-
-- For an odd sample size, select the middle value.
-- For an even sample size, calculate the average of the two middle values.
-
-Calculate the arithmetic mean when it provides additional analytical value.
-
-Mean = sum of valid values / number of valid values
-
-Report relevant descriptive statistics:
+Prioritize:
 
 - Sample size.
-- Median.
-- Mean, when useful.
-- Minimum and maximum.
-- Interquartile range, when the sample supports meaningful interpretation (generally eight or more observations).
+- Median views for comparable publications.
+- Average views per day when appropriate.
+- Reference baseline, when sufficient observations exist.
+- View-to-audience ratio, when relevant and supported.
+- Metric coverage.
 
-### Quartiles and percentiles
+Calculate additional indicators only when necessary to support the discovery decision.
 
-When reporting quartiles or percentiles, document the calculation method.
+### Niche Benchmark
+Calculate the relevant indicators supported by the collected evidence.
 
-Unless otherwise specified, use inclusive linear interpolation:
+Do not calculate every available metric solely to fill the report.
 
-Rank position = 1 + (n - 1) × p
+## 3. Descriptive Statistics
+Prefer medians when describing typical performance.
+
+### Median
+Sort valid observations in ascending order.
+
+- For an odd sample size, select the middle value.
+- For an even sample size, calculate the arithmetic mean of the two middle values.
+
+### Arithmetic Mean
+
+Mean = Sum of Valid Values / Number of Valid Values
+
+Use the mean when it provides additional analytical value.
+
+Do not assume that the mean represents typical performance when the distribution is strongly influenced by extreme observations.
+
+### Quartiles and Percentiles
+Unless otherwise specified, calculate percentiles using inclusive linear interpolation.
+
+Rank Position = 1 + (n - 1) × p
 
 Where:
 
-- n is the number of sorted observations.
+- n is the number of sorted valid observations.
 - p is the desired percentile expressed between 0 and 1.
 
 Interpolate between adjacent observations when the rank position is not an integer.
 
-Calculate the interquartile range as:
+Calculate the interquartile range:
 
 IQR = Q3 - Q1
 
-### Relative interquartile dispersion
+Use the interquartile range when the sample supports meaningful interpretation, generally with eight or more comparable observations.
 
-Calculate relative interquartile dispersion when appropriate.
+### Relative Interquartile Dispersion
 
 Relative IQR = (Q3 - Q1) / Median
 
@@ -132,65 +135,78 @@ Requirements:
 - Available first and third quartiles.
 - Positive median.
 
-Mark the indicator as unavailable when these requirements are not met.
-
 Interpret higher values as greater relative dispersion within the observed sample.
 
-### Sample requirements
+Mark the indicator as unavailable when its requirements are not met.
 
-Do not remove unusually high or low observations without a documented reason.
+### Sample Requirements
+Report the sample size and relevant descriptive statistics.
 
-Do not calculate aggregate performance statistics from fewer than three comparable observations.
+Use the following operational guidelines:
 
-Treat samples of three or four observations as exploratory and identify their limitations.
+| Valid observations | Analytical treatment |
+| --- | --- |
+| Fewer than 3 | Report individual observations rather than aggregate performance statistics. |
+| 3 to 4 | Treat aggregate performance statistics as exploratory. |
+| 5 or more | Preferred minimum for reference baseline construction. |
+| 8 or more | Consider quartiles and dispersion analysis when appropriate. |
 
-Prefer five or more comparable observations when establishing a reference baseline.
+These thresholds are operational conventions, not guarantees of statistical representativeness or significance.
 
-These sample sizes are operational guidelines, not guarantees of statistical representativeness.
+Apply sample requirements to the relevant unit of analysis, whether publications, creators, or derived observations.
+
+Do not remove unusually high or low values solely because they are extreme.
+
+Document exclusions based on data validity, eligibility, or comparability.
 
 ## 4. Publication Age
-
 Calculate publication age using the publication date and the observation date associated with the metric.
 
 Publication Age = Observation Date - Publication Date
 
 Express age in days.
 
-Use the observation date as defined in `references/data-confidence.md`. For a value read directly from a current platform page, the observation date is the collection date. For a value from a secondary source, use the snapshot date of that source.
-
-For timestamps, calculate elapsed time using consistent timezones.
+For timestamp-based observations, calculate elapsed time using compatible timezone information.
 
 For date-only observations, use the calendar-day difference and identify the reduced temporal precision.
 
-When the required dates are unavailable, ambiguous, or incompatible, mark publication age as unavailable.
+Do not substitute the collection date for an unknown historical observation date.
 
-Do not substitute an unknown snapshot date of a secondary source with the collection date.
+Mark publication age as unavailable when the required dates cannot be reliably established.
 
-Do not calculate age-based metrics for publications with a non-positive age.
+Do not calculate age-based rates for observations with non-positive publication age.
 
-Account for publication age when comparing cumulative performance.
+### Minimum Age
+Define a minimum publication age for baseline inclusion and mature-publication comparisons.
 
-Age normalization does not eliminate differences in distribution patterns, audience behavior, or platform conditions.
+Unless the evidence supports a different threshold, use seven days as a conventional minimum.
 
-### Minimum age
+Document the selected threshold and its rationale.
 
-Views accumulate unevenly, and very recent publications can produce unstable age-based values.
+Calculate indicators for younger publications when they are relevant to the research objectives, but identify them as immature observations.
 
-Define a minimum age for inclusion in age-based comparisons and baselines, and document it. Unless the evidence supports a different value, use 7 days as a conventional minimum.
+Do not include immature observations in mature-publication baselines.
 
-Calculate indicators for publications below the minimum age only when needed, and flag them as immature. Do not include them in baselines or in comparisons with mature publications.
+Do not interpret the minimum age threshold as evidence that a publication has completed its distribution lifecycle.
 
-### Age bands
+### Age Comparability
+Cumulative performance depends on elapsed time and distribution conditions.
 
-When publication ages in a group differ materially, compare publications within bands of similar age instead of relying only on age-based averages.
+When publication ages differ materially:
 
-Document the bands used.
+- Prefer publication groups with comparable age ranges.
+- Define and document age bands when useful.
+- Consider age-based indicators when appropriate.
+- Preserve relevant temporal limitations.
+
+Meeting the minimum age requirement does not establish comparability by itself.
+
+Do not treat age normalization as a substitute for accounting for distribution differences, audience behavior, or changing platform conditions.
 
 ## 5. Performance Metrics
 
 ### 5.1 Average Views Per Day
-
-Estimate the average accumulated views per elapsed day.
+Calculate average accumulated views per elapsed day.
 
 Average Views Per Day = Views / Publication Age in Days
 
@@ -201,15 +217,14 @@ Requirements:
 - Valid observation date.
 - Positive publication age.
 
-Interpret this metric as an average since publication.
+Interpret the result as an average since publication.
 
-Do not describe it as current viewing velocity or a forecast of future views.
+Do not describe the result as current viewing velocity or predicted future performance.
 
-Flag very recent publications and avoid comparing them directly with mature publications without appropriate context.
+Identify immature publications and relevant age-related limitations.
 
 ### 5.2 Engagement-to-View Ratios
-
-Calculate relevant public interaction ratios.
+Calculate relevant public interaction ratios independently.
 
 Like-to-View Ratio = (Likes / Views) × 100
 
@@ -224,36 +239,27 @@ Requirements:
 - Available numerator and denominator.
 - Positive view count.
 - Compatible metric definitions.
-- Comparable observation dates.
-
-Calculate each ratio independently.
-
-Do not assume that a missing interaction count is zero.
+- Suitable observation date alignment.
 
 Report results as percentages.
 
-A ratio represents recorded interactions relative to recorded views. It does not represent the percentage of unique viewers who interacted.
+Do not assume unavailable interaction counts are zero.
+
+These ratios represent recorded interactions relative to recorded views, not the proportion of unique viewers who interacted.
 
 ### 5.3 Combined Interaction Ratio
-
-Calculate a combined interaction ratio only when all required components are available and comparable.
+Calculate a combined ratio only when all selected interaction components and the denominator are available and compatible.
 
 Combined Interaction Ratio = (Sum of Selected Interactions / Views) × 100
 
-Document which interaction types are included.
+Document the included interaction types.
 
-For example:
+Do not compare ratios constructed from different interaction components as equivalent measurements.
 
-- Likes and comments.
-- Likes, comments, and shares.
-
-Do not compare combined ratios that use different interaction components.
-
-Do not describe the result as a standardized platform engagement rate.
+Do not describe the result as a standardized platform engagement rate or a percentage of unique engaged viewers.
 
 ### 5.4 View-to-Audience Ratio
-
-Contextualize publication reach relative to the observed audience size.
+Contextualize publication views relative to the observed audience size.
 
 View-to-Audience Ratio = Views / Subscribers or Followers
 
@@ -261,90 +267,129 @@ Requirements:
 
 - Available view count.
 - Available and positive subscriber or follower count.
-- Known observation dates.
+- Known and suitable observation dates.
 
 Record the observation date of the audience count.
 
 When historical audience size is unavailable, identify the denominator as the currently observed audience size.
 
-At the channel or profile level, calculate the ratio as the reference baseline views divided by the audience count, or as the median of the publication-level ratios. Document which method was used and keep it consistent across creators.
+At the creator level, use one of the following methods:
 
-Subscribers and followers are different audience measures. Do not compare this ratio directly between platforms.
+- A comparable view-count baseline divided by the observed audience count.
+- The median of valid publication-level view-to-audience ratios.
 
-Do not interpret this ratio as the percentage of subscribers or followers who viewed the publication.
+Document the selected method and apply it consistently across comparable creators.
 
-Do not infer audience growth, subscriber conversion, or unique reach from this indicator.
+Do not divide an age-normalized baseline by the audience count and report it as a view-to-audience ratio.
+
+Do not directly compare subscriber-based and follower-based ratios across platforms.
+
+Do not interpret the result as the proportion of subscribers or followers who viewed the publication.
+
+Do not infer unique reach, audience growth, or audience conversion from this indicator.
 
 ### 5.5 Median Duration
+Calculate the median duration of comparable publications with available duration observations.
 
-Calculate the median duration of comparable publications with available duration values.
+Apply the descriptive statistics sample requirements.
 
 Report the result in seconds or an appropriate human-readable duration format.
 
 Keep platform formats separate.
 
-Do not interpret an observed association between duration and performance as evidence of an optimal duration.
+Do not interpret an observed association between duration and performance as evidence of optimal publication duration.
 
 ### 5.6 Observed View Growth
-
-When multiple comparable snapshots of the same publication are available, calculate the difference in cumulative views.
+When multiple comparable observations of the same publication are available, calculate the change in cumulative views.
 
 Observed View Growth = Later View Count - Earlier View Count
 
-Average Views Added Per Day = Observed View Growth / Elapsed Days Between Snapshots
+Average Views Added Per Day = Observed View Growth / Elapsed Days Between Observations
 
-Verify:
+Requirements:
 
-- Publication identity.
+- Confirmed publication identity.
 - Compatible metric definitions.
 - Valid observation dates.
 - Positive elapsed time.
 
-Investigate negative differences before interpreting them as performance changes.
+Account for rounding, estimation, and other input limitations.
 
-Do not confuse observed growth between snapshots with average views per day since publication.
+Investigate negative differences before interpreting them as changes in audience behavior.
+
+Do not assume that a difference between rounded counts represents an exact number of views gained or lost.
+
+Distinguish observed growth between snapshots from average views per day since publication.
+
+Do not extrapolate short observation intervals into future performance forecasts.
 
 ## 6. Reference Baseline
+Establish typical performance using the eligible chronological sample collected for the corresponding analytical group.
 
-Establish typical performance using the chronological sample defined by the platform collection reference.
-
-Prefer the median view count or another relevant comparable performance metric.
+Prefer the median view count or another relevant comparable performance indicator.
 
 Baseline = Median of Valid Observations in the Reference Group
 
 Requirements:
 
-- Comparable platform and format.
-- Comparable publication ages or a suitable age-based metric.
-- Documented research period.
-- Documented sample selection method.
-- Sufficient valid observations (preferably five or more, as defined in section 3).
+- Comparable platform and publication format.
+- Comparable publication ages or a justified age-based indicator.
+- Documented research period and selection method.
+- Sufficient valid observations.
+- Suitable metric definitions and observation dates.
 
-When publication ages differ materially:
+Apply the minimum sample requirements defined in section 3.
 
-- Prefer groups of publications with comparable age ranges.
-- Use average views per day when appropriate, documenting its limitations.
-- Exclude immature publications according to the minimum age defined for the analysis.
+Treat baselines based on three or four observations as exploratory.
 
-Meeting the minimum age does not establish comparability by itself.
+Prefer creator-level baselines for evaluating individual publication performance.
 
-Document the selected baseline methodology.
+Do not include popularity-selected publications solely because they were selected for their observed performance.
 
-Do not include popularity-selected observations solely because they are high-performing.
+A publication belonging to both sample groups may contribute to the baseline if it independently satisfies chronological sample eligibility.
 
-A publication may be included when it independently belongs to the chronological sample.
+Evaluate pinned publications according to chronological eligibility.
 
-Exclude pinned publications that fall outside the chronological sample, and flag pinned publications that fall inside it.
+Exclude immature publications from mature-publication baselines.
 
-Keep extended-period observations identifiable and calculate a separate baseline when the extension materially affects comparability.
+Keep extended-period observations identifiable.
 
-If a meaningful baseline cannot be established, mark it as unavailable.
+Calculate separate baselines when research period extensions, age differences, or distribution conditions materially affect comparability.
 
-Identify the metric, sample size, research period, and confidence of every baseline.
+A zero baseline may be a valid descriptive statistic but cannot be used as a multiplier denominator.
 
-## 7. High-performing Publications
+When a meaningful baseline cannot be established, mark it as unavailable.
 
-Compare publications against a suitable reference baseline.
+For each baseline, preserve:
+
+- Baseline indicator and unit.
+- Analytical group.
+- Included publications.
+- Research period.
+- Sample size and coverage.
+- Calculation method.
+- Precision and confidence.
+- Relevant exclusions and limitations.
+
+## 7. Performance Classification
+Evaluate publication performance only after establishing a suitable reference baseline.
+
+Preserve the distinction between collection membership and analytical classification.
+
+A popularity-selected publication is a candidate for analysis, not a confirmed high-performing publication.
+
+### Typical Publications
+Identify representative examples from valid chronological observations.
+
+Prefer publications whose relevant performance indicators are close to the observed median baseline.
+
+When multiple examples are needed, consider representative observations from the central portion of the distribution when supported by the sample.
+
+Document the selection method and relevant ties.
+
+Do not select typical publications based on subjective impressions, popularity, or editorial characteristics.
+
+Do not classify typical publications when a suitable baseline is unavailable.
 
 ### Performance Multiplier
 
@@ -354,11 +399,13 @@ Requirements:
 
 - Available publication metric.
 - Available and positive baseline.
-- Compatible metrics and comparison groups.
+- Compatible metric definitions and units.
+- Suitable analytical group membership.
+- Comparable publication age or justified age-based measurement.
 
-Interpret the result as relative performance against the observed reference group.
+Interpret the multiplier relative to the specific reference baseline.
 
-For example:
+Example:
 
 | Publication Views | Baseline Views | Multiplier |
 | --- | --- | --- |
@@ -368,155 +415,206 @@ For example:
 
 Values above 1.0 indicate performance above the observed baseline.
 
-Do not interpret a multiplier above 1.0 as proof of statistically significant outperformance.
+Do not interpret values above 1.0 as evidence of statistically significant outperformance.
 
-By default, calculate the multiplier against the baseline of the publication's own channel or profile. Use a baseline from a size group or from the whole niche only to compare across creators, and identify which baseline was used.
+Use the publication's own creator-level baseline by default.
 
-Define any additional outperformance threshold explicitly and explain its analytical purpose. Unless the research objectives justify another threshold, use 3.0x as a conventional marker of notable outperformance, state that it is a convention, and always report the multiplier itself.
+Use a size-group or niche-level baseline only when cross-creator comparison is intended and the comparison is supported.
 
-When evaluating a publication that belongs to the reference sample, consider a leave-one-out baseline to reduce self-comparison bias, especially in small samples.
+Identify the baseline used for every multiplier.
 
-Apply this method only when the remaining observations satisfy the minimum sample requirements defined in section 3.
+### Notable Outperformance
+Define explicit thresholds when classifying notable outperformance.
 
-Document whether a shared or leave-one-out baseline was used.
+Unless the research objectives justify a different threshold, use 3.0x as a conventional marker of notable outperformance against a suitable baseline.
 
-Do not combine multipliers calculated using different baseline methods in the same ranking without documenting the limitation.
+Document the selected threshold and identify it as an analytical convention.
 
-Do not compare raw view multipliers from publications with materially different ages unless comparability has been established.
+Report the actual multiplier, not only the resulting classification.
 
-### Interpretation
+Do not classify a publication as notably outperforming when baseline limitations or incompatible observations prevent a meaningful comparison.
 
-Investigate whether high-performing publications share observable characteristics.
+Qualify classifications based on exploratory baselines or materially uncertain measurements.
 
-Consider:
+Do not interpret the threshold as proof of statistical significance, exceptional market performance, or future success.
 
-- Topic.
-- Platform format.
-- Editorial format.
-- Publication age.
-- Duration.
-- Relevant distribution context.
-- Available interaction indicators.
+### Self-comparison
+When evaluating a publication that belongs to its own reference sample, consider a leave-one-out baseline.
 
-Leave editorial pattern analysis to `references/content-patterns.md`.
+A leave-one-out baseline excludes the evaluated publication from the baseline calculation.
 
-Do not attribute performance differences to a specific characteristic without sufficient evidence.
+Apply the method only when the remaining observations satisfy the minimum sample requirements.
+
+Document whether a shared baseline or a leave-one-out baseline was used.
+
+Apply baseline methods consistently within a comparison group.
+
+Do not combine multipliers calculated using materially different baseline methods in the same ranking without documenting the limitation.
+
+### Analytical Handoff
+Provide typical-publication examples and supported outperformance classifications for subsequent editorial analysis.
+
+Preserve the supporting metric records, baseline references, and relevant limitations.
+
+Do not attribute performance differences to editorial or production characteristics during metric calculation.
 
 ## 8. Publishing Frequency
-
 Calculate publication frequency when the observed publication history provides sufficient temporal coverage.
 
 Publishing Frequency = Number of Eligible Publications / Observation Period
 
-Express the result using an appropriate time unit:
+Express the result using an appropriate time unit, such as publications per week or month.
 
-- Publications per week.
-- Publications per month.
+Use the actual period, time-unit convention, and publication eligibility criteria represented by the collection.
 
-Use the actual period and eligibility criteria represented by the collected sample.
+Calculate frequency for a defined research window only when publication coverage within that window is sufficiently complete.
 
-Calculate frequency from a defined research window only when publication coverage within that window is sufficiently complete.
+Do not divide the size of an incomplete or capped sample by the entire research window and report the result as observed publishing frequency.
 
-When using a limited chronological sample, report the observed publication interval instead.
+### Publication Interval
+When using a limited but consecutive chronological sample, consider observed publication intervals instead.
 
 Median Publication Interval = Median of Time Differences Between Consecutive Eligible Publications
 
+Apply the minimum sample requirements to the number of valid intervals.
+
+Identify gaps, temporal precision, incomplete coverage, and research period extensions.
+
+Do not calculate consecutive intervals from popularity-selected publications.
+
 Keep formats separate when relevant.
 
-Identify gaps, incomplete coverage, and extended research periods.
-
-Do not treat historical publishing frequency as an automatically recommended publishing schedule.
+Do not treat historical publishing frequency or publication intervals as an automatically recommended production schedule.
 
 ## 9. Metric Coverage
-
-Report metric availability for each analytical group.
+Report metric availability for each relevant analytical group.
 
 Metric Coverage = (Number of Valid Observations / Number of Eligible Sample Items) × 100
 
-Calculate metric coverage only when the number of eligible sample items is greater than zero.
+Calculate coverage only when the number of eligible items is positive.
 
-When no eligible items exist, mark coverage as not applicable rather than reporting zero percent.
+When no eligible items exist, mark coverage as not applicable.
 
-For derived indicators, count an observation as valid only when all required inputs are available and compatible.
+Define the eligible sample independently of whether the metric is available.
 
-For example:
+Do not remove items from the coverage denominator solely because their metric values are missing.
 
-| Metric | Valid Observations | Eligible Sample | Coverage |
+For derived indicators, count an observation as valid only when all essential inputs are available and compatible.
+
+Example:
+
+| Metric | Valid Observations | Eligible Items | Coverage |
 | --- | --- | --- | --- |
 | Views | 10 | 10 | 100% |
 | Likes | 8 | 10 | 80% |
 | Shares | 4 | 10 | 40% |
 | Average Views Per Day | 7 | 10 | 70% |
 
-Report both the coverage percentage and the underlying counts.
+Report both the percentage and the underlying counts.
 
-Distinguish metric coverage from market representativeness.
+Distinguish metric coverage from chronological completeness and market representativeness.
 
-High metric coverage does not imply that the selected sample represents the entire niche.
+High metric coverage does not establish that the selected sample represents the entire niche.
 
-Do not compare aggregated metrics without considering differences in their coverage.
+Consider coverage differences when comparing aggregated metrics.
 
 ## 10. Comparative Analysis
-
 Compare indicators within suitable analytical groups.
 
-When comparing creators:
+### Creator Comparison
+Consider:
 
-- Consider channel or profile size.
-- Use comparable formats and publication ages.
-- Compare similar research periods.
-- Account for metric availability and precision.
-- Prefer creator-level summaries before combining results.
+- Relative audience size.
+- Platform format.
+- Publication age.
+- Research period.
+- Metric definitions.
+- Observation dates.
+- Data precision and coverage.
+- Sample selection method.
 
-When combining creator-level observations, document whether each creator or each publication receives equal weight.
+Prefer creator-level summaries before combining results across creators.
 
-By default, give each creator equal weight. Summarize niche-level typical performance as the median of the creator-level baselines, and report the number of creators, the minimum and maximum, and the interquartile range when eight or more creators are available. Apply the minimum sample guidance in section 3 to the number of creators.
+Do not compare creator-level baselines derived from incompatible performance indicators.
 
-Avoid allowing highly active creators to dominate aggregate results unintentionally.
+### Niche-level Aggregation
+When combining creator-level observations, document the aggregation method and weighting unit.
 
-When comparing platforms:
+By default, give each eligible creator equal weight.
 
-- Preserve separate platform-level metrics.
-- Verify metric definitions.
-- Avoid direct comparisons of incompatible measurements.
-- Distinguish cross-posted publications from independent creative content.
-- Document important differences in distribution and audience context.
+Summarize observed niche-level typical performance using the median of comparable creator-level baselines.
 
-Keep observations from different snapshots identifiable.
+Report:
+
+- Number of eligible creators.
+- Number of creators with valid baselines.
+- Median, when supported.
+- Minimum and maximum.
+- Interquartile range, when supported.
+
+Apply descriptive statistics sample requirements to the number of valid creator-level observations.
+
+Do not allow highly active creators to dominate aggregate results unintentionally.
+
+Use publication-weighted aggregation only when the research objectives justify it, and explain the resulting interpretation.
+
+Do not present reference-set aggregates as representative population estimates without supporting evidence.
+
+### Platform Comparison
+Preserve separate platform-level metrics and baselines.
+
+Verify metric definitions before comparing measurements across platforms.
+
+Avoid direct comparisons of incompatible metrics.
+
+Preserve separate performance observations for cross-posted publications.
+
+Do not treat duplicate creative content as independent editorial evidence.
+
+Document relevant differences in distribution, audience context, and measurement methodology.
+
+Keep different observation snapshots identifiable.
 
 Do not calculate historical growth from unrelated publications or incompatible snapshots.
 
-## 11. Interpretation and Validation
-
-For every derived indicator, preserve:
+## 11. Output and Validation
+For each derived indicator, preserve:
 
 - Metric name and definition.
 - Calculation method.
-- Input evidence references.
+- Supporting evidence references.
+- Supporting metric references, when applicable.
 - Result and unit.
 - Analytical group.
-- Sample size, when applicable.
-- Metric coverage, when applicable.
+- Relevant creator and publication references.
+- Sample size.
+- Eligible sample size and coverage, when applicable.
+- Baseline reference, when applicable.
 - Precision classification.
 - Confidence level.
-- Important assumptions and limitations.
+- Material assumptions and limitations.
 
-Assign the precision classification and confidence level of a derived indicator according to the derived-value rules in `references/data-confidence.md`.
+Assign precision and confidence according to the corresponding methodology defined in `references/data-confidence.md`.
 
-Before completing the analysis, verify that:
+Use the structured profile schema defined through `references/report-template.md`.
 
-- Required inputs are available.
+Do not introduce undocumented schema fields or independent metric schemas.
+
+Before completing the analysis, verify:
+
+- Essential inputs are available.
 - Denominators are valid and positive.
-- Metric definitions are compatible.
-- Duplicate publications are not counted multiple times.
-- Sample selection bias is identified.
+- Metric definitions and units are compatible.
+- Observation dates and publication ages are suitable.
+- Analytical groups are documented.
+- Sample size and coverage are represented correctly.
 - Missing values are excluded appropriately.
+- Duplicate sample memberships do not inflate sample sizes.
+- Baselines are constructed from eligible observations.
+- Performance classifications reference suitable baselines.
 - Results do not imply unsupported numerical precision.
-- Comparisons account for relevant differences.
 - Analytical conclusions remain distinct from hypotheses and recommendations.
 
-Do not treat correlation as causation.
+Do not interpret correlation as causation.
 
-Do not guarantee future publication performance.
-
-Follow the structured output schema defined in `references/report-template.md`.
+Do not guarantee future performance.
