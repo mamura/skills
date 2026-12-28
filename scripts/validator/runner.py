@@ -85,10 +85,7 @@ def check_package(root):
         *(src / "references").glob("*.md"),
     ]
 
-    expected = {
-        f"problem-solving/{p.relative_to(src)}": p
-        for p in files
-    }
+    expected = {f"problem-solving/{p.relative_to(src)}": p for p in files}
 
     expected["problem-solving/LICENSE"] = root / "LICENSE"
 
