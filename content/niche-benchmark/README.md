@@ -289,3 +289,24 @@ Remova informações pessoais e dados confidenciais antes de compartilhar os exe
 ## Licença
 
 Este projeto está disponível sob a [Licença MIT](../../LICENSE).
+
+## Validação dos resultados
+
+Na raiz do clone do repositório, com Python 3.12 e as dependências instaladas:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python scripts/validate_profile.py caminho/para/perfil.json
+```
+
+Use `--structural-only` para verificar apenas o contrato JSON. A execução padrão também verifica regras determinísticas de integridade, como referências entre registros, cobertura e consistência de alguns cálculos.
+
+Veja os [cenários de teste](../../tests/niche-benchmark.md). Os exemplos automatizados são fictícios e não representam resultados de pesquisa. A qualidade das evidências, a adequação metodológica e a consistência entre relatório e perfil exigem revisão.
+
+Para gerar o ZIP de instalação:
+
+```bash
+python scripts/package_skill.py content/niche-benchmark
+```
+
+O pacote fica em `dist/niche-benchmark.zip`. Ele também é disponibilizado como artefato nas execuções bem-sucedidas do GitHub Actions.
