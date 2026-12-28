@@ -15,6 +15,7 @@
     "metrics",
     "findings",
     "patterns",
+    "production_feasibility",
     "monetization",
     "risks",
     "recommendations",
@@ -78,6 +79,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/pattern"
+      }
+    },
+    "production_feasibility": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/production_feasibility"
       }
     },
     "monetization": {
@@ -162,7 +169,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "1.0.0"
+          "const": "2.0.0"
         },
         "operating_mode": {
           "enum": ["niche_discovery", "niche_benchmark"]
@@ -599,6 +606,131 @@
         "independence_assessment": {"$ref": "#/$defs/nullable_string"},
         "confidence": {"$ref": "#/$defs/confidence"},
         "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "production_feasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "niche_id",
+        "platform",
+        "platform_format",
+        "approach",
+        "status",
+        "rationale",
+        "production_requirements",
+        "estimated_human_hours_per_publication",
+        "automation_opportunities",
+        "cost_ids",
+        "license_requirement_ids",
+        "risk_ids",
+        "evidence_ids",
+        "confidence",
+        "assumptions",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "niche_id": {
+          "$ref": "#/$defs/id"
+        },
+        "platform": {
+          "enum": [
+            "youtube",
+            "tiktok",
+            null
+          ]
+        },
+        "platform_format": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "editorial_format": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "approach": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "feasible",
+            "conditional",
+            "infeasible",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "production_requirements": {
+          "$ref": "#/$defs/string_array"
+        },
+        "estimated_human_hours_per_publication": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/human_effort_estimate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "automation_opportunities": {
+          "$ref": "#/$defs/string_array"
+        },
+        "cost_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "license_requirement_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "risk_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_array"
+        }
+      }
+    },
+    "human_effort_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_hours",
+        "maximum_hours",
+        "evidence_ids",
+        "assumptions",
+        "confidence"
+      ],
+      "properties": {
+        "minimum_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
       }
     },
     "monetization": {
