@@ -16,6 +16,12 @@ Nesse exemplo, a conferência limita a saída a 850 pedidos por dia. Com demanda
 
 O ZIP contém só a skill e seus guias. Se preferir, consulte as [instruções do agente](./business/problem-solving/SKILL.md) antes de instalar.
 
+## [Niche Benchmark](./content/niche-benchmark/)
+
+Descubra nichos de conteúdo ou avalie um nicho já definido para YouTube e TikTok. A skill organiza pesquisa pública, padrões editoriais, viabilidade de produção, monetização e riscos em um relatório Markdown e um perfil JSON.
+
+[Como instalar e usar](./content/niche-benchmark/#instalação) · [Contrato JSON](./content/niche-benchmark/schemas/niche-profile.schema.json) · [Cenários de teste](./tests/niche-benchmark.md)
+
 ## Como contribuir
 
 Para relatar um resultado inesperado, [abra uma issue](https://github.com/mamura/skills/issues/new) com a ferramenta usada, o pedido, a resposta esperada e o que aconteceu. Remova informações pessoais e dados confidenciais.
@@ -41,6 +47,7 @@ Na raiz do clone, com Python 3.12 e o ambiente virtual ativo, execute:
 ```bash
 python -m pip install -r scripts/requirements.txt
 python scripts/validate.py business/problem-solving
+python scripts/validate.py content/niche-benchmark
 python scripts/validate.py --check-zip
 python -m pytest -q tests/validator
 ```
@@ -48,3 +55,12 @@ python -m pytest -q tests/validator
 Sem argumentos, o validador procura pastas em `<categoria>/<skill>`. Ele verifica estrutura, nome, frontmatter, configuração opcional do agente, arquivos de destino dos links Markdown locais e referências. Guias sem link direto no SKILL.md geram avisos. Erros retornam código 1. Links externos e âncoras não são verificados.
 
 A opção `--check-zip` compara o conteúdo do ZIP de Problem Solving com os originais e a licença. Se as fontes mudarem, gere o ZIP novamente antes de enviar as alterações. A validação estrutural não mede a qualidade das respostas do agente.
+
+Para validar um perfil JSON produzido pela Niche Benchmark e gerar seu pacote:
+
+```bash
+python scripts/validate_profile.py caminho/para/perfil.json
+python scripts/package_skill.py content/niche-benchmark
+```
+
+O validador de perfis verifica o contrato e regras determinísticas de integridade. Ele não verifica a veracidade das fontes, a qualidade da pesquisa ou a equivalência com o relatório Markdown. O ZIP inclui o schema e as referências necessárias à execução e é publicado como artefato no GitHub Actions.
