@@ -32,10 +32,7 @@ def discover(root: Path):
         for p in root.glob("*/*")
         if p.is_dir()
         and p.parent.name not in reserved
-        and not any(
-            part.startswith(".")
-            for part in p.relative_to(root).parts
-        )
+        and not any(part.startswith(".") for part in p.relative_to(root).parts)
     )
 
 
@@ -107,8 +104,7 @@ def check_package(root):
             else:
                 for name, source in expected.items():
                     if (
-                        archive.getinfo(name).file_size
-                        != source.stat().st_size
+                        archive.getinfo(name).file_size != source.stat().st_size
                         or archive.read(name) != source.read_bytes()
                     ):
                         error(
@@ -118,13 +114,7 @@ def check_package(root):
                             f"Conteúdo desatualizado: {name}",
                         )
 
-    except (
-        BadZipFile,
-        OSError,
-        RuntimeError,
-        EOFError,
-        zlib.error,
-    ) as exc:
+    except (BadZipFile, OSError, RuntimeError, EOFError, zlib.error) as exc:
         error(
             result,
             path,
