@@ -50,9 +50,7 @@ class SchemaRule(ValidationRule):
         result: ValidationResult,
     ) -> None:
         try:
-            schema = json.loads(
-                path.read_text(encoding="utf-8")
-            )
+            schema = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             error(
                 result,
@@ -97,9 +95,7 @@ class SchemaRule(ValidationRule):
         try:
             validator.check_schema(schema)
         except SchemaError as exc:
-            location = ".".join(
-                str(part) for part in exc.absolute_path
-            )
+            location = ".".join(str(part) for part in exc.absolute_path)
 
             message = exc.message
 

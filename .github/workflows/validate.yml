@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r scripts/requirements.txt
       - run: ruff check scripts tests/validator
-      - run: ruff format --check scripts tests/validator
+      - run: ruff format --check scripts tests/validator || (ruff format --diff scripts tests/validator; exit 1)
       - run: python -m pytest -q tests/validator
       - run: python scripts/validate.py --check-zip
       - run: python scripts/package_problem_solving.py
@@ -25,4 +25,12 @@ jobs:
         with:
           name: problem-solving
           path: dist/problem-solving.zip
+          if-no-files-found: error
+      - run: python scripts/validate_profile.py tests/fixtures/niche-benchmark/discovery.json
+      - run: python scripts/validate_profile.py tests/fixtures/niche-benchmark/benchmark.json
+      - run: python scripts/package_skill.py content/niche-benchmark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: niche-benchmark
+          path: dist/niche-benchmark.zip
           if-no-files-found: error

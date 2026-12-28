@@ -1,0 +1,247 @@
+{
+  "metadata": {
+    "schema_version": "2.0.0",
+    "operating_mode": "niche_benchmark",
+    "generated_at": "2026-01-01T12:00:00Z",
+    "language": "en",
+    "market": null
+  },
+  "scope": {
+    "objectives": [
+      "Compare illustrative candidates"
+    ],
+    "creator_profile": {},
+    "platforms": [
+      "youtube"
+    ],
+    "content_formats": [
+      "long_form"
+    ],
+    "constraints": [],
+    "confirmed_inputs": [
+      "Synthetic selection of illustrative niche"
+    ],
+    "assumptions": [
+      "Synthetic test data only"
+    ],
+    "research_questions": [
+      "Can a niche be evaluated?"
+    ],
+    "content_languages": [
+      "en"
+    ],
+    "research_status": {
+      "status": "partial",
+      "rationale": "No real research performed; synthetic fixture.",
+      "unresolved_questions": [
+        "Demand not verified."
+      ]
+    },
+    "research_period": {
+      "recent": null,
+      "candidate_high_performing": null
+    },
+    "collection_period": null,
+    "collection_log": {}
+  },
+  "niches": [
+    {
+      "id": "niche_demo",
+      "name": "Illustrative niche",
+      "subniche": null,
+      "target_audience": null,
+      "value_proposition": null,
+      "platforms": [
+        "youtube"
+      ],
+      "content_formats": [
+        "long_form"
+      ],
+      "assessments": [
+        {
+          "criterion": "Demand",
+          "preferred_direction": "higher",
+          "rating": "unknown",
+          "confidence": "unknown",
+          "rationale": "No verified evidence.",
+          "evidence_ids": []
+        }
+      ],
+      "evaluation_status": "partially_evaluated",
+      "research_priorities": [
+        "Collect observations."
+      ]
+    }
+  ],
+  "selection": {
+    "status": "confirmed",
+    "selected_niche_id": "niche_demo",
+    "recommended_niche_ids": [],
+    "rationale": "Synthetic user selection",
+    "delegated_authority": null,
+    "decision_evidence_ids": []
+  },
+  "sources": [
+    {
+      "id": "src_demo",
+      "name": "Synthetic source (not real)",
+      "type": "user_provided",
+      "url": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_demo",
+      "subject_id": "pub_demo",
+      "field": "views",
+      "source_ids": [
+        "src_demo"
+      ],
+      "evidence_type": "user_provided",
+      "original_value": 100,
+      "normalized_value": 100,
+      "collection_date": "2026-01-01",
+      "observation_date": "2026-01-01",
+      "precision": "exact",
+      "confidence": "low",
+      "input_evidence_ids": [],
+      "method": null,
+      "missing_reason": null,
+      "confidence_rationale": "Synthetic data for validation only"
+    }
+  ],
+  "evidence_conflicts": [],
+  "creators": [
+    {
+      "id": "creator_demo",
+      "platform": "youtube",
+      "name": "Synthetic creator",
+      "url": "https://example.invalid/creator",
+      "native_id": "synthetic_creator",
+      "niche_ids": [
+        "niche_demo"
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub_demo",
+      "creator_id": "creator_demo",
+      "native_id": "synthetic_pub",
+      "url": "https://example.invalid/publication",
+      "title_or_caption": "Synthetic title",
+      "platform_format": "long_form",
+      "collection_sample_ids": [
+        "sample_demo"
+      ],
+      "evidence_ids": [
+        "ev_demo"
+      ]
+    }
+  ],
+  "collection_samples": [
+    {
+      "id": "sample_demo",
+      "creator_id": "creator_demo",
+      "platform_format": "long_form",
+      "selection_type": "recent",
+      "selection_method": "Synthetic sample",
+      "selection_metric": null,
+      "target_period": null,
+      "observed_period": null,
+      "chronological_completeness": "unknown",
+      "eligible_population_size": null,
+      "exclusion_criteria": [],
+      "limitations": [
+        "One synthetic item"
+      ]
+    }
+  ],
+  "analytical_groups": [
+    {
+      "id": "group_demo",
+      "name": "Synthetic group",
+      "purpose": "performance",
+      "niche_ids": [
+        "niche_demo"
+      ],
+      "platform": "youtube",
+      "platform_formats": [
+        "long_form"
+      ],
+      "creator_ids": [
+        "creator_demo"
+      ],
+      "publication_ids": [
+        "pub_demo"
+      ],
+      "collection_sample_ids": [
+        "sample_demo"
+      ],
+      "research_period": null,
+      "observation_period": null,
+      "age_band": null,
+      "selection_criteria": [],
+      "limitations": [
+        "One synthetic item"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "met_demo",
+      "name": "Observed views",
+      "method": "Synthetic direct observation",
+      "value": 100,
+      "unit": "views",
+      "analytical_group_id": "group_demo",
+      "evidence_ids": [
+        "ev_demo"
+      ],
+      "publication_ids": [
+        "pub_demo"
+      ],
+      "precision": "exact",
+      "confidence": "low",
+      "role": "indicator",
+      "sample_size": 1,
+      "eligible_sample_size": 1,
+      "coverage": 100,
+      "baseline_metric_id": null,
+      "baseline_method": null,
+      "excluded_publication_id": null
+    }
+  ],
+  "performance_classifications": [],
+  "findings": [
+    {
+      "id": "find_demo",
+      "category": "performance",
+      "statement": "Only one synthetic observation; no generalization.",
+      "evidence_ids": [
+        "ev_demo"
+      ],
+      "metric_ids": [
+        "met_demo"
+      ],
+      "confidence": "low"
+    }
+  ],
+  "patterns": [],
+  "production_feasibility": [],
+  "monetization": {
+    "models": [],
+    "requirements": [],
+    "costs": [],
+    "cost_estimates": [],
+    "revenue_signals": []
+  },
+  "risks": [],
+  "recommendations": [],
+  "hypotheses": [],
+  "testing_approach": null,
+  "limitations": [
+    "Synthetic fixture; not a research result."
+  ]
+}
