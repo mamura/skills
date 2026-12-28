@@ -596,7 +596,9 @@ For each derived indicator, preserve:
 
 Assign precision and confidence according to the corresponding methodology defined in `references/data-confidence.md`.
 
-Use the structured profile schema defined through `references/report-template.md`.
+Use the canonical structured profile schema defined in `SKILL.md`.
+
+Do not introduce undocumented schema fields.
 
 Do not introduce undocumented schema fields or independent metric schemas.
 

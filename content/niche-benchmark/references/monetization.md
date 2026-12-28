@@ -583,7 +583,9 @@ Preserve unresolved risks for the broader opportunity and risk assessment define
 Do not recommend circumventing legal restrictions or platform policies.
 
 ## 12. Output and Validation
-Use the supported structured profile schema defined through `references/report-template.md`.
+Use the canonical structured profile schema defined in `SKILL.md`.
+
+Do not introduce undocumented schema fields.
 
 Do not introduce undocumented schema fields or independent monetization output schemas.
 

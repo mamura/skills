@@ -63,6 +63,7 @@ Identify the required inputs and apply the defaults for optional information.
 | Geographic market | Optional | Optional | Not specified. |
 | Creator's applicable country or region | Optional | Optional | Not specified. |
 | Research period | Optional | Optional | Last 90 days for recent publications and last 12 months for high-performing publications. |
+| `schemas/niche-profile.schema.json` | When generating or structurally validating the structured profile. |
 
 Distinguish:
 
@@ -365,13 +366,9 @@ Generate two complementary artifacts when file creation is available.
 
 ### Structured Niche Profile
 
-Generate a machine-readable JSON profile according to the contract defined in `references/report-template.md`.
+Generate a machine-readable JSON document following the canonical schema defined in `schemas/niche-profile.schema.json`.
 
-Include the information required for the selected operating mode.
-
-Keep confirmed decisions separate from provisional recommendations.
-
-Use the structured profile as the canonical source for the Markdown report and subsequent workflows.
+Follow the output conventions and semantic validation rules defined in `references/report-template.md`.
 
 ### Human-readable Report
 

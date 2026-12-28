@@ -510,6 +510,8 @@ Before using evidence in analytical conclusions or final outputs, verify:
 - Reused observations preserve their original provenance.
 - Recommendations remain distinct from facts and confirmed user decisions.
 
-Follow the applicable structured profile schema defined through `references/report-template.md`.
+Use the canonical structured profile schema defined in `SKILL.md`.
+
+Do not introduce undocumented schema fields.
 
 Do not create independent evidence schemas or introduce undocumented fields within this reference.

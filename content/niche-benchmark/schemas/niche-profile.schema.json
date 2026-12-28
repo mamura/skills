@@ -1,0 +1,855 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Niche Benchmark Structured Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "scope",
+    "niches",
+    "selection",
+    "sources",
+    "evidence",
+    "creators",
+    "publications",
+    "metrics",
+    "findings",
+    "patterns",
+    "monetization",
+    "risks",
+    "recommendations",
+    "hypotheses",
+    "testing_approach",
+    "limitations"
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "niches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/niche"
+      }
+    },
+    "selection": {
+      "$ref": "#/$defs/selection"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "creators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/creator"
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/publication"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "monetization": {
+      "$ref": "#/$defs/monetization"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hypothesis"
+      }
+    },
+    "testing_approach": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/testing_approach"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "$ref": "#/$defs/string_array"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_string": {
+      "type": ["string", "null"]
+    },
+    "string_array": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "id_array": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "rating": {
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "precision": {
+      "enum": ["exact", "rounded", "estimated", "unavailable", null]
+    },
+    "verification_status": {
+      "enum": ["verified", "unverified"]
+    },
+    "platform": {
+      "enum": ["youtube", "tiktok"]
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "operating_mode",
+        "generated_at",
+        "language",
+        "market"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "operating_mode": {
+          "enum": ["niche_discovery", "niche_benchmark"]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "language": {
+          "type": "string"
+        },
+        "market": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "objectives",
+        "creator_profile",
+        "platforms",
+        "content_formats",
+        "constraints",
+        "confirmed_inputs",
+        "assumptions",
+        "research_period",
+        "collection_log"
+      ],
+      "properties": {
+        "objectives": {
+          "$ref": "#/$defs/string_array"
+        },
+        "creator_profile": {
+          "type": "object",
+          "properties": {
+            "interests": {"$ref": "#/$defs/string_array"},
+            "expertise": {"$ref": "#/$defs/string_array"},
+            "resources": {"$ref": "#/$defs/string_array"},
+            "available_time": {"$ref": "#/$defs/nullable_string"},
+            "budget": {
+              "type": ["object", "null"],
+              "properties": {
+                "amount": {"type": ["number", "null"]},
+                "currency": {"$ref": "#/$defs/nullable_string"},
+                "period": {"$ref": "#/$defs/nullable_string"}
+              }
+            },
+            "applicable_region": {"$ref": "#/$defs/nullable_string"},
+            "production_preferences": {"$ref": "#/$defs/string_array"},
+            "intended_ai_use": {"$ref": "#/$defs/string_array"}
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/platform"}
+        },
+        "content_formats": {
+          "$ref": "#/$defs/string_array"
+        },
+        "comparison_profile": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["description", "type"],
+            "properties": {
+              "description": {"type": "string"},
+              "type": {"enum": ["hard", "preference"]}
+            }
+          }
+        },
+        "confirmed_inputs": {
+          "$ref": "#/$defs/string_array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/string_array"
+        },
+        "research_period": {
+          "type": "object",
+          "required": ["recent", "high_performing"],
+          "properties": {
+            "recent": {"type": "string"},
+            "high_performing": {"type": "string"}
+          }
+        },
+        "collection_log": {
+          "type": "object",
+          "properties": {
+            "queries": {"$ref": "#/$defs/string_array"},
+            "selection_method": {"type": "string"},
+            "access_failures": {"$ref": "#/$defs/string_array"},
+            "access_context": {"$ref": "#/$defs/string_array"},
+            "tool_limitations": {"$ref": "#/$defs/string_array"}
+          }
+        }
+      }
+    },
+    "niche": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "subniche",
+        "target_audience",
+        "value_proposition",
+        "platforms",
+        "content_formats",
+        "assessments"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"$ref": "#/$defs/nullable_string"},
+        "subniche": {"$ref": "#/$defs/nullable_string"},
+        "target_audience": {"$ref": "#/$defs/nullable_string"},
+        "value_proposition": {"$ref": "#/$defs/nullable_string"},
+        "platforms": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/platform"}
+        },
+        "content_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
+        "assessments": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/assessment"}
+        },
+        "exclusion_reason": {"$ref": "#/$defs/nullable_string"}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "criterion",
+        "preferred_direction",
+        "rating",
+        "confidence",
+        "rationale",
+        "evidence_ids"
+      ],
+      "properties": {
+        "criterion": {"type": "string"},
+        "preferred_direction": {
+          "enum": ["higher", "lower", "context_dependent"]
+        },
+        "rating": {"$ref": "#/$defs/rating"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "rationale": {"type": "string"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "status",
+        "selected_niche_id",
+        "recommended_niche_ids",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["pending", "confirmed", "delegated"]
+        },
+        "selected_niche_id": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "recommended_niche_ids": {
+          "$ref": "#/$defs/id_array"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "name", "type", "url"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "type": {
+          "enum": [
+            "official_platform",
+            "official_documentation",
+            "authorized_integration",
+            "third_party",
+            "search_result",
+            "creator_statement",
+            "user_provided",
+            "other"
+          ]
+        },
+        "url": {"$ref": "#/$defs/nullable_string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "region": {"$ref": "#/$defs/nullable_string"},
+        "last_updated": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject_id",
+        "field",
+        "source_ids",
+        "evidence_type",
+        "original_value",
+        "normalized_value",
+        "collection_date",
+        "observation_date",
+        "precision",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "subject_id": {"$ref": "#/$defs/nullable_string"},
+        "field": {"type": "string"},
+        "source_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_type": {
+          "enum": [
+            "observed",
+            "reported",
+            "derived",
+            "inferred",
+            "assumption",
+            "user_provided",
+            "recommendation"
+          ]
+        },
+        "original_value": {},
+        "normalized_value": {},
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "metric_definition": {"$ref": "#/$defs/nullable_string"},
+        "collection_date": {
+          "type": "string"
+        },
+        "observation_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "confidence_rationale": {"type": "string"},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
+        "missing_reason": {"$ref": "#/$defs/nullable_string"},
+        "access_context": {"$ref": "#/$defs/nullable_string"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "creator": {
+      "type": "object",
+      "required": [
+        "id",
+        "platform",
+        "name",
+        "url",
+        "native_id",
+        "niche_ids",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "platform": {"$ref": "#/$defs/platform"},
+        "native_id": {"$ref": "#/$defs/nullable_string"},
+        "name": {"type": "string"},
+        "handle": {"$ref": "#/$defs/nullable_string"},
+        "url": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "relative_size": {"$ref": "#/$defs/nullable_string"},
+        "comparability": {
+          "enum": ["high", "partial", "low", "unknown"]
+        },
+        "selection_rationale": {"type": "string"},
+        "flags": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"}
+      }
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "id",
+        "creator_id",
+        "native_id",
+        "url",
+        "platform_format",
+        "sample_groups",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "creator_id": {"$ref": "#/$defs/id"},
+        "native_id": {"$ref": "#/$defs/nullable_string"},
+        "url": {"type": "string"},
+        "title_or_caption": {"$ref": "#/$defs/nullable_string"},
+        "publication_date": {"$ref": "#/$defs/nullable_string"},
+        "platform_format": {"type": "string"},
+        "format_status": {
+          "enum": ["confirmed", "inferred", "unknown"]
+        },
+        "editorial_formats": {"$ref": "#/$defs/string_array"},
+        "themes": {"$ref": "#/$defs/string_array"},
+        "time_sensitivity": {
+          "enum": ["evergreen", "time_sensitive", "unknown", null]
+        },
+        "sample_groups": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "recent",
+              "high_performing",
+              "typical",
+              "extended"
+            ]
+          }
+        },
+        "creative_group_id": {"$ref": "#/$defs/nullable_string"},
+        "pinned": {"type": ["boolean", "null"]},
+        "inspection_methods": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "method",
+        "value",
+        "unit",
+        "analytical_group",
+        "evidence_ids",
+        "precision",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "method": {"type": "string"},
+        "value": {"type": ["number", "null"]},
+        "unit": {"$ref": "#/$defs/nullable_string"},
+        "analytical_group": {"type": "string"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
+        "publication_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "input_metric_ids": {"$ref": "#/$defs/id_array"},
+        "sample_size": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "eligible_sample_size": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "coverage": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "precision": {"$ref": "#/$defs/precision"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "statement",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {
+          "enum": [
+            "audience",
+            "competition",
+            "performance",
+            "editorial",
+            "production",
+            "monetization",
+            "policy",
+            "risk",
+            "other"
+          ]
+        },
+        "statement": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "metric_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "category",
+        "classification",
+        "definition",
+        "analytical_group",
+        "publication_ids",
+        "creator_ids",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "category": {"type": "string"},
+        "classification": {
+          "enum": [
+            "isolated_observation",
+            "preliminary_observation",
+            "creator_level_pattern",
+            "cross_creator_pattern"
+          ]
+        },
+        "definition": {"type": "string"},
+        "analytical_group": {"type": "string"},
+        "publication_ids": {"$ref": "#/$defs/id_array"},
+        "creator_ids": {"$ref": "#/$defs/id_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "prevalence_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "inspection_coverage_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "independence_assessment": {"$ref": "#/$defs/nullable_string"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "monetization": {
+      "type": "object",
+      "required": [
+        "models",
+        "requirements",
+        "costs",
+        "revenue_signals"
+      ],
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/monetization_model"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          }
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        },
+        "revenue_signals": {
+          "$ref": "#/$defs/id_array"
+        }
+      }
+    },
+    "monetization_model": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "rationale",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string"},
+        "type": {"enum": ["platform_based", "external"]},
+        "platform": {
+          "enum": ["youtube", "tiktok", null]
+        },
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "rationale": {"type": "string"},
+        "eligibility_routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "requirement_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "requirement_ids": {"$ref": "#/$defs/id_array"}
+            }
+          }
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "description",
+        "region",
+        "verification_status",
+        "verification_date",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {
+          "enum": [
+            "eligibility",
+            "content_policy",
+            "ai_disclosure",
+            "commercial_disclosure",
+            "copyright",
+            "commercial_license",
+            "other"
+          ]
+        },
+        "platform": {
+          "enum": ["youtube", "tiktok", null]
+        },
+        "description": {"type": "string"},
+        "region": {"$ref": "#/$defs/nullable_string"},
+        "locale": {"$ref": "#/$defs/nullable_string"},
+        "verification_status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "verification_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "effective_date": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "temporal_status": {
+          "enum": ["current", "future", "unknown"]
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "type",
+        "amount",
+        "currency",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string"},
+        "type": {
+          "enum": [
+            "one_time",
+            "recurring",
+            "usage_based",
+            "optional"
+          ]
+        },
+        "amount": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "currency": {"$ref": "#/$defs/nullable_string"},
+        "billing_period": {"$ref": "#/$defs/nullable_string"},
+        "provider": {"$ref": "#/$defs/nullable_string"},
+        "plan": {"$ref": "#/$defs/nullable_string"},
+        "pricing_date": {"$ref": "#/$defs/nullable_string"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "description",
+        "consequence",
+        "mitigation",
+        "evidence_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "category": {"type": "string"},
+        "niche_ids": {"$ref": "#/$defs/id_array"},
+        "description": {"type": "string"},
+        "consequence": {"type": "string"},
+        "mitigation": {"$ref": "#/$defs/nullable_string"},
+        "deal_breaker": {"type": ["boolean", "null"]},
+        "verification_status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "evidence_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "description",
+        "rationale",
+        "finding_ids",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {
+          "enum": [
+            "niche",
+            "theme",
+            "format",
+            "editorial_principle",
+            "production",
+            "monetization",
+            "next_step"
+          ]
+        },
+        "niche_id": {"$ref": "#/$defs/nullable_string"},
+        "description": {"type": "string"},
+        "rationale": {"type": "string"},
+        "finding_ids": {"$ref": "#/$defs/id_array"},
+        "pattern_ids": {"$ref": "#/$defs/id_array"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "limitations": {"$ref": "#/$defs/string_array"}
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "id",
+        "proposed_approach",
+        "expected_outcome",
+        "validation_metric",
+        "finding_ids",
+        "invalidation_conditions",
+        "confidence"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "niche_id": {"$ref": "#/$defs/nullable_string"},
+        "theme": {"$ref": "#/$defs/nullable_string"},
+        "proposed_approach": {"type": "string"},
+        "expected_outcome": {"type": "string"},
+        "validation_metric": {"type": "string"},
+        "baseline_metric_id": {"$ref": "#/$defs/nullable_string"},
+        "finding_ids": {"$ref": "#/$defs/id_array"},
+        "pattern_ids": {"$ref": "#/$defs/id_array"},
+        "production_requirements": {"$ref": "#/$defs/string_array"},
+        "assumptions": {"$ref": "#/$defs/string_array"},
+        "invalidation_conditions": {"$ref": "#/$defs/string_array"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "testing_approach": {
+      "type": "object",
+      "required": [
+        "hypothesis_ids",
+        "suggested_period",
+        "validation_criteria"
+      ],
+      "properties": {
+        "hypothesis_ids": {"$ref": "#/$defs/id_array"},
+        "suggested_period": {"type": "string"},
+        "suggested_frequency": {"$ref": "#/$defs/nullable_string"},
+        "validation_criteria": {"$ref": "#/$defs/string_array"},
+        "review_conditions": {"$ref": "#/$defs/string_array"}
+      }
+    }
+  }
+}

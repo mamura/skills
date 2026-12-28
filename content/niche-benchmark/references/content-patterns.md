@@ -579,7 +579,9 @@ Do not treat an arbitrary testing period as sufficient evidence by itself.
 Leave specific publication topics, editorial backlogs, scripts, detailed schedules, and production planning to subsequent workflows.
 
 ## 15. Output and Validation
-Use the supported structured profile schema defined through `references/report-template.md`.
+Use the canonical structured profile schema defined in `SKILL.md`.
+
+Do not introduce undocumented schema fields.
 
 Do not introduce undocumented fields or independent editorial output schemas.
 
