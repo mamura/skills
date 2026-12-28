@@ -252,10 +252,9 @@ def check_performance(profile, get, issue):
             ):
                 issue("SEM010", f"{label}: cobertura incompatível com os totais")
 
-        if (
-            metric["baseline_method"] == "leave_one_out"
-            and metric["excluded_publication_id"] in metric.get("publication_ids", [])
-        ):
+        if metric["baseline_method"] == "leave_one_out" and metric[
+            "excluded_publication_id"
+        ] in metric.get("publication_ids", []):
             issue("SEM011", f"{label}: publicação excluída integra o baseline")
 
         if metric["role"] == "performance_multiplier" and metric["value"] is not None:
