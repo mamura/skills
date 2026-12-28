@@ -5,336 +5,418 @@ description: >
 ---
 
 # Niche Benchmark
+
 Discover and evaluate content niches through structured research, competitive benchmarking, and evidence-based analysis.
 
 Help users understand content opportunities, production requirements, and potential risks before investing time and resources in content production.
 
-Findings are evidence-based hypotheses, not guarantees. Follow the Data Integrity Rules.
-
 ## Operating Modes
-Select the operating mode based on the user's current level of strategic definition.
+
+Select the operating mode according to the user's objectives and current level of strategic definition.
 
 ### Niche Discovery
-Use this mode when the user has not selected a niche or has insufficient information to make a decision.
 
-Identify potential niches based on:
-- User interests and professional experience.
-- Existing knowledge and skills.
-- Target audience.
-- Content objectives.
-- Available production time.
-- Available tools and resources.
-- Preferred content formats.
-- Monetization objectives.
+Use when the user:
 
-Research and compare a shortlist of potential niches. Recommend opportunities based on the available evidence, clearly identifying assumptions and uncertainties.
+- Has not selected a niche.
+- Needs help identifying potential niches.
+- Wants to compare different niche opportunities.
+- Has insufficient information to make a niche selection.
 
-Read `references/niche-discovery.md`.
+Follow the workflow defined in `references/niche-discovery.md`.
 
-When sufficient information is available, recommend a niche for further benchmarking. Do not treat the recommendation as a confirmed user decision unless the user accepts it or explicitly delegates the choice.
+Recommend suitable opportunities without treating recommendations as confirmed decisions.
 
 ### Niche Benchmark
-Use this mode when the user has already selected a niche or approved a candidate identified during Niche Discovery.
 
-Research reference channels, published content, editorial patterns, performance indicators, production requirements, and monetization conditions.
+Use when the user:
 
-If the niche has already been defined, skip Niche Discovery unless the user requests a strategic reassessment.
+- Has already selected a niche.
+- Has approved a candidate identified during Niche Discovery.
+- Has explicitly delegated niche selection.
+- Wants to investigate a defined niche, competitor landscape, or content format.
 
-If the user asks for a benchmark without naming a niche, use Niche Discovery first.
+Follow the Niche Benchmark Workflow defined below.
+
+Skip Niche Discovery when the niche is already sufficiently defined, unless the user requests a strategic reassessment.
+
+If the user requests a benchmark without identifying a niche, begin with Niche Discovery.
 
 ## Inputs
-Identify the following information. Required inputs depend on the mode. Use the defaults for the others and record them as assumptions in the report.
+
+Identify the required inputs and apply the defaults for optional information.
 
 | Input | Discovery | Benchmark | Default when missing |
 | --- | --- | --- | --- |
-| Niche and subniche | Not applicable | Required | None. Ask, or switch to Niche Discovery. |
-| User interests and expertise | Required | Optional | None. Ask. |
+| Niche | Not applicable | Required | Ask or switch to Niche Discovery. |
+| Subniche | Optional | Optional | Investigate the broader niche and identify relevant specializations. |
+| User interests and expertise | Required | Optional | Ask. If the user cannot define them, follow the exploratory fallback in Niche Discovery. |
 | Primary objectives | Optional | Optional | Build an audience and reach monetization. |
-| Target audience | Optional | Optional | Infer from the niche and state it as an assumption. |
-| Preferred platforms | Optional | Optional | YouTube (long-form and Shorts) and TikTok. |
-| Content formats and intended duration | Optional | Optional | Short-form and long-form. |
-| Production resources, budget, and available time | Optional | Optional | Not specified. Flag feasibility conclusions as provisional. |
+| Target audience | Optional | Optional | Infer when possible and record as an assumption. |
+| Preferred platforms | Optional | Optional | YouTube and TikTok. |
+| Content formats | Optional | Optional | YouTube long-form, YouTube Shorts, and TikTok videos, according to the selected platforms. |
+| Intended content duration | Optional | Optional | Not specified. |
+| Production resources, budget, and available time | Optional | Optional | Not specified. Treat feasibility conclusions as provisional. |
 | Willingness to appear on camera or use personal narration | Optional | Optional | Not specified. Do not assume. |
-| Use of artificial intelligence | Optional | Optional | Not specified. Report the AI use observed in reference content without assuming the user's. |
-| Preferred language | Optional | Optional | The language of the conversation. |
-| Geographic market | Optional | Optional | Unspecified (see below). |
-| Research period | Optional | Optional | Last 12 months for high-performing publications and last 90 days for recent publications. |
+| Intended use of artificial intelligence | Optional | Optional | Not specified. Do not assume. |
+| Preferred language | Optional | Optional | Language of the conversation. |
+| Geographic market | Optional | Optional | Not specified. |
+| Creator's applicable country or region | Optional | Optional | Not specified. |
+| Research period | Optional | Optional | Last 90 days for recent publications and last 12 months for high-performing publications. |
 
-Do not infer the user's target country exclusively from their preferred language. When the market is not specified, either ask (counted within the clarification limit) or record the market as unspecified and report findings by language instead of by country. Do not present country-specific monetization or policy conclusions without a confirmed region.
+Distinguish:
 
-Ask no more than three clarification questions at a time, and only about information that prevents meaningful research. When necessary, document assumptions and proceed with the research that can be performed reliably.
+- Confirmed user inputs.
+- Hard constraints.
+- Preferences.
+- Assumptions.
+- Undecided requirements.
+
+Do not infer geographic market or creator region exclusively from content language.
+
+Distinguish the creator's applicable region, used for eligibility assessment, from the audience's geographic market.
+
+Do not draw country-specific monetization conclusions without a confirmed applicable region.
+
+Ask no more than three clarification questions at a time.
+
+Ask only about information that materially affects research feasibility or the user's decision.
+
+When meaningful research remains possible, document assumptions and proceed.
+
+## Reference Loading
+
+Use progressive disclosure.
+
+Load specialized references only when their methodology is required by the current workflow stage.
+
+| Reference | Load when |
+| --- | --- |
+| `references/niche-discovery.md` | Operating in Niche Discovery mode. |
+| `references/data-confidence.md` | Before collecting or evaluating research evidence. |
+| `references/collection-youtube.md` | Collecting data from YouTube. |
+| `references/collection-tiktok.md` | Collecting data from TikTok. |
+| `references/metrics.md` | Calculating or comparing performance indicators. |
+| `references/content-patterns.md` | Analyzing editorial characteristics or formulating content hypotheses. |
+| `references/monetization.md` | Evaluating monetization, policies, licensing, or production costs. |
+| `references/report-template.md` | Generating and validating the final output artifacts. |
+
+Do not load references for platforms outside the research scope.
+
+Do not load all references by default.
+
+Treat cross-references inside specialized documents as methodological dependencies, not as instructions to load every referenced document immediately.
+
+Load a dependency when the corresponding operation becomes necessary.
+
+Avoid rereading references already available in the current context unless verification or context recovery is required.
 
 ## Research Capabilities and Limitations
-Use available research and page-reading tools to collect publicly accessible information.
 
-Do not require API credentials, paid services, or platform-specific integrations.
+Use available research tools and authorized integrations to collect publicly accessible information.
 
-When additional authorized integrations are available, use them only within their documented capabilities and respect their access permissions.
+Do not require:
 
-Do not bypass authentication, access restrictions, rate limits, or platform protections.
+- API credentials.
+- Paid analytics services.
+- Platform-specific integrations.
+
+Respect access permissions, authentication requirements, rate limits, and platform protections.
+
+Do not bypass access restrictions.
 
 Do not retrieve or reproduce protected media without appropriate authorization.
 
-If external research capabilities are unavailable:
+When external research capabilities or relevant public information are unavailable:
+
 - Explain the limitation.
-- Request relevant links or data from the user.
-- Perform only the analysis supported by the available information.
+- Request relevant public links or user-provided public evidence when necessary.
+- Continue with the analysis supported by the available evidence.
+- Identify unsupported conclusions as unknown or unverified.
 
-## Research Process
+Do not analyze private channel analytics.
 
-Use the research process below when operating in Niche Benchmark mode.
+## Niche Discovery Workflow
 
-When operating in Niche Discovery mode, follow the workflow defined in `references/niche-discovery.md`.
+1. Load `references/niche-discovery.md`.
+2. Establish the creator profile, objectives, and constraints.
+3. Generate candidate niches.
+4. Perform exploratory screening.
+5. Investigate shortlisted candidates.
+6. Evaluate and compare candidates.
+7. Formulate preliminary recommendations.
+8. Record user selection status.
+9. Generate the discovery outputs.
 
-Apply the Research Execution Guidelines, Data Integrity Rules, and Output requirements to both operating modes.
+Load the appropriate platform collection references when collecting evidence.
+
+Apply the reduced sampling approach defined in `references/niche-discovery.md`.
+
+Use the reduced metric set defined in `references/metrics.md` when quantitative analysis is necessary.
+
+Load `references/content-patterns.md` only when editorial analysis materially supports candidate comparison.
+
+Use `references/monetization.md` for screening-level monetization and policy assessment.
+
+Do not perform a complete benchmark of every candidate.
+
+Do not treat a recommended niche as selected unless the user confirms it or explicitly delegates the selection.
+
+Transition to Niche Benchmark only when a niche has been selected and further benchmarking has been requested or authorized.
+
+## Niche Benchmark Workflow
 
 ### 1. Define the research scope
-Establish the selected operating mode, target platforms, audience, geographic market, content formats, and research objectives.
 
-Define a research period and collection strategy.
+Establish:
 
-Document assumptions, constraints, and unavailable information.
+- Selected niche and relevant subniches.
+- Target audience and geographic market.
+- Selected platforms and content formats.
+- Research objectives and periods.
+- Creator objectives and production constraints.
 
-Read:
-`references/data-confidence.md`
+Review any existing discovery findings or user-provided evidence.
 
-### 2. Identify reference channels
-Identify relevant creators and channels across different audience sizes and levels of maturity.
+Load `references/data-confidence.md`.
 
-Avoid selecting only the largest or most successful channels.
+### 2. Collect research evidence
 
-Prefer references that are comparable to the user's intended audience, format, and production capabilities.
+Load the collection references corresponding to the selected platforms.
 
-For YouTube research, read:
-`references/collection-youtube.md`
+Identify relevant reference creators and collect publication samples using their collection methodologies.
 
-For TikTok research, read:
-`references/collection-tiktok.md`
+Collect:
 
-### 3. Collect content samples
-For each reference channel or account, collect available information about:
-- High-performing publications.
-- Recent publications.
-- Publications representing typical performance.
-- Content formats.
-- Publication dates.
-- Video durations.
-- Public engagement indicators.
-- Publishing frequency.
+- Chronological samples.
+- Candidate high-performing publications.
+- Available public performance indicators.
+- Observable editorial and production characteristics.
 
-Distinguish publications across platforms and formats.
+Preserve source references, sample memberships, observation dates, and data limitations.
 
-Record the source, collection date, and confidence level of collected information.
+Do not classify a publication as an exceptional performer solely because it appears in popularity-based search results.
 
-### 4. Analyze performance indicators
-Calculate relevant indicators using the available sample.
+Leave performance baselines and relative performance classification to the performance analysis stage.
 
-Compare publications within comparable groups, considering:
-- Platform.
-- Content format.
-- Publication age.
-- Channel size.
-- Sample size.
-- Data availability.
+### 3. Analyze performance
 
-Prefer medians when analyzing typical performance.
+Load `references/metrics.md`.
 
-Identify publications that outperform the observed baseline without treating these results as evidence of causation.
+Calculate supported performance indicators.
 
-Read:
-`references/metrics.md`
+Establish comparable analytical groups and reference baselines.
 
+Identify typical-performance examples and publications that outperform the observed baseline.
 
-### 5. Identify editorial patterns
-Analyze observable characteristics of the collected publications, including:
-- Recurring topics.
-- Title structures.
-- Content formats.
-- Opening hooks, when observable.
-- Narrative structures, when observable.
-- Video durations.
-- Calls to action.
-- Visual approaches, when observable.
-- Publishing patterns.
+Document sample sizes, metric coverage, methodological limitations, and confidence.
 
-Distinguish directly observed characteristics from interpretations and hypotheses.
+### 4. Identify editorial patterns
 
-Do not claim to have inspected narration, editing, transitions, or visual content when only titles, descriptions, or metadata were available.
+Load `references/content-patterns.md`.
 
-Extract transferable principles without reproducing the creative work of existing creators.
+Identify observable editorial, narrative, visual, audio, and publishing characteristics.
 
-Read:
-`references/content-patterns.md`
+Compare patterns across suitable analytical groups.
 
-### 6. Evaluate production feasibility
-Assess whether the proposed niche and content formats are compatible with the user's available resources.
+Extract transferable editorial principles.
+
+Do not formulate final content hypotheses before evaluating production feasibility, monetization considerations, and material risks.
+
+### 5. Evaluate production feasibility
+
+Assess compatibility between the proposed content approach and the creator's resources.
 
 Consider:
-- Required knowledge and expertise.
-- Estimated research effort.
-- Production time.
+
+- Required knowledge and skills.
+- Research and production effort.
 - Editing complexity.
-- Required software and equipment.
-- Costs and commercial-use licenses of the tools involved, including AI, voice, music, and stock assets.
-- Availability of original visual assets.
-- Opportunities for responsible automation.
+- Required tools and equipment.
+- Original asset availability.
+- Responsible automation opportunities.
 - Ability to publish consistently.
-- Differentiation opportunities.
 
-Present production requirements as estimates and explain the assumptions used.
+Estimate requirements only when supported by sufficient evidence.
 
-### 7. Evaluate monetization and policy requirements
-Research current monetization eligibility requirements and relevant platform policies.
+Load `references/monetization.md` when evaluating production costs and commercial-use terms.
+
+Keep financial costs separate from human production effort.
+
+### 6. Evaluate monetization and policies
+
+Load `references/monetization.md` if not already loaded.
+
+Investigate relevant:
+
+- Monetization models.
+- Eligibility requirements.
+- Content and disclosure policies.
+- Commercial-use rights.
+- Licensing restrictions.
+- Economic constraints.
+
+Use current official documentation and preserve verification dates, applicable regions, and verification statuses.
+
+Distinguish eligibility from approval and actual revenue generation.
+
+### 7. Assess opportunities and risks
+
+Consolidate findings concerning:
+
+- Audience demand.
+- Competitive conditions.
+- Differentiation.
+- Production feasibility.
+- Content sustainability.
+- Monetization opportunities.
+- Policy and commercial risks.
+- Barriers to entry.
+
+Identify material uncertainties and limitations.
+
+Avoid unsupported market-wide generalizations.
+
+### 8. Formulate testable hypotheses
+
+Apply the hypothesis methodology defined in `references/content-patterns.md`.
+
+Base hypotheses on the findings from all previous stages.
 
 Consider:
-- Geographic eligibility.
-- Audience and engagement requirements.
-- Content originality.
-- Reused and repetitive content.
-- Artificial intelligence-generated content.
-- Disclosure requirements.
-- Copyright restrictions.
-- Commercial-use terms of the AI tools, voices, music, and assets used in production.
 
-Use official platform documentation whenever possible.
-
-Record the verification date and applicable region.
-
-If a requirement cannot be confirmed, mark it as unverified and provide the appropriate official verification source when available.
-
-Do not estimate revenue without sufficient and relevant evidence.
-
-Read:
-`references/monetization.md`
-
-### 8. Assess opportunities and risks
-Identify:
-- Audience demand signals.
-- Competitive conditions.
-- Differentiation opportunities.
-- Production feasibility.
-- Content longevity.
-- Monetization considerations.
-- Relevant policy risks.
-- Data limitations.
-- Potential barriers to entry.
-
-Do not treat a sample of successful creators as representative of all creators in the niche.
-
-When comparing candidate niches, explain the criteria and evidence supporting each assessment.
-
-Avoid unsupported claims about market saturation or future profitability.
-
-### 9. Formulate testable hypotheses
-Translate the research findings into actionable content hypotheses at the theme or subniche level.
-
-Suggest initial approaches based on:
 - Promising themes and subniches.
 - Relevant content formats.
-- Potential publishing frequency.
+- Transferable editorial principles.
 - Production feasibility.
+- Monetization and policy constraints.
 - Measurable validation criteria.
 
-Recommend an initial testing period appropriate to the user's goals and available resources.
+Recommend an initial testing approach appropriate to the creator's objectives and available resources.
 
-Distinguish recommendations from verified findings.
+Do not generate specific video topics, editorial backlogs, complete scripts, storyboards, or detailed publication schedules.
 
-Leave specific video topics and editorial backlogs to a separate content research step. Do not generate complete scripts, storyboards, or detailed publication schedules.
+### 9. Generate the outputs
 
-### 10. Generate the outputs
-Consolidate the findings into the structured profile and the report described in Output.
+Load `references/report-template.md`.
 
-Provide a summary of the main conclusions, recommendations, uncertainties, and next steps.
+Build the structured JSON profile.
 
-Read:
-`references/report-template.md`
+Derive the human-readable Markdown report from the structured profile.
+
+Validate both artifacts and correct inconsistencies before delivery.
+
+## Evidence Reuse
+
+Reuse relevant evidence from previous Discovery or Benchmark executions when available.
+
+Before reusing evidence:
+
+- Verify its relevance to the current research scope.
+- Preserve its original sources and observation dates.
+- Assess its freshness and confidence.
+- Identify material changes in metric definitions or platform policies.
+- Re-verify information when necessary.
+
+Do not treat preliminary discovery conclusions as validated benchmark findings.
+
+Do not repeat research solely because previously collected evidence originated in another execution.
 
 ## Research Execution Guidelines
-Adjust research depth according to the scope, available tools, and quality of collected evidence.
 
-For a focused initial benchmark, use approximately 10 to 30 search or page-reading operations as a planning guideline, not a strict requirement. Niche Discovery usually needs more, because several niches are compared.
+Adjust research depth according to:
 
-Continue researching when essential evidence is missing and additional research is feasible.
+- Operating mode.
+- Research objectives.
+- Available tools.
+- Evidence quality.
+- Important unresolved questions.
 
-Stop when the objectives have been sufficiently addressed or further collection is unlikely to improve the report.
+For a focused initial benchmark, use approximately 10 to 30 search or page-reading operations as a planning guideline, not a strict requirement.
 
-Document all important research limitations.
+Niche Discovery may require more operations because multiple candidates are evaluated.
+
+Apply the sampling guidelines defined in the specialized references proportionately.
+
+Do not treat sample sizes or research-operation counts as quotas.
+
+Continue researching when essential evidence is missing and additional collection is feasible.
+
+Stop when the objectives have been sufficiently addressed or additional research is unlikely to materially improve the findings.
+
+Document important coverage limitations and unresolved questions.
 
 ## Data Integrity Rules
-- Never fabricate channels, publications, sources, metrics, or research results.
-- Attach a source and collection date to relevant quantitative observations.
-- Identify whether metrics are exact, rounded, estimated, or unavailable.
-- Mark unavailable information as unavailable, never as zero.
-- Assign confidence levels using the methodology defined in `references/data-confidence.md`.
-- Report the sample size and calculation method for analytical indicators.
-- Separate public metrics from private analytics.
-- Do not infer audience retention, click-through rates, revenue, or subscriber conversion from public view counts alone.
-- Separate observed facts, interpretations, assumptions, and recommendations.
-- Identify selection bias and limitations caused by unavailable data.
-- Do not guarantee virality, monetization approval, audience growth, or financial results.
+
+Apply `references/data-confidence.md` throughout the research process.
+
+- Never fabricate sources, creators, publications, metrics, or research findings.
+- Preserve source attribution and relevant observation dates.
+- Preserve numerical precision and distinguish unavailable information from zero.
+- Distinguish observed facts, derived indicators, interpretations, assumptions, and recommendations.
+- Separate public performance indicators from private platform analytics.
+- Report material sample limitations and uncertainty.
+- Do not infer causation from performance associations.
+- Do not guarantee virality, audience growth, monetization approval, or financial results.
 
 ## Output
-Generate two complementary artifacts when file creation is available. Both must come from the same collected evidence: build the structured profile first, then derive the report from it, so the two never disagree.
+
+Generate two complementary artifacts when file creation is available.
 
 ### Structured Niche Profile
-A machine-readable JSON document, following the schema in `references/report-template.md`. It contains:
-- Schema version, operating mode, generation date, language, and market.
-- Confirmed user decisions, kept separate from provisional recommendations.
-- The confirmed or proposed niche (or the candidate niches, in Niche Discovery).
-- Target audience and platforms.
-- Theme-level editorial opportunities and recommended formats.
-- Research evidence, each item with its source, collection date, precision tag, and confidence level.
-- Limitations and assumptions.
 
-This document is the handoff to later editorial planning and content research steps.
+Generate a machine-readable JSON profile according to the contract defined in `references/report-template.md`.
 
-### Report
-A human-readable Markdown report.
+Include the information required for the selected operating mode.
 
-For Niche Benchmark, include:
-- Executive summary.
-- Research scope.
-- Niche evaluation.
-- Reference channels.
-- Content samples.
-- Performance analysis.
-- Editorial patterns.
-- Production feasibility.
-- Monetization requirements.
-- Risks and limitations.
-- Content hypotheses.
-- Recommended testing approach.
-- Sources.
+Keep confirmed decisions separate from provisional recommendations.
 
-For Niche Discovery, include:
-- Executive summary and recommendation.
-- Research scope and assumptions.
-- Evaluation criteria.
-- Comparison of the candidate niches, with the evidence behind each rating.
-- Risks and limitations.
-- Suggested next step (usually a Niche Benchmark of the chosen niche).
-- Sources.
+Use the structured profile as the canonical source for the Markdown report and subsequent workflows.
 
-In Niche Discovery, rate each criterion qualitatively (high, medium, low, or unknown) and provide the supporting evidence.
+### Human-readable Report
 
-Explain whether higher or lower ratings are desirable for each criterion.
+Generate a Markdown report derived from the structured profile.
 
-Do not use numeric scores unless the criteria and weights are stated.
+Follow the mode-specific report structure defined in `references/report-template.md`.
+
+Include the main findings, evidence, recommendations, material uncertainties, limitations, and next steps.
+
+For Niche Discovery, use qualitative criterion ratings:
+
+- High.
+- Medium.
+- Low.
+- Unknown.
+
+Explain the supporting evidence and the preferred direction of each criterion.
+
+Do not use numeric scores unless the criteria and weights are explicitly documented.
 
 ### Naming
-- `benchmark-<niche>-<YYYY-MM-DD>.md` and `.json`.
-- `niche-discovery-<YYYY-MM-DD>.md` and `.json`.
 
-If file creation is unavailable, present the report and the structured data directly in the conversation.
+For Niche Discovery:
+
+- `niche-discovery-<YYYY-MM-DD>.json`
+- `niche-discovery-<YYYY-MM-DD>.md`
+
+For Niche Benchmark:
+
+- `benchmark-<niche>-<YYYY-MM-DD>.json`
+- `benchmark-<niche>-<YYYY-MM-DD>.md`
+
+When file creation is unavailable, return the structured profile and report directly in the conversation.
 
 Return human-readable content in the language requested by the user.
 
 ## Scope
+
 This skill is responsible for discovering, researching, evaluating, and benchmarking content niches.
 
 It is not responsible for:
+
 - Analyzing private channel analytics.
-- Choosing specific video topics or building editorial backlogs (handled by a separate content research step).
+- Selecting specific video topics.
+- Building editorial backlogs.
 - Managing publication schedules.
 - Generating complete video scripts.
 - Creating storyboards.
@@ -342,4 +424,6 @@ It is not responsible for:
 - Publishing content.
 - Managing advertising campaigns.
 
-Provide research outputs that can be consumed by subsequent editorial planning and content production workflows.
+Provide research outputs that can be consumed by subsequent workflows.
+
+Remain independent of any specific application or content production system.
