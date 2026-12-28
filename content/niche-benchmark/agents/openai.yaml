@@ -1,0 +1,5 @@
+
+interface:
+  display_name: "Pesquisa de nichos"
+  short_description: "Descubra e compare nichos de conteúdo com evidências"
+  default_prompt: "Use $niche-benchmark para me ajudar a descobrir ou avaliar um nicho de conteúdo."

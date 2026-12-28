@@ -63,7 +63,6 @@ Identify the required inputs and apply the defaults for optional information.
 | Geographic market | Optional | Optional | Not specified. |
 | Creator's applicable country or region | Optional | Optional | Not specified. |
 | Research period | Optional | Optional | Last 90 days for recent publications and last 12 months for high-performing publications. |
-| `schemas/niche-profile.schema.json` | When generating or structurally validating the structured profile. |
 
 Distinguish:
 
@@ -91,16 +90,19 @@ Use progressive disclosure.
 
 Load specialized references only when their methodology is required by the current workflow stage.
 
+
 | Reference | Load when |
 | --- | --- |
-| `references/niche-discovery.md` | Operating in Niche Discovery mode. |
-| `references/data-confidence.md` | Before collecting or evaluating research evidence. |
-| `references/collection-youtube.md` | Collecting data from YouTube. |
-| `references/collection-tiktok.md` | Collecting data from TikTok. |
-| `references/metrics.md` | Calculating or comparing performance indicators. |
-| `references/content-patterns.md` | Analyzing editorial characteristics or formulating content hypotheses. |
-| `references/monetization.md` | Evaluating monetization, policies, licensing, or production costs. |
-| `references/report-template.md` | Generating and validating the final output artifacts. |
+| [Niche Discovery](./references/niche-discovery.md) | Operating in Niche Discovery mode. |
+| [Data Confidence](./references/data-confidence.md) | Before collecting or evaluating research evidence. |
+| [YouTube Data Collection](./references/collection-youtube.md) | Collecting data from YouTube. |
+| [TikTok Data Collection](./references/collection-tiktok.md) | Collecting data from TikTok. |
+| [Performance Metrics](./references/metrics.md) | Calculating or comparing performance indicators. |
+| [Content Patterns](./references/content-patterns.md) | Analyzing editorial characteristics or formulating content hypotheses. |
+| [Monetization](./references/monetization.md) | Evaluating monetization, policies, licensing, or production costs. |
+| [Report Template](./references/report-template.md) | Generating and validating the final output artifacts. |
+| [Niche Profile Schema](./schemas/niche-profile.schema.json) | Generating or structurally validating the structured profile. |
+
 
 Do not load references for platforms outside the research scope.
 
