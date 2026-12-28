@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "schema_version": "2.0.0",
+    "operating_mode": "niche_discovery",
+    "generated_at": "2026-01-01T12:00:00Z",
+    "language": "en",
+    "market": null
+  },
+  "scope": {
+    "objectives": [
+      "Compare illustrative candidates"
+    ],
+    "creator_profile": {},
+    "platforms": [
+      "youtube"
+    ],
+    "content_formats": [
+      "long_form"
+    ],
+    "constraints": [],
+    "confirmed_inputs": [],
+    "assumptions": [
+      "Synthetic test data only"
+    ],
+    "research_questions": [
+      "Can a niche be evaluated?"
+    ],
+    "content_languages": [
+      "en"
+    ],
+    "research_status": {
+      "status": "partial",
+      "rationale": "No real research performed; synthetic fixture.",
+      "unresolved_questions": [
+        "Demand not verified."
+      ]
+    },
+    "research_period": {
+      "recent": null,
+      "candidate_high_performing": null
+    },
+    "collection_period": null,
+    "collection_log": {}
+  },
+  "niches": [
+    {
+      "id": "niche_demo",
+      "name": "Illustrative niche",
+      "subniche": null,
+      "target_audience": null,
+      "value_proposition": null,
+      "platforms": [
+        "youtube"
+      ],
+      "content_formats": [
+        "long_form"
+      ],
+      "assessments": [
+        {
+          "criterion": "Demand",
+          "preferred_direction": "higher",
+          "rating": "unknown",
+          "confidence": "unknown",
+          "rationale": "No verified evidence.",
+          "evidence_ids": []
+        }
+      ],
+      "evaluation_status": "partially_evaluated",
+      "research_priorities": [
+        "Collect observations."
+      ]
+    },
+    {
+      "id": "niche_other",
+      "name": "Alternative illustrative niche",
+      "subniche": null,
+      "target_audience": null,
+      "value_proposition": null,
+      "platforms": [
+        "youtube"
+      ],
+      "content_formats": [
+        "long_form"
+      ],
+      "assessments": [
+        {
+          "criterion": "Demand",
+          "preferred_direction": "higher",
+          "rating": "unknown",
+          "confidence": "unknown",
+          "rationale": "No verified evidence.",
+          "evidence_ids": []
+        }
+      ],
+      "evaluation_status": "partially_evaluated",
+      "research_priorities": [
+        "Collect observations."
+      ]
+    }
+  ],
+  "selection": {
+    "status": "pending",
+    "selected_niche_id": null,
+    "recommended_niche_ids": [],
+    "rationale": null,
+    "delegated_authority": null,
+    "decision_evidence_ids": []
+  },
+  "sources": [],
+  "evidence": [],
+  "evidence_conflicts": [],
+  "creators": [],
+  "publications": [],
+  "collection_samples": [],
+  "analytical_groups": [],
+  "metrics": [],
+  "performance_classifications": [],
+  "findings": [],
+  "patterns": [],
+  "production_feasibility": [],
+  "monetization": {
+    "models": [],
+    "requirements": [],
+    "costs": [],
+    "cost_estimates": [],
+    "revenue_signals": []
+  },
+  "risks": [],
+  "recommendations": [],
+  "hypotheses": [],
+  "testing_approach": null,
+  "limitations": [
+    "Synthetic fixture; not a research result."
+  ]
+}
