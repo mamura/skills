@@ -1,15 +1,17 @@
 # YouTube Data Collection
 
 ## Purpose
-
 Identify relevant YouTube channels and collect traceable samples of publicly available content for Niche Discovery and Niche Benchmark.
 
-Collect evidence without performing detailed performance analysis, editorial planning, or monetization analysis.
+Produce evidence suitable for subsequent performance, editorial, production feasibility, and monetization assessments.
 
-Apply `references/data-confidence.md` throughout the collection process.
+Do not perform detailed analytical or strategic assessments during collection.
+
+Follow the research scope, reference loading rules, and Data Integrity Rules defined in `SKILL.md`.
+
+Apply the evidence-handling methodology defined in `references/data-confidence.md`.
 
 ## Contents
-
 1. Research Scope
 2. Collection Sources
 3. Channel Discovery and Selection
@@ -22,136 +24,163 @@ Apply `references/data-confidence.md` throughout the collection process.
 10. Official References
 
 ## 1. Research Scope
-
-Use the inputs, defaults, and research periods defined in `SKILL.md`.
+Use the confirmed inputs, assumptions, and research periods defined in `SKILL.md`.
 
 Establish:
 
+- Operating mode.
 - Niche, subniche, and target audience.
-- Operating mode and relevant platforms.
 - Language and geographic market.
-- Research period and content formats.
+- Relevant YouTube formats.
+- Research period.
 - Creator objectives and production constraints.
-- Comparison profile, including preferred production style and sustainable production complexity.
+- Reference channel selection criteria.
 
-Do not assume a production style when the user's preferences are unknown.
+Prioritize references relevant to the intended audience, formats, and production capabilities.
 
-Keep long-form videos, Shorts, and livestreams separate.
+Do not assume a production style when the creator's preferences or constraints are unknown.
+
+Keep long-form videos, Shorts, livestreams, and archived livestreams distinguishable.
 
 ## 2. Collection Sources
+Prefer publicly accessible official YouTube pages and authorized YouTube Data API integrations.
 
-Prefer suitable and current evidence from official YouTube pages and authorized YouTube Data API integrations.
+Relevant sources include:
 
-When primary information is unavailable, consider:
+- Channel pages.
+- Channel publication lists.
+- Individual publication pages.
+- Official platform-provided metadata.
+- Authorized API responses.
 
-- Reputable third-party analytics services.
-- Search results and indexed public sources.
+When primary information is unavailable, consider reputable third-party analytics services and indexed public sources.
 
-If a page returns incomplete information:
+If information is incomplete:
 
-1. Try another official source.
-2. Use a suitable secondary source.
-3. Mark the information as unavailable if it cannot be obtained.
+1. Try another suitable official source.
+2. Consider an appropriate secondary source.
+3. Mark the information as unavailable when it cannot be reliably obtained.
+
+Do not treat search result snippets, cached observations, or third-party estimates as equivalent to current official metrics.
 
 Record the actual source, collection date, and observation date when available.
 
-Do not treat secondary estimates as official YouTube metrics.
+Distinguish direct observations from reported or estimated information.
 
-Follow the research limitations defined in `SKILL.md` and the evidence-handling rules defined in `references/data-confidence.md`.
+Follow the access restrictions and research limitations defined in `SKILL.md`.
 
 ## 3. Channel Discovery and Selection
 
 ### Discovery
-
 Search using combinations of:
 
 - Niche and subniche keywords.
-- Audience needs and questions.
+- Audience needs and recurring questions.
 - Relevant topics and terminology.
 - Content formats.
 - Local language and market expressions.
 - Known creators and user-provided references.
 
-Use multiple query formulations to reduce search bias.
+Use different query formulations to reduce dependence on individual search results or recommendation surfaces.
 
-Record the queries and sources that led to relevant channels.
+Record relevant search queries, discovery methods, and sources.
 
 Include international references when their approaches may be transferable, but distinguish them from direct competitors.
 
-### Selection
+Do not assume that search visibility reflects market share, audience demand, or competitive dominance.
 
-Evaluate:
+### Selection
+Evaluate reference channels according to:
 
 - Niche and audience relevance.
 - Channel size and maturity.
 - Recent publication activity.
-- Content formats.
-- Production style and complexity.
-- Comparability with the creator's objectives.
+- Relevant content formats.
+- Observable production characteristics.
+- Comparability with the creator's objectives and constraints.
 
-Include established, smaller, and emerging channels.
+Include established, smaller, and emerging channels when relevant and available.
 
-Rate comparability as high, partial, low, or unknown. Explain the assessment.
+Rate comparability as `high`, `partial`, `low`, or `unknown`.
 
-Keep low-comparability channels only as labeled contextual references.
+Explain the rationale and limitations of each assessment.
 
-Do not select channels exclusively by popularity.
+Retain low-comparability channels only when they provide relevant contextual evidence.
 
-Flag channels with:
+Do not select channels exclusively by popularity or observed success.
 
-- Unclear identity.
-- Predominantly reused or reposted content.
-- Inactivity.
-- Shared ownership or duplicated content.
-- Relevant data inconsistencies.
+Flag relevant conditions:
+
+- Unclear channel identity.
+- Apparent reliance on reused or reposted content.
+- Inactivity or irregular publication activity.
+- Possible shared ownership or duplicated content.
+- Material data inconsistencies.
+
+Distinguish verified conditions from apparent characteristics requiring further investigation.
 
 Exclude unsuitable references or document why they were retained.
 
-Deduplicate channels by their stable identifier when available.
+Deduplicate channels using stable YouTube channel identifiers when available.
 
-### Channel size
+### Channel Size
+Classify channel size relative to the observed reference set.
 
-Classify channel size relative to the observed set.
+When sufficient subscriber data is available, use relative groups such as smaller, mid-sized, and larger channels.
 
-When enough subscriber data is available, use relative groups such as smaller, mid-sized, and larger channels.
+Document:
 
-Document grouping criteria, missing subscriber counts, and relevant ties.
+- Grouping criteria.
+- Observed subscriber ranges.
+- Missing or hidden subscriber counts.
+- Relevant ties and grouping limitations.
 
-Do not use universal subscriber thresholds or equate channel size with maturity.
+Do not assign channels with unavailable subscriber counts to a size group without supporting evidence.
 
-### Selection depth
+Do not use universal subscriber thresholds or equate channel size with channel maturity.
 
-For an initial benchmark, select approximately five to eight relevant channels across different size groups when possible.
+### Selection Depth
+For an initial Niche Benchmark, select approximately 5 to 8 relevant channels across different size and maturity groups when possible.
 
 For Niche Discovery, follow the reduced collection strategy defined in `references/niche-discovery.md`.
 
-Adjust the sample according to relevance, available evidence, and research scope.
+Treat selection depth as a planning guideline rather than a mandatory quota.
+
+Adjust the reference set according to relevance, available evidence, research scope, and research capabilities.
 
 ## 4. Channel Data
-
-Collect publicly available channel-level information:
+Collect relevant publicly available channel-level information.
 
 | Field group | Information |
 | --- | --- |
 | Identity | Channel ID, name, handle, official URL. |
-| Profile | Description, declared language, country, creation or join date. |
-| Public metrics | Subscribers, aggregate views, public video count. |
-| Activity | Observed formats and recent publications. |
-| Production | Observable production style, complexity, and AI disclosures. |
-| Monetization signals | Visible commercial links, memberships, and promotion disclosures. |
-| Research assessment | Niche relevance, comparability, selection rationale, and flags. |
+| Profile | Description, declared language, declared country, creation or join date. |
+| Public metrics | Subscriber count, aggregate views, public video count. |
+| Activity | Observed formats, recent publication activity. |
+| Production | Observable production characteristics, visible AI disclosures. |
+| Commercial signals | Visible commercial links, memberships, sponsorship and promotion disclosures. |
+| Research assessment | Niche relevance, comparability, selection rationale, relevant flags. |
 
-Distinguish declared channel country from audience geography.
+Collect only information relevant to the research objectives.
 
-Do not infer audience demographics or historical subscriber counts from current channel metadata.
+Distinguish declared channel country from actual audience geography and creator eligibility region.
 
-Do not infer AI use from visual style alone.
+Do not infer:
 
-Treat monetization signals as observations, not evidence of revenue or confirmed monetization eligibility.
+- Audience demographics from channel metadata.
+- Historical subscriber counts from current observations.
+- AI use from visual style alone.
+- Production costs from visible production quality.
+- Revenue or monetization eligibility from commercial signals.
+
+Treat channel-level metrics as observations associated with their collection or observation dates.
+
+Preserve the scope of aggregate metrics as reported by the source.
+
+Do not attribute aggregate channel metrics to a particular content format without supporting evidence.
 
 ## 5. Content Format Classification
-
-Classify each publication as:
+Identify the platform format of each publication:
 
 - Long-form video.
 - YouTube Short.
@@ -159,161 +188,244 @@ Classify each publication as:
 - Archived livestream.
 - Unknown.
 
-Prefer explicit YouTube classification.
+Prefer explicit platform classification.
 
-Do not identify Shorts solely by duration, hashtags, title, or aspect ratio.
+Do not classify Shorts solely by duration, hashtags, title, or aspect ratio.
 
-When explicit classification is unavailable, consult the current official YouTube classification rules.
+When classification is uncertain, consult the applicable official YouTube classification rules.
 
-Distinguish confirmed formats from inferred formats and record the supporting evidence.
+Consider the publication date when platform classification rules have changed over time.
 
-Use unknown when classification is insufficiently supported.
+Distinguish confirmed classifications from inferred classifications.
 
-Keep platform formats separate from editorial formats such as tutorials, documentaries, explainers, and commentary.
+Record the supporting evidence and relevant uncertainty.
+
+Use `unknown` when the available information is insufficient.
+
+Keep platform formats separate from editorial formats such as tutorials, documentaries, explainers, interviews, and commentary.
+
+Do not infer editorial formats when the available inspection evidence is insufficient.
 
 ## 6. Sampling Strategy
+Define the publication selection strategy before evaluating performance.
 
-Define the selection strategy before evaluating performance.
+Record the intended research periods, eligible formats, selection methods, and exclusion criteria.
 
-### Recent publications
+Preserve distinct sample groups for chronological and popularity-based selection.
 
+### Recent Publications
 Collect consecutive eligible publications within the defined recent research period.
 
-Include publications regardless of their performance.
+Select publications according to publication date, independently of their observed performance.
 
-Use this group as the primary source for typical performance and current editorial activity.
+When platform interfaces display pinned, featured, or recommended publications, verify their publication dates before including them in the chronological sample.
 
-When insufficient publications are available, an extended period may be collected separately.
+Exclude publications outside the intended period unless an extension is explicitly documented.
 
-Document any extension, exclusion criteria, and the actual time span covered.
+When insufficient publications are available, consider collecting an extended-period sample.
 
-### High-performing publications
+Keep extended-period observations distinguishable from the original recent sample.
 
-Identify publications with strong observed performance within the defined research period.
+Record:
+
+- Intended and actual publication date ranges.
+- Selection method.
+- Number of collected publications.
+- Relevant exclusions.
+- Access and coverage limitations.
+- Any extension of the research period.
+
+Preserve publications with unavailable metrics when they otherwise meet the selection criteria.
+
+Do not exclude eligible publications solely because their performance is low or unavailable.
+
+The chronological sample provides the primary evidence for establishing typical performance and recent editorial activity during subsequent analysis.
+
+### Candidate High-performing Publications
+Identify publications that may warrant further performance investigation using observable public indicators.
+
+Possible selection methods include:
+
+- Available popularity-based publication lists.
+- Relatively high observed view counts.
+- Relatively high observable interaction counts.
+- Other relevant public discovery signals.
 
 Record:
 
 - Selection method.
-- Metric used.
-- Research period.
+- Indicators used for selection.
+- Intended research period.
+- Actual publication date range.
 - Coverage limitations.
 
-Verify that popularity-based results fall within the intended period.
+Verify that selected publications fall within the applicable research period.
 
-When coverage is incomplete, describe selected items as high-performing observed publications rather than definitive channel leaders.
+Treat selected publications as candidates for performance analysis, not confirmed exceptional performers.
 
-Do not use this group to establish typical performance.
+Do not describe selected publications as definitive channel leaders unless the relevant publication universe and metric coverage support that conclusion.
 
-### Typical publications
+Do not use popularity-based samples to establish typical performance.
 
-Identify representative examples from the chronological sample using the baseline defined in `references/metrics.md`.
+### Typical Publications
+Do not construct an independent typical-publication sample during collection.
 
-Do not create a separate sample based on subjective impressions or popularity.
+Identify representative publications from suitable chronological samples during performance analysis, using the methodology defined in `references/metrics.md`.
 
-### Sampling depth
+Do not classify publications as typical based on subjective impressions, popularity, or isolated observations.
 
-For an initial benchmark:
+When a suitable baseline cannot be established, leave typical performance undetermined.
 
-| Sample group | Suggested depth per channel and format |
+### Sampling Depth
+For an initial Niche Benchmark, use the following planning guidelines:
+
+| Sample group | Suggested depth per channel and platform format |
 | --- | --- |
 | Recent | 8 to 15 publications. |
-| High-performing | 3 to 5 publications. |
-| Typical | Examples derived from the recent sample. |
+| Candidate high-performing | 3 to 5 publications. |
 
-Treat these values as planning guidelines.
+For Niche Discovery, follow the reduced collection strategy defined in `references/niche-discovery.md`.
 
-For Niche Discovery, use the reduced sampling strategy defined in `references/niche-discovery.md`.
+Adjust sampling according to:
 
-Adapt sampling to channel activity, research objectives, data availability, and available tools.
+- Channel publication activity.
+- Research objectives.
+- Format availability.
+- Data availability.
+- Research capabilities.
 
-Store each publication once, preserving all applicable sample group memberships.
+Do not fill missing sample positions with unrelated or ineligible publications.
+
+Do not expand the scope solely to meet a suggested sample size.
+
+Record the actual sample size and deviations from the intended strategy.
+
+### Sample Membership
+Store each publication once using its stable publication identifier when available.
+
+Preserve every applicable sample membership and its selection rationale.
+
+A publication may belong to both chronological and popularity-based samples.
+
+Do not count overlapping publications as independent observations.
+
+When the same content appears in separate publications, preserve the distinct publication records and flag relevant content duplication.
+
+Apply the structured profile's supported sample group values without introducing undocumented schema values.
+
+### Collection Coverage
+Distinguish the collected sample from the complete publication population.
+
+Record relevant limitations, including:
+
+- Incomplete publication lists.
+- Pagination or access restrictions.
+- Search and recommendation bias.
+- Unavailable public metrics.
+- Deleted, private, or otherwise inaccessible publications when known.
+- Uncertain chronological completeness.
+
+Report population size or coverage proportions only when the relevant denominator is known.
+
+Do not assume that the accessible publication sample represents the complete channel history.
 
 ## 7. Publication Data
-
-Collect publicly available publication-level information:
+Collect relevant publicly available publication-level information.
 
 | Field group | Information |
 | --- | --- |
 | Identity | Publication ID, official URL, channel reference. |
 | Metadata | Original title, relevant description, language, publication date, duration. |
-| Classification | Platform format and classification status. |
-| Public metrics | Views, likes, and comments. |
-| Visual references | Thumbnail reference and observable visual characteristics. |
-| Disclosures | Synthetic content and paid promotion labels. |
-| Research metadata | Inspection methods and sample group memberships. |
+| Classification | Platform format, classification evidence and status. |
+| Public metrics | Views, likes, comments, when available. |
+| Visual references | Thumbnail reference and directly observable visual characteristics. |
+| Disclosures | Visible synthetic content and paid promotion labels. |
+| Research metadata | Inspection methods, sample memberships, and selection rationale. |
 
-Preserve individual observation dates when metrics come from different snapshots.
+Retain source attribution and relevant dates for each quantitative observation.
 
-Verify metric definitions when they may differ across sources or periods.
+Preserve individual observation dates when metrics originate from different snapshots.
+
+Do not combine different observations into a single apparently simultaneous measurement.
+
+Verify metric definitions when they may differ across sources, formats, or periods.
 
 Do not equate public Shorts views with private engaged-view metrics.
 
-Apply the normalization, precision, and confidence rules defined in `references/data-confidence.md`.
+Keep unavailable metrics distinguishable from observed zero values.
 
-Leave derived indicators to `references/metrics.md`.
+Apply the normalization, precision, and confidence methodology defined in `references/data-confidence.md`.
 
-### Inspection evidence
+Leave derived performance indicators to `references/metrics.md`.
 
-Distinguish evidence obtained from:
+### Inspection Evidence
+Distinguish evidence obtained through:
 
-- Metadata.
+- Public metadata.
 - Thumbnail inspection.
 - Public captions or transcripts.
 - Authorized audiovisual inspection.
 - Secondary descriptions.
 
-Record only characteristics supported by the actual inspection method.
+Record the actual inspection method and its coverage.
 
-Do not claim to have inspected narration, editing, or visuals when only metadata was available.
+When inspection is partial, identify the inspected portion or available material when relevant.
+
+Record only characteristics supported by the inspection method.
+
+Do not claim to have inspected narration, editing, transitions, or visual content when only metadata was available.
+
+Do not treat transcript access as audiovisual inspection.
 
 Do not retrieve or reproduce protected media without appropriate authorization.
 
 Leave editorial interpretation to `references/content-patterns.md`.
 
 ## 8. Collection Validation
-
 Before completing collection, verify:
 
 - Channel and publication identities.
-- Niche relevance and selection rationale.
-- Duplicate records and sample overlap.
-- Format classification and supporting evidence.
-- Research periods and sampling methods.
+- Reference relevance and selection rationale.
+- Duplicate records and overlapping sample memberships.
+- Platform format classification and supporting evidence.
+- Research periods and publication eligibility.
+- Chronological and popularity-based sample separation.
 - Source attribution and observation dates.
 - Data precision and confidence.
-- Coverage and important limitations.
-- Inclusion of publications not selected by popularity.
+- Actual sample sizes and collection coverage.
+- Relevant inconsistencies and unresolved evidence gaps.
 
-Continue collecting when important evidence gaps remain and additional research is feasible.
+Continue collecting when essential evidence remains missing and further collection is feasible.
 
-Otherwise, document the limitations and proceed.
+Otherwise, document the limitations and provide the available evidence for subsequent analysis.
+
+Do not report a collection target as achieved when the actual sample is incomplete.
 
 ## 9. Output
-
 Provide structured collection evidence containing:
 
-- Research scope and comparison profile.
-- Search and selection methodology.
+- Research scope.
+- Search and discovery methodology.
+- Reference channel selection criteria and rationale.
 - Selected channels and publications.
-- Sample group memberships.
-- Public observations and their sources.
+- Sample memberships and selection methods.
+- Public observations and source references.
 - Inspection methods.
-- Collection dates, precision, and confidence.
-- Coverage limitations and unresolved conflicts.
+- Collection and observation dates.
+- Precision and confidence assessments.
+- Actual sample sizes and coverage limitations.
+- Relevant unresolved conflicts.
 
-Follow the schema defined in `references/report-template.md`.
+Use the structured profile schema defined through `references/report-template.md`.
 
-Use the collected evidence in:
+Do not introduce undocumented schema fields or define an independent collection output schema.
 
-- `references/metrics.md`
-- `references/content-patterns.md`
-- `references/monetization.md`
+Preserve collected evidence for subsequent analytical stages.
 
-Do not define independent output schemas or final report formats.
+The collection output supports performance analysis, editorial pattern analysis, production feasibility assessment, and monetization assessment without replacing their specialized methodologies.
 
 ## 10. Official References
-
-Consult current official documentation when platform-specific definitions require verification:
+Consult current official documentation when platform-specific definitions or collection behavior require verification.
 
 - YouTube Data API — Channels:
   https://developers.google.com/youtube/v3/docs/channels
